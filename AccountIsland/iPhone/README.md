@@ -2,8 +2,8 @@
 
 | 当前情况 | 下载哪个文件 | 接下来选什么 |
 | --- | --- | --- |
-| 第一次安装，或旧版还没有「选择更新文件」 | [Bindly.zip](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/iPhone/Bindly.zip) | 解压后选包含 `index.html` 的**文件夹** |
-| 主屏幕版已有「选择更新文件」 | [Haoyu-iPhone.hyu](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/iPhone/Haoyu-iPhone.hyu) | 直接选 **.hyu 文件**，无需解压 |
+| 第一次安装，或旧版还没有「选择更新文件」 | [Bindly.zip](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/iPhone/Bindly.zip) | 解压后选包含 `index.html` 的**文件夹** |
+| 主屏幕版已有「选择更新文件」 | [Haoyu-iPhone.hyu](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/iPhone/Haoyu-iPhone.hyu) | 直接选 **.hyu 文件**，无需解压 |
 
 这是本机网页 App。安装在 iPhone 上完成，无需公开网址。账号明文保存在主屏幕网页 App 的本机存储中，不接入 iOS 钥匙串。清理网站数据或移除图标前，请在原图标内导出备份。
 

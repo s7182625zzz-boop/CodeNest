@@ -8,9 +8,9 @@
 
 | 设备与说明 | 下载 | 数据保存在 |
 | --- | --- | --- |
-| [iPhone](iPhone/README.md) | [首次安装 ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/iPhone/Bindly.zip) · [已有版本更新 HYU](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/iPhone/Haoyu-iPhone.hyu) | 主屏幕网页 App 的本地存储，明文 |
-| [安卓](Android/README.md) | [下载 APK](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/Android/Haoyu.apk) | 应用私有空间，本机加密 |
-| [Windows](Windows/README.md) | [下载便携版 ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/Windows/Bindly-Python-Windows.zip) | 当前 Windows 用户目录，本机加密 |
+| [iPhone](iPhone/README.md) | [首次安装 ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/iPhone/Bindly.zip) · [已有版本更新 HYU](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/iPhone/Haoyu-iPhone.hyu) | 主屏幕网页 App 的本地存储，明文 |
+| [安卓](Android/README.md) | [下载 APK](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/Android/Haoyu.apk) | 应用私有空间，本机加密 |
+| [Windows](Windows/README.md) | [下载便携版 ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/Windows/Bindly-Python-Windows.zip) | 当前 Windows 用户目录，本机加密 |
 | [网页版](Web/README.md) | [保存单文件 HTML](Web/index.html) | 当前浏览器的本地存储，明文 |
 
 部分文件沿用旧名 `Bindly`。安装前可用 [SHA-256 校验值](SHA256SUMS.txt) 核对下载内容。各设备独立保存，升级、卸载或清理浏览器数据前请先备份。

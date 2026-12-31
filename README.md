@@ -8,7 +8,7 @@
 
 | 软件 | 当前版本 | 功能 | 选择设备 |
 | --- | --- | --- | --- |
-| [号屿](Haoyu/README.md) | 1.2 | 本地管理账号与绑定，设置续费提醒 | [iPhone](Haoyu/iPhone/README.md) · [安卓](Haoyu/Android/README.md) · [Windows](Haoyu/Windows/README.md) · [网页版](Haoyu/Web/README.md) |
+| [号屿](AccountIsland/README.md) | 1.2 | 本地管理账号与绑定，设置续费提醒 | [iPhone](AccountIsland/iPhone/README.md) · [安卓](AccountIsland/Android/README.md) · [Windows](AccountIsland/Windows/README.md) · [网页版](AccountIsland/Web/README.md) |
 
 ## 分支与版本
 

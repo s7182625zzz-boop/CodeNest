@@ -1,6 +1,6 @@
 # 号屿 1.2 · Windows 便携版
 
-[下载 Windows ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/Haoyu/Windows/Bindly-Python-Windows.zip) · [核对 SHA-256](../SHA256SUMS.txt)
+[下载 Windows ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/Windows/Bindly-Python-Windows.zip) · [核对 SHA-256](../SHA256SUMS.txt)
 
 适用于 Windows 11 x64。程序自带 Python，需要 WebView2 运行时。请提前设置 Windows Hello 或 PIN，供查看、复制和导出时验证。
 
