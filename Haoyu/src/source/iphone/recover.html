@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>号屿</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;font:16px/1.6 -apple-system,system-ui,sans-serif;background:#f5f6fb;color:#1d253b}
+main{width:min(100%,430px);padding:calc(24px + env(safe-area-inset-top)) 25px calc(24px + env(safe-area-inset-bottom))}
+strong{color:#4159d0}h1{font-size:25px;margin:12px 0 6px;line-height:1.4}
+p{margin:0 0 18px;color:#58657b}
+progress,button{width:100%;accent-color:#485fe0}
+button{min-height:50px;font:inherit;font-weight:600;border:0;border-radius:15px;background:#4157d6;color:white}
+@media(prefers-color-scheme:dark){body{background:#10141e;color:#f1f4fd}p{color:#b5bfd5}strong{color:#aabaff}}
+</style>
+</head>
+<body>
+<main>
+<strong>号屿</strong>
+<div role="status"><h1>正在保存离线文件</h1><p>请保持此页打开。保存成功后会自动进入号屿。</p></div>
+<progress aria-label="保存进度"></progress>
+<button hidden type="button">重试</button>
+</main>
+<script>
+const sw=navigator.serviceWorker,button=document.querySelector('button')
+let attempt=0
+function status(title,note,retry=false){
+  document.querySelector('h1').textContent=title
+  document.querySelector('p').textContent=note
+  button.hidden=!retry
+  document.querySelector('progress').hidden=retry
+}
+async function start(){
+  const id=++attempt
+  let timer,channel
+  status('正在保存离线文件','请保持此页打开。保存成功后会自动进入号屿。')
+  try{
+    const install=async()=>{
+      if(!sw.controller)await sw.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      const reg=await sw.ready
+      if(id!==attempt)return
+      status('正在检查本机文件','确认页面和图标都能离线使用。')
+      const saved=await new Promise(resolve=>{
+        channel=new MessageChannel()
+        channel.port1.onmessage=e=>resolve(e.data===true)
+        reg.active.postMessage('check-offline',[channel.port2])
+      })
+      if(!saved)throw Error()
+    }
+    await Promise.race([install(),new Promise((_,reject)=>{timer=setTimeout(reject,12000)})])
+    if(id===attempt)location.replace('./?haoyu=ready')
+  }catch{
+    if(id===attempt){
+      attempt++
+      status('离线文件尚未就绪','切回 a-Shell mini，确认服务仍在运行。立即切回这个页面，点「重试」。请保留原图标。',true)
+    }
+  }finally{clearTimeout(timer);channel?.port1.close()}
+}
+button.onclick=start
+if(location.origin!=='http://127.0.0.1:49371'||!isSecureContext||!sw){
+  status('请检查启动地址','在 a-Shell mini 看到 Haoyu OK 后，点主屏幕上原来的号屿图标。')
+  document.querySelector('progress').hidden=true
+}else if(location.search==='?haoyu=ready'){
+  status('还没有切到离线页面','请退出号屿，再从原主屏幕图标打开，或点「重试」。',true)
+}else start()
+</script>
+</body>
+</html>

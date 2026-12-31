@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>号屿 · 账号与续费提醒</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,/*FAVICON*/">
+<script>
+// Resolve the palette before the first paint, independently of account storage.
+const appearance=(()=>{
+  const key='bindly-appearance'
+  const glassKey='bindly-glass'
+  const styleKey='bindly-style'
+  const styles={classic:'经典',minimal:'极简',neon:'霓虹'}
+  const palettes={
+    prism:['幻彩','#21e5ff','#8351ff','#ff40b9'],
+    ocean:['深海','#45fbc0','#06b9fc','#3853ff'],
+    berry:['莓果','#a362ff','#ff32a1','#ff8373'],
+    sunset:['日落','#ffda41','#ff6629','#f22575'],
+    mint:['青柠','#c2ff4e','#13e898','#138cff'],
+    iris:['极光','#786bff','#36efff','#ff8aec']
+  }
+  let style='classic',palette='prism',custom=palettes.prism.slice(1)
+  const materials={off:'关闭',light:'轻透',frost:'柔雾',tinted:'染色'}
+  const system=window.matchMedia('(prefers-color-scheme: dark)')
+  let mode='system',deviceDark,preview=null
+  const has=(table,key)=>Object.prototype.hasOwnProperty.call(table,key)
+  // Use one opaque page colour for the document, browser chrome and Android insets.
+  function pageColor(dark){
+    if(style==='minimal')return dark?'#101011':'#ffffff'
+    if(style!=='neon')return dark?'#10141e':'#f7f8fc'
+    const stops=palette==='custom'?custom:palettes[palette].slice(1)
+    const base=dark?[9,9,15]:[249,249,251]
+    return '#'+base.map((v,i)=>{
+      const [a,b,c]=stops.map(stop=>parseInt(stop.slice(1+2*i,3+2*i),16))
+      return Math.round(.945*v+.055*(a+2*b+c)/4).toString(16).padStart(2,'0')
+    }).join('')
+  }
+  function apply(){
+    const dark=mode==='system'?(deviceDark??system.matches):mode==='dark'
+    document.documentElement.dataset.theme=dark?'dark':'light'
+    const paper=pageColor(dark)
+    document.documentElement.style.setProperty('--neon-paper',style==='neon'?paper:'')
+    document.querySelector('meta[name="theme-color"]').content=paper
+    window.dispatchEvent(new CustomEvent('haoyu-appearance',{detail:{style,dark,paper}}))
+  }
+  function setStyle(value,save=false){
+    style=typeof value?.style==='string'&&has(styles,value.style)?value.style:'classic'
+    palette=typeof value?.palette==='string'&&(has(palettes,value.palette)||value.palette==='custom')?value.palette:'prism'
+    custom=Array.isArray(value?.custom)&&value.custom.length===3&&value.custom.every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c))?
+      value.custom.slice():palettes.prism.slice(1)
+    const root=document.documentElement
+    if(style==='classic')delete root.dataset.style
+    else root.dataset.style=style
+    const stops=palette==='custom'?custom:palettes[palette].slice(1)
+    stops.forEach((color,i)=>root.style.setProperty('--neon-'+i,color))
+    apply()
+    if(save&&!preview){
+      try{localStorage.setItem(styleKey,JSON.stringify({style,palette,custom}))}catch{}
+    }
+    const panel=document.getElementById('style-options')
+    if(!panel)return
+    panel.querySelectorAll('input[name=styleMode]').forEach(el=>el.checked=el.value===style)
+    panel.querySelector('#neon-options').hidden=style!=='neon'
+    panel.querySelectorAll('input[name=palette]').forEach(el=>el.checked=el.value===palette)
+    panel.querySelector('.palette-name').textContent=palette==='custom'?'自选':palettes[palette][0]
+    panel.querySelectorAll('input[type=color]').forEach((el,i)=>{
+      if(el.value!==stops[i])el.value=stops[i]
+    })
+    const swatch=panel.querySelector('.custom-swatch')
+    swatch.style.backgroundImage='linear-gradient(135deg,'+custom.join(',')+')'
+  }
+  function readStyle(raw){
+    try{setStyle(JSON.parse(raw))}catch{setStyle(null)}
+  }
+  function changeStyle(input){
+    const next={style,palette,custom:custom.slice()}
+    if(input.name==='styleMode')next.style=input.value
+    if(input.name==='palette')next.palette=input.value
+    if(input.matches('[type=color]')){
+      next.custom=[...document.querySelectorAll('#neon-options input[type=color]')].map(x=>x.value)
+      if(next.custom.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))return
+      next.palette='custom'
+    }
+    setStyle(next,true)
+  }
+  function set(value,save=false){
+    mode=value==='light'||value==='dark'?value:'system'
+    apply()
+    if(save&&!preview){
+      try{localStorage.setItem(key,mode)}catch{ /* Keep this window usable without storage. */ }
+    }
+    const control=document.querySelector('#appearance')
+    if(control)control.value=mode
+  }
+  function setGlass(value,save=false){
+    const choice=has(materials,value)?value:'off'
+    const root=document.documentElement
+    if(choice==='off')delete root.dataset.glass
+    else root.dataset.glass=choice
+    const radio=document.querySelector(`#glass input[value="${choice}"]`)
+    if(radio)radio.checked=true
+    if(save&&!preview){
+      try{localStorage.setItem(glassKey,choice)}catch{ /* Keep the in-memory selection. */ }
+    }
+  }
+  function snapshot(){
+    return {style,palette,custom:custom.slice(),mode,glass:document.documentElement.dataset.glass||'off'}
+  }
+  function beginPreview(){
+    if(!preview)preview=snapshot()
+  }
+  function endPreview(commit=false){
+    if(!preview)return
+    const next=commit?snapshot():preview
+    preview=null
+    setGlass(next.glass,commit)
+    mode=next.mode
+    setStyle(next,commit)
+    if(commit)try{localStorage.setItem(key,mode)}catch{}
+    const select=document.getElementById('appearance')
+    if(select)select.value=mode
+  }
+  try{
+    set(localStorage.getItem(key))
+    setGlass(localStorage.getItem(glassKey))
+    readStyle(localStorage.getItem(styleKey))
+  }catch{setStyle(null)}
+  if(system.addEventListener)system.addEventListener('change',apply)
+  else system.addListener(apply)
+  window.addEventListener('storage',e=>{
+    if(preview&&(e.key===null||[key,glassKey,styleKey].includes(e.key)))endPreview()
+    if(e.key===key||e.key===null)set(e.newValue)
+    if(e.key===glassKey||e.key===null)setGlass(e.newValue)
+    if(e.key===styleKey||e.key===null)readStyle(e.newValue)
+    if(document.querySelector('dialog.style-preview[open]'))beginPreview()
+  })
+  return {get mode(){return mode},set,materials,setGlass,styles,palettes,changeStyle,beginPreview,endPreview,
+    refreshStyle(){setStyle({style,palette,custom})},
+    selectStyle(next){if(has(styles,next))setStyle({style:next,palette,custom},true)},
+    systemDark(value){deviceDark=value;apply()},get glass(){return document.documentElement.dataset.glass||'off'}}
+})()
+</script>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<div class="horizon scene1" aria-hidden="true"><div class="scene0"></div></div>
+<button id="shade" class="shade" data-action="nav" aria-label="收起导航"></button>
+<aside id="rail" aria-label="主导航"></aside>
+<main>
+  <div id="warning" role="alert" hidden>当前浏览器不支持本地保存，关闭窗口前请导出备份。</div>
+  <div id="workspace">
+    <header id="header"></header>
+    <section id="hero"></section>
+    <section id="content"></section>
+  </div>
+  <section id="settings-page" aria-labelledby="settings-title" hidden></section>
+</main>
+<nav id="phone-tabs" aria-label="快捷导航"></nav>
+<div id="menu" popover="auto"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<input type="file" accept=".json,application/json" id="import-file" hidden>
+<noscript>请启用 JavaScript 使用号屿。</noscript>
+<!--CREDITS-->
+<script>
+'use strict'
+/*BUNDLE*/
+/*LOGIC*/
+</script>
+</body>
+</html>

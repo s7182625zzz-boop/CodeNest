@@ -4,6 +4,12 @@
 
 每款软件在仓库根目录下使用独立文件夹，文件夹内的 README 介绍功能、安装步骤和使用方法。
 
+## 软件导航
+
+| 软件 | 当前版本 | 功能 | 选择设备 |
+| --- | --- | --- | --- |
+| [号屿](Haoyu/README.md) | 1.2 | 本地管理账号与绑定，设置续费提醒 | [iPhone](Haoyu/iPhone/README.md) · [安卓](Haoyu/Android/README.md) · [Windows](Haoyu/Windows/README.md) · [网页版](Haoyu/Web/README.md) |
+
 ## 分支与版本
 
 - `main` 保存稳定版本。

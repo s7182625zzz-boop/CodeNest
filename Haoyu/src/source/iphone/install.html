@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>号屿 · 安装到我的 iPhone</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191d31;--bg:#f4f5fb;--surface:#fff;--sub:#525c73;--line:#e6e9f1;--accent:#3343c7;--pale:#ebeeff;--button:#4558dd}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#f3f5ff;--bg:#10131e;--surface:#1b2031;--sub:#bbc4dd;--line:#353c51;--accent:#b5c0ff;--pale:#2a3254;--button:#4558d7}
+}
+body{margin:0;background:var(--bg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{max-width:570px;margin:auto;padding:calc(25px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) calc(26px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;gap:14px;padding:0 6px 20px}
+header img{border-radius:16px;width:60px;height:60px}
+h1,h2,p{margin:0}
+h1{font-size:23px;letter-spacing:-.4px}
+header p{font-size:14px;margin-top:2px}
+h2{font-size:17px;display:flex;gap:10px;align-items:center;font-weight:620;margin:0 0 8px}
+h2 i{background:var(--pale);color:var(--accent);font-size:15px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-style:normal}
+section{padding:19px;background:var(--surface);border-radius:20px;margin-bottom:14px}
+#start,#manual{scroll-margin-top:12px}
+.retry{display:block;margin:0 0 16px;padding:12px 16px;border-radius:14px;background:var(--pale);font-size:15px;text-decoration:none}
+p{color:var(--sub);font-size:15px}
+b{color:var(--ink);font-weight:600}
+a,button{color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border:0}
+.cta,button{min-height:46px;background:var(--pale);margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;border-radius:13px}
+.primary{background:var(--button);color:#fff;gap:8px}
+.cta svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+textarea{appearance:none;display:block;resize:none;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:11px;font:16px/1.4 ui-monospace,Consolas,monospace;margin:12px 0 0;word-break:break-all}
+button{margin-top:8px}
+small{font-size:14px;color:var(--sub);display:block}
+section p+p,section small{margin-top:10px}
+details{font-size:14px}
+summary{list-style:revert;cursor:pointer;padding:12px 0;font-weight:600;font-size:15px}
+details p{padding-bottom:12px}
+.addr{font-family:ui-monospace,Consolas,monospace;color:var(--accent);user-select:all;-webkit-user-select:all}
+footer{text-align:center;font-size:14px;color:var(--sub);padding:6px 10px}
+@media(max-width:360px){h1{font-size:20px}header img{width:52px;height:52px}section{padding:15px}}
+[hidden]{display:none!important}
+.switch{display:flex;border-radius:15px;background:var(--line);padding:4px;margin-bottom:17px}
+.switch button{flex:1;min-width:0;padding-inline:2px;background:transparent;min-height:44px;margin:0;font-size:clamp(13px,3.9vw,15px);color:var(--sub)}
+.switch button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 2px 5px #0001;border-radius:12px}
+#start h2,#update h2{font-size:21px;letter-spacing:-.2px}
+.cta{min-height:50px;font-size:17px;border-radius:16px}
+.meta{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.meta a{padding:9px 6px;text-decoration:none}
+#launch{box-shadow:0 5px 13px #324bd227}
+#backup-actions{padding-block:6px}
+details+details{border-top:1px solid var(--line)}
+#continue:target{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="data:image/png;base64,ICON_DATA" alt=""><div><h1>号屿</h1><p>PHONE_RELEASE · iPhone</p></div></header>
+<div class="switch" role="group" aria-label="选择操作">
+<button type="button" id="new-mode" aria-pressed="true">首次安装</button>
+<button type="button" id="recover-mode" aria-pressed="false">图标打不开</button>
+<button type="button" id="update-mode" aria-pressed="false">更新已有版本</button>
+</div>
+<div id="update" hidden>
+<section>
+<h2>在号屿里直接更新</h2>
+<p>从原主屏幕图标打开「设置 → 更新与备份」。先导出账号备份，再选择下方下载的文件，核对版本后点「更新并重开」。</p>
+<a id="patch" class="cta primary" href="./Haoyu-iPhone.hyu" download="Haoyu-iPhone.hyu">下载更新文件 · PATCH_SIZE</a>
+<small>不需要解压、运行命令或删除原图标。这里只更新程序，账号备份请在「数据管理」中导入。</small>
+</section>
+<section>
+<h2>旧版没有「选择更新文件」？</h2>
+<p>先从原图标导出 JSON 备份。完成这次升级后，以后就能直接选文件更新。</p>
+<a class="cta" href="#start" id="legacy">用 a-Shell mini 升级旧版</a>
+</section>
+</div>
+<div id="bootstrap">
+<section id="start">
+<h2 id="start-title">安装到这台 iPhone</h2>
+<p id="intro">先安装并打开一次 <b>a-Shell mini</b>。与电脑连接同一家庭 Wi-Fi，点下方按钮，确认打开 a-Shell mini。</p>
+<div id="recover-intro" hidden>
+<p>适用于从 <b>127.0.0.1:49371</b> 添加的图标。请保留原图标，不用清除数据。</p>
+<p>先回到 a-Shell mini。如果旧的号屿服务仍在运行，按 <b>Ctrl + C</b> 停止它。看到 <b>$</b> 提示符后，回到这里点下方按钮。</p>
+</div>
+<a id="launch" class="cta primary" hidden>打开 a-Shell mini 并启动</a>
+<small>将运行本页的 Python 命令，下载并核对号屿（<span id="size">FILE_SIZE</span>），只在手机本机启动。仅从自己电脑生成的二维码打开。</small>
+<div class="meta"><a href="https://apps.apple.com/cn/app/a-shell-mini/id1543537943" target="_blank" rel="noopener noreferrer">获取 a-Shell mini ↗</a><a class="retry-link" href="#fallback">查看命令</a></div>
+</section>
+<section id="continue">
+<h2 id="next-title">看到 Haoyu OK 后</h2>
+<div id="recover-steps" hidden>
+<p><b>直接回主屏幕，立即点原来的「号屿」。</b> 不用再打开 Safari，也不用添加第二个图标。</p>
+<p>如果还在转圈，趁报错前切回 a-Shell mini 停两秒，再切回号屿。看到「重试」就点一次。</p>
+<p>进入「设置 → 更新与备份」，确认「已可离线使用」。关闭 a-Shell mini 和号屿，断网后再点原图标测试。</p>
+<p>如果仍然报错，查看 a-Shell mini 最后几行，留意是否有 <b>GET /</b> 和 <b>GET /sw.js</b>。请勿删除原图标或清理网站数据。</p>
+</div>
+<div id="install-steps">
+<p>立即回到 Safari，点下面的按钮。看到号屿后，点「共享 → 添加到主屏幕」，打开「作为网页 App 打开」。</p>
+<a class="cta" href="http://127.0.0.1:49371/" target="_blank" rel="noopener noreferrer">在 Safari 打开号屿</a>
+<small>请添加打开后的号屿页面。当前说明页仅用于安装。</small>
+<p>切回 a-Shell mini 一次，再立即点主屏幕上的「号屿」。等显示「已可离线使用」，关闭 a-Shell mini，断网后重开图标，确认能进入再录入账号。</p>
+</div>
+<div id="upgrade-steps" hidden>
+<p>点主屏幕上原来的「号屿」图标，进入「设置 → 离线使用与备份 → 检查本机更新」，再点「打开已保存的版本」。新版的入口在「更新与备份 → 检查本机服务」。</p>
+<p>更早的版本没有检查按钮。请退出号屿，切回 a-Shell mini 再从原图标打开。保留旧图标和备份，核对账号后断网重开。</p>
+</div>
+</section>
+<section id="backup-actions">
+<details id="fallback"><summary>按钮没反应？查看命令或手动复制</summary>
+<p>如果 a-Shell mini 没有启动，在空白提示符后只粘贴一次并按回车。若询问本地网络权限，请允许此次连接。</p>
+<textarea id="auto-command" aria-label="自动下载并启动命令" rows="2" readonly spellcheck="false" autocapitalize="off" autocorrect="off">python3 -c "from pathlib import Path as P;import hashlib,http.client as c,http.server as h,sys,zipfile,io,tempfile,functools;k='PACKAGE_HASH';d=P.home()/'Documents';p=(d if d.is_dir() else P.cwd())/('Bindly-'+k[:12]+'.zip');u=c.HTTPConnection('PACKAGE_HOST',timeout=25);p.is_file() or print('Downloading...',flush=True);b=p.read_bytes() if p.is_file() else (u.request('GET','PACKAGE_PATH') or u.getresponse().read(PACKAGE_LENGTH));hashlib.sha256(b).hexdigest()==k or sys.exit('Check failed - refresh page');p.is_file() or p.write_bytes(b);t=tempfile.TemporaryDirectory();zipfile.ZipFile(io.BytesIO(b)).extractall(t.name,'index.html sw.js app.webmanifest icon-180.png icon-192.png icon-512.png'.split());s=h.ThreadingHTTPServer(('127.0.0.1',49371),functools.partial(h.SimpleHTTPRequestHandler,directory=t.name));print('Haoyu OK http://127.0.0.1:49371/',flush=True);s.serve_forever()"</textarea>
+<button type="button" class="primary" id="copy-auto" aria-live="polite">复制自动下载并启动命令</button>
+</details>
+<details><summary>下载失败或端口占用</summary>
+<p>如果出现超时、连接失败或 Check failed，请确认电脑的安装页面仍能刷新，检查 a-Shell mini 的本地网络权限，再复制最新命令。也可以展开下方的手动安装。</p>
+<p><b>Address already in use</b>　旧服务可能仍在运行。先回到原来的窗口按 Ctrl + C 停止，再运行新命令。</p>
+</details>
+<details id="manual"><summary>手动安装 · 用短命令启动</summary>
+<p><b>不用新建文件夹，也不用移动文件。</b> 已有 Bindly.zip 可以直接继续。旧版有记录时请先导出备份。</p>
+<a class="cta" id="download" href="./Bindly.zip" download="Bindly.zip">手动下载 Bindly.zip · FILE_SIZE</a>
+<p><b>① 解压。</b> 在 iPhone「文件」里搜索 Bindly，轻点 Bindly.zip。旁边会生成 Bindly 文件夹，名字带数字也可以。已经有文件夹就跳过这步。</p>
+<p><b>② 选文件夹。</b> 在 a-Shell mini 输入 <b class="addr">pickFolder</b> 并回车。在弹窗中打开刚解压的文件夹，看到 index.html 和 sw.js 后确认选择。只选这个文件夹，别选整个「下载项」。</p>
+<p><b>③ 检查。</b> 输入 <b class="addr">ls</b>（小写字母 L 和 S）并回车。确认当前文件夹里只有 index.html、sw.js、app.webmanifest 和 3 个图标。若看到个人文件或缺少这些文件，请重新选文件夹。</p>
+<p><b>④ 启动。</b> 在空白提示符后只粘贴一次下面这行，按回车。看到 <b>Serving HTTP</b> 后，马上回到 Safari 点「在 Safari 打开号屿」。</p>
+<textarea id="short-command" aria-label="手动启动短命令" rows="2" readonly spellcheck="false" autocapitalize="off" autocorrect="off">python3 -m http.server 49371 --bind 127.0.0.1</textarea>
+<button type="button" class="primary" id="copy-short" aria-live="polite">复制启动短命令</button>
+<small>短命令会把当前文件夹提供给本机访问。只能在上面确认过的号屿专用文件夹中运行。无需再粘贴其他命令。</small>
+<details id="search-files"><summary>备用方式 · 查找已存的安装包</summary>
+<p>如果安装包在 a-Shell mini 里，可以单独运行下方的查找命令。看到 <b>Bindly OK</b> 后前往上方的打开步骤。</p>
+<textarea id="command" aria-label="启动命令" rows="3" readonly spellcheck="false" autocapitalize="off" autocorrect="off">python3 -c "from pathlib import Path as P;import http.server as h,zipfile as z,tempfile,functools,sys;n='index.html sw.js app.webmanifest icon-180.png icon-192.png icon-512.png'.split();d=P.home()/'Documents';r=d if d.is_dir() else P.cwd();ok=lambda p:all((p/x).is_file() for x in n) and b'bindly-local' in (p/'index.html').read_bytes()[:2048];dirs=(i.parent for i in r.rglob('sw.js'));a=(z.Path(i) for i in sorted(r.rglob('Bindly*.zip'),key=lambda i:-i.stat().st_mtime) if z.is_zipfile(i));f=P.cwd() if ok(P.cwd()) else max((p for p in [*a,*dirs] if ok(p)),key=lambda p:b'v=haoyu' in (p/'index.html').read_bytes()[:2048],default=None);f or sys.exit('Bindly missing - pickFolder: select the folder with index.html');t=tempfile.TemporaryDirectory();[(P(t.name)/x).write_bytes((f/x).read_bytes()) for x in n];s=h.ThreadingHTTPServer(('127.0.0.1',49371),functools.partial(h.SimpleHTTPRequestHandler,directory=t.name));print('Bindly OK http://127.0.0.1:49371/',flush=True);s.serve_forever()"</textarea>
+<button type="button" id="copy" aria-live="polite">复制本机文件查找命令</button>
+<p>若显示 Bindly missing，请重新选中直接含有 index.html 的文件夹。</p>
+</details>
+</details>
+</section>
+</div>
+<footer>账号仅在本机保存 · 请勿输入密码 · 更新前请备份</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+function mode(update,legacy=false,recover=false){
+  $('#new-mode').setAttribute('aria-pressed',String(!update&&!recover))
+  $('#recover-mode').setAttribute('aria-pressed',String(recover))
+  $('#update-mode').setAttribute('aria-pressed',String(update))
+  $('#update').hidden=!update||legacy
+  $('#bootstrap').hidden=update&&!legacy
+  $('#intro').hidden=recover
+  $('#recover-intro').hidden=!recover
+  $('#recover-steps').hidden=!recover
+  $('#install-steps').hidden=legacy||recover
+  $('#upgrade-steps').hidden=!legacy
+  $('#manual').hidden=recover
+  $('#start-title').textContent=recover?'恢复主屏幕启动':legacy?'升级原来的号屿':'安装到这台 iPhone'
+  $('#size').textContent=recover?'BOOT_SIZE':'FILE_SIZE'
+  $('#launch').textContent=recover?'打开 a-Shell mini 恢复启动':'打开 a-Shell mini 并启动'
+  setCommand(recover)
+}
+$('#new-mode').onclick=()=>mode(false)
+$('#recover-mode').onclick=()=>mode(false,false,true)
+$('#update-mode').onclick=()=>mode(true)
+$('#legacy').onclick=()=>mode(true,true)
+function showManual(){
+  if(location.hash==='#recover'){mode(false,false,true);return}
+  if(location.hash==='#update'){mode(true);return}
+  const target=['#manual','#fallback'].includes(location.hash)?$(location.hash):null
+  if(target){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',showManual)
+function setupCopy(button,command){
+ button.onclick=async()=>{
+  command.focus()
+  command.select()
+  command.setSelectionRange(0,command.value.length)
+  let copied=false
+  try{
+    if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(command.value);copied=true}
+    else copied=document.execCommand('copy')
+  }catch{}
+  button.textContent=copied?'已复制，去 a-Shell mini 粘贴一次':'请长按上面的命令，选择拷贝'
+  if(copied)command.blur()
+ }
+}
+setupCopy(document.querySelector('#copy'),document.querySelector('#command'))
+setupCopy(document.querySelector('#copy-short'),document.querySelector('#short-command'))
+const auto=document.querySelector('#auto-command')
+const copyAuto=document.querySelector('#copy-auto')
+const original=auto.value
+function setCommand(recover){
+  if(original.includes('PACKAGE_'))return
+  auto.value=recover?original.replace('Bindly-','HaoyuStart-')
+    .replace('PACKAGE_HASH','BOOT_HASH').replace('PACKAGE_LENGTH','BOOT_LENGTH')
+    .replace('PACKAGE_PATH','BOOT_PATH'):original
+  copyAuto.textContent=recover?'复制恢复启动命令':'复制自动下载并启动命令'
+  $('#launch').href='ashellmini:'+encodeURIComponent(auto.value).replaceAll("'","%27")
+}
+if(auto.value.includes('PACKAGE_')){
+  auto.hidden=true
+  copyAuto.disabled=true
+  copyAuto.textContent='请重新打开电脑上的手机预览，再刷新此页'
+ }else{
+  setupCopy(copyAuto,auto)
+  const launch=$('#launch')
+  setCommand(false)
+  launch.hidden=false
+  launch.onclick=()=>$('#continue').scrollIntoView({block:'nearest'})
+}
+showManual()
+</script>
+</body>
+</html>

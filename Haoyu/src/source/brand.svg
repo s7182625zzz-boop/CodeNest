@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1=".18" y1="0" x2=".76" y2=".92">
+      <stop stop-color="#346eff"/>
+      <stop offset="1" stop-color="#2e21bd"/>
+    </linearGradient>
+    <radialGradient id="hy-sky" cx=".02" cy=".22" r=".86">
+      <stop stop-color="#62ebff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#287aff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hy-dusk" cx=".92" cy=".63" r=".66">
+      <stop stop-color="#efa2ff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#7553ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hy-sun" x1=".4" y1="0" x2=".66" y2="1">
+      <stop stop-color="#fffef7"/>
+      <stop offset=".45" stop-color="#fff3aa"/>
+      <stop offset="1" stop-color="#ff9f45"/>
+    </linearGradient>
+    <linearGradient id="hy-land" x1=".36" y1=".1" x2=".53" y2=".83">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".46" stop-color="#d5f7ff"/>
+      <stop offset="1" stop-color="#92c9ff"/>
+    </linearGradient>
+    <linearGradient id="hy-breaker" x1="0" y1=".35" x2=".62" y2=".64">
+      <stop stop-color="#affff9"/>
+      <stop offset=".46" stop-color="#3adcfb"/>
+      <stop offset="1" stop-color="#2e7af7"/>
+    </linearGradient>
+    <linearGradient id="hy-tide" x1=".12" y1=".69" x2=".92" y2=".25">
+      <stop stop-color="#1934c8"/>
+      <stop offset=".51" stop-color="#0f71f6"/>
+      <stop offset="1" stop-color="#22e4ff"/>
+    </linearGradient>
+    <linearGradient id="hy-deep" x1=".29" y1="1" x2=".98" y2=".14">
+      <stop stop-color="#122eaa"/>
+      <stop offset=".68" stop-color="#2c54ff"/>
+      <stop offset="1" stop-color="#7896ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#lg)" d="M0 0h1024v1024H0z"/>
+  <path fill="url(#hy-sky)" d="M0 0h1024v1024H0z"/>
+  <path fill="url(#hy-dusk)" d="M0 0h1024v1024H0z"/>
+  <circle fill="url(#hy-sun)" cx="512" cy="329" r="164"/>
+  <path fill="url(#hy-land)" d="M123 849C195 671 316 549 512 549S829 671 901 849V1024H123Z"/>
+  <path fill="url(#hy-breaker)" d="M0 565C246 581 345 859 822 744L1024 626V1024H0Z"/>
+  <path fill="url(#hy-tide)" d="M0 762C434 975 630 570 1024 535V1024H0Z"/>
+  <path fill="url(#hy-deep)" d="M0 762C397 979 774 779 1024 664V1024H0Z"/>
+</svg>

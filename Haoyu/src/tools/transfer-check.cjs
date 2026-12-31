@@ -1,0 +1,455 @@
+// End-to-end UI exercise with in-memory OS prompts, two isolated secure origins and fake accounts.
+const {chromium}=require(process.env.PW_PATH||'playwright-core')
+const fs=require('node:fs')
+const assert=require('node:assert/strict')
+const errors=[]
+async function device(browser,platform){
+  const android=platform==='android'
+  const html=fs.readFileSync(android?'tools/android-build/output/assets/index.html':'Bindly/app/ui.html','utf8')
+  const url=android?'https://appassets.androidplatform.net/index.html':'https://bindly.invalid/'
+  const p=await browser.newPage({viewport:android?{width:390,height:844}:{width:1360,height:860},isMobile:android,hasTouch:android})
+  p.setDefaultTimeout(6500)
+  p.on('pageerror',e=>{console.error(e.message);errors.push(e)})
+  await p.route('**/*',route=>route.request().url()===url?route.fulfill({body:html,contentType:'text/html'}):route.abort())
+  await p.addInitScript(android=>{
+    let handler
+    window.mock={allow:true,writes:0,raw:'',time:'09:00',file:null,pick:null,locate:false}
+    const postMessage=raw=>{
+      const {id,action,value}=JSON.parse(raw)
+      let result=true,error=null
+      switch(action){
+        case 'appearance':mock.bars=value;break
+        case 'load':result=mock.raw;break
+        case 'write':
+          if(mock.full){error='存储空间不足';break}
+          mock.raw=value;mock.writes++;break
+        case 'verify':if(!mock.allow)error='取消验证';break
+        case 'copy':if(!mock.allow)error='取消验证';else mock.copied=value;break
+        case 'export':mock.file=JSON.parse(value);break
+        case 'tray-state':result=false;break
+        case 'reminder-time':result=mock.time=value||mock.time;break
+        case 'pick-transfer':result=mock.pick;break
+        case 'locate-transfer':mock.locate=true;break
+      }
+      const data={id,value:result,error}
+      setTimeout(()=>android?window.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(data)})):handler({data}),5)
+    }
+    if(android)window.Haoyu={postMessage}
+    else{
+      window.chrome=window.chrome||{}
+      window.chrome.webview={addEventListener:(k,fn)=>handler=fn,postMessage}
+    }
+  },android)
+  await p.goto(url)
+  await p.waitForSelector('.get-started [data-action=transfer]')
+  assert.equal(await p.evaluate(()=>platform),platform)
+  return p
+}
+const click=(p,a)=>p.locator('#editor [data-action='+a+']').click()
+const submit=p=>p.locator('#editor [type=submit]').click()
+async function home(p){
+  await p.evaluate(()=>{if(dialog.open)dismiss();settings()})
+  assert(await p.locator('#settings-title').isVisible())
+  await p.locator('#settings-page [data-action=transfer]').click()
+  await p.waitForSelector('#editor .route-art')
+}
+async function out(p){
+  await home(p)
+  await click(p,'send-transfer')
+  await p.waitForSelector('#transfer-code')
+  const code=await p.locator('#transfer-code').innerText()
+  assert.match(code,/^([A-Z2-9]{4} ){3}[A-Z2-9]{4}$/)
+  const file=await p.evaluate(()=>mock.file)
+  assert.ok(file.filename.endsWith('.haoyu')&&file.text.startsWith('HAOYU-1\n'))
+  for(const s of ['13800008621','林舟','linzhou-dev',code.replaceAll(' ','')])assert.equal(file.text.includes(s),false)
+  await click(p,'locate-transfer')
+  assert.ok(await p.evaluate(()=>mock.locate))
+  await p.evaluate(()=>backgroundMask())
+  assert.ok((await p.locator('#transfer-code').innerText()).includes('•'))
+  await p.click('#transfer-copy')
+  await p.waitForFunction(()=>!document.querySelector('#transfer-code').innerText.includes('•'))
+  assert.equal(await p.locator('#transfer-code').innerText(),code)
+  await p.locator('#editor .foot [data-action=close]').click()
+  return {file,code}
+}
+async function pick(p,file){
+  await home(p)
+  if(await p.evaluate(()=>isAndroid)){
+    await p.evaluate(v=>mock.pick=v,file.text)
+    await click(p,'open-transfer')
+  }else await p.locator('#shift-file').setInputFiles({
+    name:file.filename,mimeType:'application/octet-stream',buffer:Buffer.from(file.text)
+  })
+}
+async function unlock(p,code){
+  await p.fill('#pass-input',code.toLowerCase())
+  await submit(p)
+  await p.waitForSelector('.transfer-counts')
+  return p.locator('.transfer-counts b').allInnerTexts()
+}
+const saved=p=>p.evaluate(()=>JSON.parse(mock.raw))
+async function checkOptionalFields(browser,platform){
+  const p=await device(browser,platform)
+  try{
+    await p.click('#header [data-action=add]')
+    await p.fill('#app-search','微信')
+    await p.locator('#bulk-list [data-action=toggle-app]').first().click()
+    await p.click('#next')
+    await p.fill('.bulk-user input','小岛')
+    await p.click('[data-add-entry]')
+    await p.locator('.bulk-id input').last().fill('00000123')
+    await submit(p)
+    await p.waitForFunction(()=>!dialog.open&&!writeCount&&mock.writes===1)
+    assert.deepEqual((await saved(p)).accounts.map(r=>[r.user,r.accountId||'',r.note||'',r.links]),
+      [['小岛','','',[]],['','00000123','',[]]])
+    const eye=()=>p.click('.toolbar [data-action=id-mask]:visible')
+    const code=()=>p.locator('.account-code').nth(1).textContent()
+    await p.clock.install()
+    assert.equal(await code(),'••••••')
+    await p.evaluate(()=>mock.allow=false)
+    await eye()
+    await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('取消验证'))
+    assert.equal(await code(),'••••••')
+    await p.evaluate(()=>mock.allow=true)
+    await eye()
+    await p.waitForFunction(()=>!state.idHidden)
+    assert.equal(await code(),'00000123')
+    assert.equal(await p.evaluate(()=>state.mask),true)
+    await p.clock.fastForward(31000)
+    assert.equal(await code(),'••••••')
+    await eye()
+    await p.waitForFunction(()=>!state.idHidden)
+    await p.evaluate(()=>backgroundMask())
+    assert.equal(await code(),'••••••')
+    await p.evaluate(()=>serviceDetails(data.accounts[0]))
+    assert(!(await p.innerHTML('#service-list')).includes('00000123'))
+    await p.click('#service-privacy')
+    await p.waitForFunction(()=>document.querySelector('#service-list').textContent.includes('00000123'))
+    await p.clock.fastForward(31000)
+    assert(!(await p.innerHTML('#service-list')).includes('00000123'))
+    await p.click('#service-privacy')
+    await p.waitForFunction(()=>document.querySelector('#service-list').textContent.includes('00000123'))
+    await p.evaluate(()=>backgroundMask())
+    assert(!(await p.innerHTML('#service-list')).includes('00000123'))
+    await click(p,'close')
+    assert.equal(await p.evaluate(()=>mock.writes),1)
+    console.log(platform,'PASS independent ID protection, verification denied and accepted, timed and background concealment')
+    const text='这是一条测试备注\n'+'字'.repeat(291)
+    assert.equal(text.length,300)
+    await p.locator('.account .appname').first().click()
+    await p.fill('[name=note]',text+'尾')
+    assert.equal(await p.inputValue('[name=note]'),text)
+    await submit(p)
+    await p.waitForFunction(()=>!dialog.open&&!writeCount&&mock.writes===2)
+    const raw=await p.evaluate(()=>mock.raw)
+    assert.equal(JSON.parse(raw).accounts[0].note,text)
+    await p.evaluate(async()=>{data=blankData();await start()})
+    const preview=p.locator('.account .row-note').first()
+    assert.equal(await preview.innerText(),'查看备注')
+    assert.equal(await preview.getAttribute('title'),null)
+    await p.evaluate(()=>mock.allow=false)
+    await preview.click()
+    await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('取消验证'))
+    assert.equal(await preview.getAttribute('title'),null)
+    await p.evaluate(()=>mock.allow=true)
+    await preview.click()
+    await p.waitForSelector('.account .row-note[title]')
+    assert.equal(await preview.textContent(),text)
+    assert.equal(await p.evaluate(()=>state.mask),true)
+    await preview.click()
+    assert.equal(await preview.innerText(),'查看备注')
+    await preview.click()
+    await p.waitForSelector('.account .row-note[title]')
+    await p.evaluate(()=>backgroundMask())
+    assert.equal(await preview.innerText(),'查看备注')
+    assert(!(await p.locator('.records').innerHTML()).includes('这是一条测试备注'))
+    assert.equal(await p.evaluate(()=>mock.raw),raw)
+    await p.locator('.account .appname').first().click()
+    const note=p.locator('[name=note]')
+    await p.evaluate(()=>mock.allow=false)
+    await p.click('[aria-label="验证后查看备注"]')
+    await p.waitForSelector('#device-message')
+    assert.equal(await note.inputValue(),'')
+    assert.equal(await p.evaluate(()=>mock.raw),raw)
+    await p.evaluate(()=>mock.allow=true)
+    await p.click('[aria-label="验证后查看备注"]')
+    await p.waitForFunction(()=>document.querySelector('[name=note]').value.length===300)
+    assert.equal(await note.inputValue(),text)
+    await note.fill('')
+    await submit(p)
+    await p.waitForFunction(()=>!dialog.open&&!writeCount&&mock.writes===3)
+    assert.equal((await saved(p)).accounts[0].note||'','')
+    assert.equal((await saved(p)).accounts[1].accountId,'00000123')
+    console.log(platform,'PASS optional nickname/ID, blank notes, 300-character limit, canceled/successful mock verification, clearing')
+  }finally{await p.close()}
+}
+async function run(){
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true})
+  try{
+    await checkOptionalFields(browser,'android')
+    await checkOptionalFields(browser,'windows')
+    const w=await device(browser,'windows'),a=await device(browser,'android')
+    for(const p of [a,w]){
+      const colors=await p.evaluate(()=>{
+        const read=()=>[document.querySelector('meta[name=theme-color]').content,mock.bars]
+        appearance.set('dark')
+        appearance.systemDark(false)
+        const dark=read()
+        appearance.selectStyle('minimal')
+        const minimal=read()
+        appearance.selectStyle('neon')
+        const neon=read()
+        appearance.selectStyle('classic')
+        appearance.set('system')
+        return [dark,minimal,neon,read()]
+      })
+      assert.equal(colors[0][0],'#10141e')
+      assert.equal(colors[1][0],'#101011')
+      assert.equal(colors[3][0],'#f7f8fc')
+      assert.equal(new Set(colors.map(pair=>pair[0])).size,4)
+      if(p===a)for(const [page,bars] of colors)assert.equal(page,bars)
+      assert.equal(await p.evaluate(()=>mock.writes),0)
+    }
+    console.log('PASS packaged pages, Android bar messages, manual dark and system restore')
+    await a.click('.get-started [data-action=transfer]')
+    await a.waitForSelector('.route-art')
+    await a.evaluate(()=>deviceBack())
+    await a.click('#phone-tabs [data-action=settings]')
+    assert(await a.locator('#settings-title').isVisible())
+    assert.equal(await a.locator('dialog[open]').count(),0)
+    await a.click('#settings-page [data-action=backup]')
+    await a.evaluate(()=>deviceBack())
+    assert(await a.locator('#settings-title').isVisible())
+    await a.evaluate(()=>deviceBack())
+    assert(await a.locator('#workspace').isVisible())
+    await w.click('.get-started [data-action=sample]')
+    await submit(w)
+    await w.waitForFunction(()=>mock.writes===1)
+    await w.evaluate(async()=>{
+      data.categories.push({name:'影视收藏',avatar:'game'})
+      data.accounts[1].c=defaultGroups.length
+      data.accounts[1].accountId='0009706'
+      data.accounts[1].note='仅用于测试\n第二行'
+      data.accounts[1].avatar=apps[0].img
+      data.accounts[1].links=data.bindings.map(x=>x.id)
+      data.accounts[2].links=[]
+      data.bindings[0].cover=apps[1].img
+      data.bindings[0].avatar='work'
+      await save()
+      draw()
+      mock.allow=false
+    })
+    await home(w)
+    await click(w,'send-transfer')
+    await w.waitForSelector('#device-message')
+    assert.equal(await w.evaluate(()=>mock.file),null)
+    await w.evaluate(()=>mock.allow=true)
+    const expected=await saved(w)
+    const first=await out(w)
+    await pick(a,first.file)
+    await a.fill('#pass-input','A'.repeat(16))
+    await submit(a)
+    await a.waitForSelector('#device-message')
+    assert.equal(await a.evaluate(()=>mock.writes),0)
+    assert.deepEqual(await unlock(a,first.code),['32','0','0'])
+    await a.screenshot({path:'previews/android-preview.png'})
+    await a.evaluate(()=>mock.allow=false)
+    await submit(a)
+    await a.waitForSelector('#device-message')
+    assert.equal(await a.evaluate(()=>mock.writes),0)
+    await a.evaluate(()=>{mock.allow=true;mock.full=true})
+    await submit(a)
+    await a.waitForFunction(()=>document.querySelector('#device-message').innerText.includes('空间'))
+    assert.equal(await a.evaluate(()=>data.accounts.length),0)
+    await a.evaluate(()=>mock.full=false)
+    await submit(a)
+    await a.waitForFunction(()=>mock.writes===1&&!dialog.open)
+    assert.deepEqual(await saved(a),expected)
+    assert.equal((await saved(a)).accounts[1].accountId,'0009706')
+    assert.equal((await saved(a)).accounts[1].note,'仅用于测试\n第二行')
+    assert.equal(await a.evaluate(()=>document.body.innerText.includes('0009706')),false)
+    await a.waitForTimeout(320)
+    await a.screenshot({path:'previews/android-accounts.png'})
+    await a.click('#notice [data-action=undo]')
+    await a.waitForFunction(()=>mock.writes===2)
+    assert.equal((await saved(a)).accounts.length,0)
+    await pick(a,first.file)
+    await unlock(a,first.code);await submit(a)
+    await a.waitForFunction(()=>mock.writes===3&&!dialog.open)
+    await pick(a,first.file)
+    assert.deepEqual(await unlock(a,first.code),['0','32','0'])
+    assert.ok(await a.locator('#editor [type=submit]').isDisabled())
+    await a.evaluate(async()=>{
+      dismiss()
+      const b=data.bindings[0],old=b.id
+      b.id='remapped'
+      for(const x of data.accounts)x.links=x.links.map(k=>k===old?b.id:k).reverse()
+      data.accounts[0].date='2042-09-21'
+      data.bindings.push({...b,id:old,value:'new@example.com'})
+      data.accounts.push({...data.accounts[0],id:'new',user:'新记录',links:[old]})
+      await save()
+      draw()
+    })
+    await home(a)
+    await a.waitForTimeout(300)
+    await a.screenshot({path:'previews/android-transfer.png'})
+    const back=await out(a)
+    await pick(w,back.file)
+    assert.deepEqual(await unlock(w,back.code),['1','31','1'])
+    assert.equal(await w.locator('#conflict-rule').inputValue(),'local')
+    await w.screenshot({path:'previews/windows-transfer.png'})
+    await submit(w)
+    await w.waitForFunction(()=>!dialog.open)
+    let result=await saved(w)
+    assert.deepEqual(result.accounts.slice(0,32),expected.accounts)
+    assert.equal(result.bindings.at(-1).id,result.accounts.at(-1).links[0])
+    assert.notEqual(result.bindings.at(-1).id,result.bindings[0].id)
+    await pick(w,back.file)
+    assert.deepEqual(await unlock(w,back.code),['0','32','1'])
+    await w.selectOption('#conflict-rule','incoming')
+    await submit(w)
+    await w.waitForFunction(()=>!dialog.open)
+    result=await saved(w)
+    assert.equal(result.accounts[0].date,'2042-09-21')
+    const damaged={...back.file,text:back.file.text.slice(0,120)+(back.file.text[120]==='A'?'B':'A')+back.file.text.slice(121)}
+    await pick(w,damaged)
+    await w.fill('#pass-input',back.code)
+    await submit(w)
+    await w.waitForSelector('#device-message')
+    assert.deepEqual(await saved(w),result)
+    await pick(w,{filename:'legacy.json',text:JSON.stringify(result)})
+    await w.waitForSelector('.transfer-counts')
+    assert.deepEqual(await w.locator('.transfer-counts b').allInnerTexts(),['0','33','0'])
+    const edited=JSON.parse(JSON.stringify(result))
+    edited.accounts[0].date='2043-10-04'
+    edited.accounts[0].note='导入备注应在验证前隐藏'
+    edited.accounts[1].star=!edited.accounts[1].star
+    await pick(w,{filename:'updates.json',text:JSON.stringify(edited)})
+    await w.waitForSelector('.differences')
+    await w.locator('[name=replaceAccount]').last().check()
+    assert.equal(await w.locator('#conflict-rule').inputValue(),'some')
+    const privateNote=async()=>(await w.innerText('.differences')).includes(edited.accounts[0].note)
+    assert.equal(await privateNote(),false)
+    await w.click('#show-comparison')
+    await w.waitForFunction(()=>document.querySelector('#show-comparison').hidden)
+    assert.equal(await privateNote(),true)
+    await w.evaluate(()=>backgroundMask())
+    assert.equal(await privateNote(),false)
+    assert.equal(await w.locator('[name=replaceAccount]').last().isChecked(),true)
+    await submit(w)
+    await w.waitForFunction(()=>!dialog.open)
+    const partial=await saved(w)
+    assert.deepEqual(partial.accounts[0],result.accounts[0])
+    assert.deepEqual(partial.accounts[1],edited.accounts[1])
+    const updateIds=await w.evaluate(()=>{
+      const old=JSON.parse(mock.raw)
+      const next=JSON.parse(mock.raw)
+      next.accounts[1].user='新的昵称'
+      const one=mergeTransfer(old,next)
+      next.accounts[1].user=old.accounts[1].user
+      next.accounts[1].accountId='another-id'
+      const two=mergeTransfer(old,next)
+      return [one.counts.conflicts,one.counts.added,two.counts.conflicts,two.counts.added]
+    })
+    assert.deepEqual(updateIds,[1,0,0,1])
+    const upgraded=await w.evaluate(()=>{
+      const old=JSON.parse(mock.raw),next=JSON.parse(mock.raw)
+      delete old.accounts[1].accountId
+      const forward=mergeTransfer(old,next),back=mergeTransfer(next,old)
+      return [forward.counts.conflicts,forward.counts.added,back.counts.added,back.counts.conflicts,back.merged.accounts[1].accountId]
+    })
+    assert.deepEqual(upgraded,[1,0,0,0,'0009706'])
+    assert.deepEqual(await w.evaluate(()=>{
+      const local=JSON.parse(mock.raw),incoming=JSON.parse(mock.raw)
+      incoming.accounts[1].note='更新备注'
+      const result=mergeTransfer(local,incoming)
+      return [result.counts.conflicts,result.counts.added,result.differences[0].incoming.note]
+    }),[1,0,'更新备注'])
+    await w.locator('.account').nth(1).locator('[data-action=account-menu]').click()
+    await w.locator('[data-action=copy-id]').click()
+    await w.waitForFunction(()=>mock.copied==='0009706')
+    await w.locator('.account').nth(1).locator('.appname').click()
+    const identity=w.locator('[name=accountId]')
+    const note=w.locator('[name=note]')
+    assert.equal(await note.inputValue(),'')
+    await w.locator('[aria-label="验证后查看备注"]').click()
+    await w.waitForFunction(()=>document.querySelector('[name=note]').value.includes('第二行'))
+    await note.fill('改过备注')
+    assert.equal(await identity.inputValue(),'')
+    await w.locator('[aria-label="验证后查看账号 ID"]').click()
+    await w.waitForFunction(()=>document.querySelector('[name=accountId]').value==='0009706')
+    await identity.fill('0000096')
+    await w.evaluate(()=>backgroundMask())
+    assert.equal(await identity.inputValue(),'')
+    assert.equal(await note.inputValue(),'')
+    await submit(w)
+    await w.waitForFunction(()=>!writeCount)
+    assert.equal((await saved(w)).accounts[1].accountId,'0000096')
+    assert.equal((await saved(w)).accounts[1].note,'改过备注')
+    const priorBatch=await saved(w)
+    await w.click('.binding-hub')
+    await w.locator('[data-action=organize-links]').first().click()
+    await w.locator('.batch-account').first().click()
+    await submit(w)
+    await w.evaluate(()=>mock.allow=false)
+    await submit(w)
+    await w.waitForFunction(()=>document.querySelector('#device-message')?.innerText.includes('取消'))
+    assert.deepEqual(await saved(w),priorBatch)
+    await w.evaluate(()=>{mock.allow=true;mock.full=true})
+    await submit(w)
+    await w.waitForFunction(()=>document.querySelector('#device-message')?.innerText.includes('空间'))
+    assert.deepEqual(await saved(w),priorBatch)
+    await w.evaluate(()=>mock.full=false)
+    await submit(w)
+    await w.waitForFunction(()=>!dialog.open&&!writeCount)
+    assert.notDeepEqual(await saved(w),priorBatch)
+    await w.click('#notice [data-action=undo]')
+    await w.waitForFunction(()=>!writeCount)
+    assert.deepEqual(await saved(w),priorBatch)
+    await a.setViewportSize({width:320,height:600})
+    await a.evaluate(()=>appearance.set('dark',true))
+    await home(a)
+    assert.ok(await a.evaluate(()=>document.querySelector('.dialog-body').scrollWidth<=document.querySelector('.dialog-body').clientWidth))
+    await pick(a,{filename:'bad.json',text:'{"version":3,"password":"invalid"}'})
+    await a.waitForSelector('#device-message')
+    assert.equal(await a.evaluate(()=>mock.writes),4)
+    const active=await saved(a)
+    await a.evaluate(()=>{dismiss();navigate(0)})
+    await a.locator('.account [data-action=account-menu]').first().click()
+    await a.evaluate(()=>dispatchEvent(new Event('scroll')))
+    await a.click('#menu [data-action=delete]')
+    await a.waitForFunction(()=>mock.writes===5&&!writeCount)
+    assert.deepEqual((await saved(a)).recent[0].account,active.accounts[0])
+    assert.deepEqual(await a.evaluate(async()=>{
+      const code=newTransferCode()
+      const local=backup(data),portable=await openTransfer(await sealTransfer(local,code),code)
+      return [portable.accounts.length,Object.hasOwn(portable,'recent'),local.includes('"recent"')]
+    }),[active.accounts.length-1,false,false])
+    await a.click('#phone-tabs [data-action=settings]')
+    await a.click('#settings-page [data-action=recent]')
+    const firstLabel=active.accounts[0].user
+    assert.ok(firstLabel)
+    assert(!(await a.innerText('#selection-list')).includes(firstLabel))
+    await a.click('#selection-privacy')
+    await a.waitForSelector('#selection-privacy[aria-pressed=true]')
+    assert((await a.innerText('#selection-list')).includes(firstLabel))
+    await a.click('#selection-all')
+    await a.evaluate(()=>backgroundMask())
+    assert(!(await a.innerText('#selection-list')).includes(firstLabel))
+    assert.equal(await a.locator('.selection-row input:checked').count(),1)
+    await click(a,'recover')
+    await a.evaluate(()=>mock.allow=false)
+    await submit(a)
+    await a.waitForFunction(()=>document.querySelector('#device-message')?.innerText.includes('取消'))
+    assert.equal(await a.evaluate(()=>mock.writes),5)
+    await a.evaluate(()=>mock.allow=true)
+    await submit(a)
+    await a.waitForFunction(()=>mock.writes===6&&!writeCount)
+    assert.deepEqual(await saved(a),active)
+    console.log('PASS Android simulated recovery, cancelled authorization and transfer excluding deleted records')
+    assert.deepEqual(errors,[])
+    console.log('PASS Windows to Android and reverse, encryption, wrong key, damaged file, verification denied, disk full, undo, duplicates, conflicts, remapped links, custom pictures, old JSON and invalid JSON.')
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(String(e).slice(0,500),e.stack?.split('\n').slice(-4));process.exitCode=1})
+

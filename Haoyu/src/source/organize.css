@@ -1,0 +1,209 @@
+/* The calendar is part of the account view. Keep it readable over every material. */
+.search-empty{padding:32px 15px 24px;text-align:center}
+.search-empty button{min-height:44px}
+.add-results{width:min(100%,340px);text-align:left}
+.add-results small{display:block;padding:6px 0;color:var(--dim)}
+.add-results button{width:100%;padding:12px 0;gap:12px;color:var(--ink)}
+.add-results button+button{border-top:1px solid var(--line)}
+.add-results button span:not(.art){margin-right:auto;text-align:left}
+.add-results button svg{color:var(--blue);margin-right:8px}
+.agenda{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;
+  border-radius:21px;background:var(--surface);border:1px solid var(--border);
+  padding:18px 24px;gap:28px;position:relative;font-variant-numeric:tabular-nums
+}
+.agenda-main,.next-renewals{min-width:0}
+.agenda.is-folded{display:block;padding-block:7px}
+.month-head,.next-renewals>div,.next-renewals>button,.month-title,.renewal-subject,
+.renewal-date,.renewal-reminder,.renewal-reminder label,.batch-tools,.batch-tools label,.batch-account,
+.contact-line,.contact-open,.batch-source,.batch-target,.batch-search,.review-row,.import-options label{
+  display:flex;align-items:center;gap:12px;min-width:0
+}
+.month-head{gap:5px}
+.month-head button{min-height:44px;min-width:44px}
+.month-head .iconbtn{border-radius:50%}
+.month-prev{margin-left:auto}
+.month-title,.next-renewals h2{font-size:18px;font-weight:650}
+.month-title{gap:6px}
+.month-title svg{color:var(--dim)}
+.is-folded .month-title svg{transform:rotate(-90deg)}
+.month-count,.month-today{color:var(--blue);font-weight:550}
+.month-count{font-size:13px;isolation:isolate;position:relative;padding:0 8px}
+.month-count::before{content:"";position:absolute;inset:8px 0;z-index:-1;background:var(--tint);border-radius:24px}
+.month-count[aria-pressed=true]::before{box-shadow:inset 0 0 0 1px var(--blue)}
+.agenda-main{touch-action:pan-y pinch-zoom}
+.week-labels,.month-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.week-labels{color:var(--dim);font-size:13px;margin:8px 0 3px}
+.day-tile{position:relative;min-height:44px;color:var(--blue);font-weight:660;font-size:16px}
+.day-tile span{
+  display:grid;place-items:center;border-radius:50%;width:34px;height:34px;
+  transition:background-color .14s,color .14s
+}
+.day-tile:disabled{color:var(--gray);opacity:1;cursor:default;font-weight:400}
+.day-tile[aria-current] span{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+.day-tile:not(:disabled):hover span{background:var(--tint)}
+.day-tile[aria-pressed=true]:not(:disabled) span{
+  color:var(--action-ink,#fff);background:var(--action-fill,var(--primary));box-shadow:none
+}
+.day-tile i{position:absolute;bottom:0;display:flex;gap:2px;left:50%;transform:translateX(-50%)}
+.day-tile s{width:4px;height:4px;background:currentColor;border-radius:50%}
+.next-renewals{border-left:1px solid var(--line);padding-left:28px;align-self:stretch}
+.next-renewals>div{justify-content:space-between;min-height:44px}
+.next-renewals>button{width:100%;min-height:63px;border-radius:0;text-align:left;justify-content:start}
+.next-renewals>button+button,.contact-line+.contact-line,.batch-account+.batch-account,.review-row+.review-row{border-top:1px solid var(--line)}
+.next-renewals>button:hover,.contact-open:hover,.batch-account:hover{background:var(--hover)}
+.next-renewals>button>span,.contact-open span,.batch-account>span:not(.art),.renewal-subject div{min-width:0;flex:1}
+:is(.next-renewals,.batch-account,.contact-open,.renewal-subject) :is(b,small){
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.next-renewals b,.batch-account b,.contact-line b,.renewal-subject b{font-size:15px;font-weight:600}
+.next-renewals small,.organizer small{color:var(--dim);font-size:13px;margin-top:2px;display:block}
+.next-renewals em,.contact-open em{color:var(--gray);font-size:14px;font-style:normal;white-space:nowrap}
+.next-renewals em.near{color:var(--soon);font-weight:600}
+.next-renewals .ic-chevron-right{color:var(--muted-icon)}
+.agenda.is-folded .month-head{max-width:540px}
+.subhead .binding-hub{color:var(--blue);font-size:14px;margin-left:auto;min-height:44px;min-width:46px;font-weight:550}
+.subhead .binding-hub+.link-btn{margin-left:6px}
+.subhead .binding-hub+.link-btn:before{content:"";height:13px;width:1px;background:var(--border);margin-right:10px}
+.organizer{width:505px}
+.organizer .dialog-body{overflow-wrap:anywhere}
+.organizer .foot button,.organizer .link-btn,.calendar-action,.date-shortcuts button,.organizer select,.batch-modes button{min-height:44px}
+.organizer .foot button{min-width:58px}
+.organizer .dialog-head{padding-block:14px}
+.batch-caption{font-size:14px;line-height:1.6;color:var(--dim);margin-top:9px}
+.batch-summary,.batch-error{padding:13px 15px;border-radius:14px;background:var(--tint);line-height:1.65}
+.batch-error{margin-top:10px;color:var(--warn-fg);background:var(--warn-bg)}
+.batch-summary b{color:var(--blue);font-weight:600;font-size:16px}
+.batch-summary p{margin-top:3px;color:var(--gray);font-size:14px}
+.hub-stats,.batch-modes,.date-shortcuts,.import-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hub-stats button{
+  background:var(--tint);border-radius:15px;display:grid;gap:0;justify-content:start;
+  padding:12px 10px;color:var(--text);position:relative;font-size:14px;text-align:left
+}
+.hub-stats b{font-size:23px;font-weight:620;color:var(--blue)}
+.hub-stats svg{position:absolute;top:20px;right:9px;color:var(--blue)}
+.contact-list{margin-top:14px}
+.contact-line{gap:8px}
+.contact-open{flex:1;min-height:72px;justify-content:start;text-align:left;padding-right:5px}
+.contact-glyph{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--tint);color:var(--blue)}
+.contact-line .link-btn{min-width:44px}
+.batch-source{margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.batch-source svg{color:var(--blue)}
+.batch-source span{font-size:14px;color:var(--dim)}
+.batch-modes{border-radius:14px;padding:3px;background:var(--surface-alt);border:1px solid var(--line);gap:2px}
+.batch-modes button{border-radius:11px;color:var(--gray);font-size:14px}
+.batch-modes button[aria-pressed=true],.date-shortcuts [aria-pressed=true]{
+  background:var(--tint);color:var(--blue);font-weight:620
+}
+.batch-target{margin-top:12px}
+.batch-target span{color:var(--gray);white-space:nowrap}
+.batch-search{padding-inline:13px;gap:9px;background:var(--surface-alt);color:var(--dim);border:1px solid var(--border);min-height:44px;border-radius:13px;margin-top:14px}
+.batch-search input{width:100%;background:none;color:var(--ink);border:none;font-size:16px;height:42px;padding:0}
+.batch-search:focus-within{outline:2px solid var(--blue)}
+.batch-search input:focus{outline:0}
+.batch-tools{color:var(--dim);font-size:14px;justify-content:end}
+.batch-tools label{margin-right:auto;min-height:44px;color:var(--text);gap:6px}
+.batch-tools button{min-width:44px}
+.batch-account{min-height:63px;cursor:pointer}
+.batch-account:has(:checked) b{color:var(--blue)}
+.organizer input:is([type=checkbox],[type=radio]){flex:none;accent-color:var(--primary);width:20px;height:20px;margin:0}
+.batch-account input{margin-right:7px}
+.review-contact{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.review-contact span{color:var(--dim)}
+.review-contact b{font-size:14px;color:inherit}
+.review-contact+p{border-top:1px solid var(--border);padding-top:8px;margin-top:10px}
+.review-row{padding:14px 0}
+.review-row>div{min-width:0;line-height:1.6}
+.review-row small:last-child{color:var(--blue)}
+.import-preview{border-radius:15px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+.import-line{padding:11px 15px;text-align:right;font-variant-numeric:tabular-nums}
+.import-line>:first-child{text-align:left;font-weight:500;white-space:nowrap}
+.import-line:first-child{background:var(--surface-alt);color:var(--dim)}
+.import-line+.import-line{border-top:1px solid var(--line)}
+.import-line:not(:first-child)>:last-child{color:var(--blue);font-weight:650}
+.import-options>label{padding:14px;border:1px solid var(--border);border-radius:15px;margin:0 0 12px;cursor:pointer}
+.import-options>label:has(:checked){border-color:var(--selection-edge);background:var(--tint)}
+.import-diffs{margin:-6px 0 10px}
+.import-diffs summary{color:var(--blue);font-weight:550;line-height:44px;cursor:pointer;font-size:14px}
+.differences{margin:10px 0 6px;max-height:200px;overflow:auto;border-radius:14px;background:var(--paper)}
+.difference{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;font-size:14px}
+.difference+.difference{border-top:1px solid var(--line)}
+.difference input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--blue)}
+.difference span{min-width:0;overflow-wrap:anywhere}
+.difference small,.diff-hint{display:block;color:var(--gray);font-size:12px;line-height:1.6}
+.difference small{margin-top:3px;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.difference:has(:checked) b{color:var(--blue)}
+#show-comparison{min-height:44px}
+.import-options small{line-height:1.55;color:var(--text)}
+#import-summary{padding:0;background:none;color:var(--gray)}
+.renewal-subject{margin-bottom:16px}
+.renewal-subject b{font-size:18px}
+.renewal-date,.renewal-reminder{min-height:60px;justify-content:space-between;color:var(--text);font-size:16px;gap:7px}
+.renewal-date{border-top:1px solid var(--line)}
+.renewal-date input{
+  width:165px;max-width:70%;min-height:44px;padding:7px 11px;background:var(--control);font:inherit;
+  color:var(--ink);border:1px solid var(--control-stroke);border-radius:12px;text-align:center
+}
+.renewal-reminder{margin-top:16px;border-top:1px solid var(--line)}
+.renewal-reminder label{cursor:pointer;min-height:44px;gap:8px}
+.renewal-reminder select{width:46%;max-width:160px;font-size:16px}
+.date-shortcuts{margin-top:6px;gap:8px}
+.date-shortcuts button{border:1px solid var(--border);border-radius:12px;font-size:15px;font-weight:550;color:var(--blue)}
+.date-shortcuts [aria-pressed=true]{border-color:var(--selection-edge)}
+.calendar-action{background:var(--tint);color:var(--blue);border-radius:13px;width:100%;font-weight:600}
+.calendar-action .ic-check{margin-right:4px}
+#clear-date{color:var(--soon)}
+[data-style=minimal] :is(.agenda,.batch-summary,.hub-stats button,.date-shortcuts button,.import-options label){border-radius:12px}
+[data-style=neon] .day-tile s{background:var(--spectrum)}
+[data-style=neon] :is(.agenda,.hub-stats button,.import-options label:has(:checked)){border-color:var(--rim-color)}
+[data-style=neon] .hub-stats button{background:var(--active-fill)}
+@media(max-width:1130px){
+  .agenda{gap:16px;padding-inline:17px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .next-renewals{padding-left:16px}
+  .next-renewals>button{gap:9px}
+}
+@media(max-width:740px){
+  #header:has(#query:focus:not(:placeholder-shown))~#hero:has(.agenda){display:none}
+  .agenda{display:block;padding:7px 12px 14px;border-radius:21px;border-color:transparent}
+  .next-renewals{display:none}
+  .week-labels{margin-top:3px}
+  .month-title{gap:4px}
+  .month-head{gap:0}
+  .month-head .month-count{margin-left:6px;padding:0 6px}
+  .month-head .iconbtn{width:44px}
+  .day-tile{min-height:44px}
+  .subhead:has(.binding-hub) .clear-bind{display:none}
+  #dialog.organizer{
+    inset:auto 0 0;margin:0 auto;border-radius:25px 25px 0 0;
+    --pad:clamp(16px,5vw,24px);width:100%;max-width:560px
+  }
+  #dialog.organizer,#dialog.organizer form{max-height:calc(100dvh - env(safe-area-inset-top) - 12px)}
+  #dialog.organizer .dialog-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;padding-block:9px 11px;gap:4px}
+  #dialog.organizer .dialog-head h2{grid-column:2;text-align:center;font-size:18px}
+  #dialog.organizer .dialog-head .iconbtn{width:44px;height:44px;border-radius:50%}
+  #dialog.organizer .foot{padding-block:11px calc(11px + env(safe-area-inset-bottom))}
+  #dialog.organizer .foot button{font-size:15px;padding-inline:13px}
+  #dialog.organizer .foot .link-btn{padding-inline:0}
+  .batch-account b,.contact-line b,.import-options b{font-size:16px}
+  .organizer small{font-size:14px}
+  .contact-open{gap:9px}
+  .contact-open em{font-size:13px}
+  .organizer .foot .primary{border-radius:13px}
+  .subhead .binding-hub+.link-btn{margin-left:0}
+  .subhead .binding-hub+.link-btn:before{margin-right:5px}
+}
+@media(max-width:370px){
+  .agenda{padding-inline:5px}
+  .month-head .month-count{margin-left:1px;padding-inline:2px}
+  .month-title{font-size:16px}
+  .hub-stats button{font-size:13px}
+  .date-shortcuts button{font-size:14px}
+  .subhead .binding-hub{min-width:40px}
+  .subhead .binding-hub+.link-btn:before{display:none}
+}
+@media(max-height:450px){
+  #dialog.organizer .dialog-head{padding-block:2px}
+  #dialog.organizer .foot{padding-block:5px max(5px,env(safe-area-inset-bottom))}
+  .agenda{display:block}
+  .next-renewals{display:none}
+}

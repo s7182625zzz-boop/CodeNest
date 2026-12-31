@@ -1,0 +1,14 @@
+<script>
+// Some Android 9 devices ship with an old, separately updated WebView.
+if(!Object.hasOwn)Object.hasOwn=function(x,key){return Object.prototype.hasOwnProperty.call(x,key)}
+if(!Array.prototype.at)Array.prototype.at=function(i){return this[i<0?this.length+i:i]}
+if(!window.structuredClone)window.structuredClone=function(record){return JSON.parse(JSON.stringify(record))}
+if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)}
+setTimeout(function(){
+  if(!document.getElementById('content').children.length){
+    var warning=document.getElementById('warning')
+    warning.hidden=false
+    warning.textContent='号屿暂未启动。若持续停在这里，请更新手机上的 Android 系统 WebView，重新打开号屿。请保留应用数据。'
+  }
+},10000)
+</script>

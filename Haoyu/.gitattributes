@@ -1,0 +1,8 @@
+* -text
+*.apk binary
+*.zip binary
+*.hyu binary
+*.jpg binary
+*.png binary
+*.ico binary
+Web/index.html binary

@@ -1,0 +1,1178 @@
+[
+ {
+  "id": "414478124",
+  "name": "微信",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/40/1f/f3401fb5-9ad1-23f8-4494-ab4cdf7931dc/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "微信"
+ },
+ {
+  "id": "444934666",
+  "name": "QQ",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/69/2e/08/692e084a-10e3-e675-5614-53a848afa4ea/AppIcon-1-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "QQ"
+ },
+ {
+  "id": "741292507",
+  "name": "小红书",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/ed/d6/8bedd67e-7aa5-1b70-74ef-248d0a9d8e44/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "小红书 - 你的生活兴趣社区"
+ },
+ {
+  "id": "350962117",
+  "name": "微博",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/f5/9a/17f59acb-2fd8-7d06-aac6-a6cd62b4683b/WeiboAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "微博"
+ },
+ {
+  "id": "432274380",
+  "name": "知乎",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ba/4f/0b/ba4f0bcf-55f2-ae51-4b87-502ae5ea847f/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "知乎"
+ },
+ {
+  "id": "477927812",
+  "name": "百度贴吧",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/fd/5f/adfd5fd0-3762-2b33-8af8-473684f8886a/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "百度贴吧"
+ },
+ {
+  "id": "364183992",
+  "name": "QQ空间",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/c8/9d/cec89d23-e155-3d54-5100-bbaa114d92ab/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "QQ空间"
+ },
+ {
+  "id": "1435602536",
+  "name": "多闪",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/96/e8/c396e8e5-8fe5-40ee-6f03-e823dd1f280b/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "多闪"
+ },
+ {
+  "id": "389801252",
+  "name": "Instagram",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/98/51/5d98512a-c223-3a97-feee-5a77f92cf44a/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Instagram"
+ },
+ {
+  "id": "333903271",
+  "name": "X",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e0/99/d8/e099d857-79d4-9953-5138-c2496707b9e3/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "X"
+ },
+ {
+  "id": "284882215",
+  "name": "Facebook",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/3b/aa/e53baaed-2cb9-2fea-c17c-44ae9755e437/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Facebook"
+ },
+ {
+  "id": "6446901002",
+  "name": "Threads",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/1a/48/1f1a484a-80ae-2fc4-d834-035e704f0164/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Threads"
+ },
+ {
+  "id": "310633997",
+  "name": "WhatsApp",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/2f/43/232f435a-134a-6d3c-19c4-89b50bf25852/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "WhatsApp"
+ },
+ {
+  "id": "686449807",
+  "name": "Telegram",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/86/65/85/866585fb-bc8a-cdfd-df18-759409d68938/Telegram-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Telegram Messenger"
+ },
+ {
+  "id": "985746746",
+  "name": "Discord",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/c4/64/8cc464b3-39ae-5fdc-6b72-3011f0305781/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Discord - Talk, Play, Hang Out"
+ },
+ {
+  "id": "1064216828",
+  "name": "Reddit",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e5/5b/6d/e55b6d86-23c9-7992-737a-b56a9f591a58/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Reddit"
+ },
+ {
+  "id": "447188370",
+  "name": "Snapchat",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/ea/db/01eadb75-dc27-1b59-eebc-0971f56400af/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Snapchat"
+ },
+ {
+  "id": "429047995",
+  "name": "Pinterest",
+  "c": 0,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/57/f3/be/57f3be01-fe71-d500-5b5c-6eaf3fd2abf9/AppIcon-0-0-1x_U007epad-0-1-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Pinterest"
+ },
+ {
+  "id": "736536022",
+  "name": "哔哩哔哩",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/58/c2/3058c2ea-4962-90f6-fa61-c78e2f68d61b/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "哔哩哔哩-弹幕番剧直播高清视频"
+ },
+ {
+  "id": "590338362",
+  "name": "网易云音乐",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/16/5e/ec/165eecfd-abd0-e2dc-c234-a995c42d1bbc/appIconNew-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "网易云音乐-数亿音乐畅听"
+ },
+ {
+  "id": "458318329",
+  "name": "腾讯视频",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/29/bd/0e/29bd0e64-5b83-4e5d-e3ca-bc01b4381cbb/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "腾讯视频-《喜人奇妙夜3》独播"
+ },
+ {
+  "id": "1142110895",
+  "name": "抖音",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/10/1b/d6101b5c-1f52-3623-2514-711a1eec0c87/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "抖音"
+ },
+ {
+  "id": "393765873",
+  "name": "爱奇艺",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/23/f3/6623f361-dfaa-e4c6-1cdd-9d795d5c0ac2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "爱奇艺-《两京十五日》成毅领衔全网独播"
+ },
+ {
+  "id": "336141475",
+  "name": "优酷视频",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "优酷视频-《疾风劲草》全网独播"
+ },
+ {
+  "id": "414603431",
+  "name": "QQ音乐",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/36/a3/9c36a3bf-36f8-beac-3ff4-eb0352093abd/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "QQ音乐 - 听我想听"
+ },
+ {
+  "id": "440948110",
+  "name": "快手",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4b/f6/a5/4bf6a514-8e51-2174-34c3-2fa2ec42f17a/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "快手"
+ },
+ {
+  "id": "472208016",
+  "name": "酷狗音乐",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/88/4c/c7/884cc736-acb8-a199-f111-814f8f41e209/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "酷狗音乐 - 就是歌多"
+ },
+ {
+  "id": "1605585211",
+  "name": "汽水音乐",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ba/70/a4/ba70a4b4-79a5-13f5-f14d-0a66e15f0b44/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "汽水音乐 - 随时听好歌"
+ },
+ {
+  "id": "1468454200",
+  "name": "番茄小说",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e4/90/2e/e4902e88-e349-b160-eb76-ce64b91ac762/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "番茄小说 - 热门漫剧全本小说电子书阅读器"
+ },
+ {
+  "id": "487608658",
+  "name": "QQ阅读",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ce/b5/fe/ceb5fe8f-52a2-170b-d9cb-c37814206f07/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "QQ阅读"
+ },
+ {
+  "id": "6451407032",
+  "name": "红果短剧",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/91/7d/8d917dc9-5788-64b1-1582-a7daf575318e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "红果短剧 - 好内容多品类随心看"
+ },
+ {
+  "id": "425349261",
+  "name": "网易新闻",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0b/48/d3/0b48d3b6-81cc-dafc-e2bb-9683214a1b07/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "网易新闻-头条新闻视频资讯平台"
+ },
+ {
+  "id": "385285922",
+  "name": "乐视视频",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8b/91/a5/8b91a589-d3f4-4f3c-da16-345ae90183ec/AppIcon-iPhone-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "乐视视频 就视不一样"
+ },
+ {
+  "id": "468623917",
+  "name": "千千音乐",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/00/19/14/001914e7-1072-2abd-f102-d118be91e95c/AppIcon-0-0-1x_U007emarketing-0-6-0-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "千千音乐-听见你的世界"
+ },
+ {
+  "id": "324684580",
+  "name": "Spotify",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/7e/e9/b67ee97c-2d08-5e8d-b010-730e05436421/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Spotify: Music and Podcasts"
+ },
+ {
+  "id": "544007664",
+  "name": "YouTube",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/ba/d3/cfbad38b-4063-8c53-7905-955799cb51fa/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "YouTube"
+ },
+ {
+  "id": "363590051",
+  "name": "Netflix",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e0/ae/ba/e0aebafc-ce8d-c03a-24e2-4170b869db28/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Netflix"
+ },
+ {
+  "id": "1446075923",
+  "name": "Disney+",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/82/9c/0f829cae-8083-b346-c954-33ccde053237/AppIcon-0-0-1x_U007emarketing-0-8-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Disney+"
+ },
+ {
+  "id": "545519333",
+  "name": "Prime Video",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/40/2a/72402a2e-2d1c-3fdc-8df0-cf763901294a/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Amazon Prime Video"
+ },
+ {
+  "id": "1666653815",
+  "name": "HBO Max",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9f/06/36/9f0636f9-2a00-d362-c93b-7bd6429f32d5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "HBO Max: Stream Movies & TV"
+ },
+ {
+  "id": "835599320",
+  "name": "TikTok",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "TikTok - Videos, Shop & LIVE"
+ },
+ {
+  "id": "1517783697",
+  "name": "原神",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/61/14/5a/61145a81-aa5b-4976-ad4a-1e2c686f4925/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Genshin Impact"
+ },
+ {
+  "id": "1523037824",
+  "name": "崩坏·星穹铁道",
+  "c": 1,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/f3/ef/30f3ef58-5d14-ee27-ccfa-afa20ff6f1d5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "崩坏：星穹铁道"
+ },
+ {
+  "id": "387682726",
+  "name": "淘宝",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/3a/7e/ad3a7ee2-b3c3-b25a-d3fa-4e7a38bfacea/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "淘宝-年货节！"
+ },
+ {
+  "id": "414245413",
+  "name": "京东",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d2/f1/2f/d2f12f9e-49e3-6909-6fda-7daf39620866/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "京东-又好又便宜"
+ },
+ {
+  "id": "1044283059",
+  "name": "拼多多",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/2a/b4/eb2ab478-e2b2-4c85-a238-47cacea5ff80/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "拼多多 - 多多买菜，百亿补贴"
+ },
+ {
+  "id": "510909506",
+  "name": "闲鱼",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7a/a8/d9/7aa8d9a1-d2d0-4acd-9635-8dec08db4182/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "闲鱼 - 上闲鱼，赚一笔 !"
+ },
+ {
+  "id": "1012871328",
+  "name": "得物",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ff/3c/8c/ff3c8c82-b259-0a68-bcf3-6471f1ba00eb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "得物 - 得到美好事物"
+ },
+ {
+  "id": "818237113",
+  "name": "山姆会员商店",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/07/40/f9/0740f98b-ef88-67e2-c544-236496813727/AppIcon-1x_U007emarketing-0-5-0-85-220-0.png/100x100bb.png",
+  "region": "cn",
+  "full": "山姆会员商店"
+ },
+ {
+  "id": "1063183999",
+  "name": "盒马",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/1f/0a/ee1f0ad2-bc43-0b91-ef5e-225c3cb4af3b/AppIcon-0-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
+  "region": "cn",
+  "full": "盒马 - 鲜美生活"
+ },
+ {
+  "id": "507097717",
+  "name": "阿里巴巴",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/68/a0/1968a03a-9968-6dc9-28e0-b647a836e81b/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "阿里巴巴(1688)-货源批发采购进货市场"
+ },
+ {
+  "id": "417200582",
+  "name": "唯品会",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/80/2c/05/802c053c-573b-72ff-664c-06982900b057/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "唯品会"
+ },
+ {
+  "id": "1485191072",
+  "name": "抖音商城",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0b/fa/d6/0bfad66c-c238-8478-410a-f727d270efa7/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "抖音商城-下单返积分、退货包运费"
+ },
+ {
+  "id": "1002355194",
+  "name": "转转",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/ab/2f/5bab2fd1-700c-ca6c-31ac-f5588a58d190/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "转转-二手官方验"
+ },
+ {
+  "id": "6737541723",
+  "name": "沃尔玛",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/32/0e/6f320ee3-dec6-2d91-1e58-dca1f698ea74/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "沃尔玛"
+ },
+ {
+  "id": "860384719",
+  "name": "微店",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/80/b8/6680b818-eac2-2595-14ef-1738dae1c7b0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "微店"
+ },
+ {
+  "id": "1444411068",
+  "name": "小象超市",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ac/a6/b2/aca6b20d-86ac-7209-06f0-3fb735976e01/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "小象超市"
+ },
+ {
+  "id": "451400917",
+  "name": "一淘",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/7b/48/b97b484a-94e4-f606-9f6e-094ef9553565/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "一淘-淘宝返利官方APP"
+ },
+ {
+  "id": "297606951",
+  "name": "Amazon",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/13/8d/03/138d03ef-29a4-12f2-8ecb-02b84466b6cf/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Amazon Shopping"
+ },
+ {
+  "id": "1641486558",
+  "name": "Temu",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c1/79/47/c17947f4-4a70-df4b-f144-e90a58c23970/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Temu: Shop Like a Billionaire"
+ },
+ {
+  "id": "535509415",
+  "name": "Costco",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/4e/73/464e73a5-b90e-8de7-3f7b-c76e35f2f605/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/100x100bb.png",
+  "region": "us",
+  "full": "Costco"
+ },
+ {
+  "id": "1223471316",
+  "name": "Shop",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/8d/82/668d8208-4547-f94d-de07-6f62199c36a3/AppIconProduction-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Shop: Track, Pay, Discover"
+ },
+ {
+  "id": "314855255",
+  "name": "Best Buy",
+  "c": 2,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f3/47/82/f3478227-7706-b889-e2ed-e35c61085981/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Best Buy: Tech Deals & Savings"
+ },
+ {
+  "id": "1401729613",
+  "name": "飞书",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/c4/1f/d5c41f09-46ff-4a71-0e0c-d94eb2a1fe15/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "飞书 - 字节跳动旗下 AI 工作平台"
+ },
+ {
+  "id": "930368978",
+  "name": "钉钉",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/3e/f8/9e3ef8be-8aa8-bf5d-f9a2-18524a630467/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "钉钉"
+ },
+ {
+  "id": "1087897068",
+  "name": "企业微信",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/ae/3d/18ae3dd3-5808-fa4a-ccdf-1fac368b00f6/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "企业微信"
+ },
+ {
+  "id": "547166701",
+  "name": "百度网盘",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/61/1a/82/611a822d-a7ca-0dff-2b5e-07cb7547c6a0/AppIcon-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "百度网盘"
+ },
+ {
+  "id": "473225145",
+  "name": "QQ邮箱",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/cd/ae/42cdae00-c513-0915-1654-e70adc94201f/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "QQ邮箱"
+ },
+ {
+  "id": "1477376905",
+  "name": "GitHub",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/8f/75/d38f75d4-f768-5449-ac01-1578f6ee7c54/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "GitHub"
+ },
+ {
+  "id": "1232780281",
+  "name": "Notion",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/76/b9/0776b948-de2f-a297-6382-c6f48362e57d/AppIconProd-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Notion: Notes, Tasks, AI"
+ },
+ {
+  "id": "1484048379",
+  "name": "腾讯会议",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/ee/5b/adee5b6e-755a-83be-2a58-fe0877852894/AppIcon-Release-0-0-1x_U007epad-0-9-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "腾讯会议-多人实时视频会议软件"
+ },
+ {
+  "id": "599852710",
+  "name": "WPS",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/c1/8d/b9c18ddb-c6be-bd87-0d10-2c12b1338e46/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "WPS Office - 智能AI办公助手"
+ },
+ {
+  "id": "887314963",
+  "name": "BOSS直聘",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/35/88/5d358816-dc73-9e16-4e7f-6b59cbac7ea6/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "BOSS直聘-招聘求职找工作招人"
+ },
+ {
+  "id": "570060128",
+  "name": "多邻国",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/75/94/127594ad-5261-7242-aa9f-1b8bddcec173/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "多邻国Duolingo英语日语法语"
+ },
+ {
+  "id": "353115739",
+  "name": "有道词典",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/aa/a5/dd/aaa5ddb0-fbbf-b568-0607-80b26accb377/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "网易有道词典-专业查词翻译学习助手"
+ },
+ {
+  "id": "626144601",
+  "name": "滴答清单",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/13/32/1b13327d-ef98-4ec3-d844-01a14ed75409/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+  "region": "cn",
+  "full": "滴答清单: 任务打卡日历番茄钟和时间管理提醒事项"
+ },
+ {
+  "id": "388627783",
+  "name": "扫描全能王",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/3a/e7/f23ae70b-3727-ebf5-c0e1-ed4963f9014d/AppIconLite-0-0-1x_U007ephone-0-6-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "扫描全能王-手机扫描仪 & PDF图片转文字"
+ },
+ {
+  "id": "422689480",
+  "name": "Gmail",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1c/e8/97/1ce897e9-f41e-1997-be2c-7e59182a76ea/gmail_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Gmail - Email by Google"
+ },
+ {
+  "id": "951937596",
+  "name": "Outlook",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/77/d9/31/77d9311c-e81e-3964-489c-19a3833e8d12/AppIcon-outlook.prod-0-0-1x_U007epad-0-1-0-0-0-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Microsoft Outlook"
+ },
+ {
+  "id": "618783545",
+  "name": "Slack",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c1/05/5e/c1055e6e-6cd8-e1fc-e8b0-7e31436f0381/slack_icon_prod-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Slack"
+ },
+ {
+  "id": "281796108",
+  "name": "Evernote",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/af/82/48/af8248e9-4f2e-56a5-1c87-1ec78e0e48c3/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Evernote: AI Notes & Notebook"
+ },
+ {
+  "id": "461504587",
+  "name": "Trello",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/99/d5/07/99d5072f-914d-74ee-df82-fc203b986608/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Trello: Daily Task Tracker"
+ },
+ {
+  "id": "1091189122",
+  "name": "Bear",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/6a/3c/a26a3cf9-e8fa-74f7-4768-94070a55cef8/AppIcon-26-0-0-85-220-0-0-6-0-2x-sRGB-0-0-0.png/100x100bb.png",
+  "region": "us",
+  "full": "Bear: Markdown Notes & Journal"
+ },
+ {
+  "id": "1487937127",
+  "name": "Craft",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/83/77/25837778-7ee2-0cbc-ba38-3f50c75ec974/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Craft: Notes, Docs & Tasks"
+ },
+ {
+  "id": "1444383602",
+  "name": "Goodnotes",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fb/d4/20/fbd420c4-c8ac-be9f-ce5a-fb9760e9f5b2/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Goodnotes: AI Notes, Docs, PDF"
+ },
+ {
+  "id": "462054704",
+  "name": "Word",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/ab/7a/5aab7a3c-27db-3a86-de7e-e0c81f2e4a93/Word_macOS-0-0-85-220-0-0-0-6-0-2x.png/100x100bb.png",
+  "region": "us",
+  "full": "Microsoft Word"
+ },
+ {
+  "id": "586683407",
+  "name": "Excel",
+  "c": 3,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4d/ef/d5/4defd553-6098-40e4-631c-f97f3736608d/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-0-85-220.png/100x100bb.jpg",
+  "region": "us",
+  "full": "Microsoft Excel"
+ },
+ {
+  "id": "423084029",
+  "name": "美团",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "美团-问美团，都安排"
+ },
+ {
+  "id": "351091731",
+  "name": "大众点评",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/08/8a/d7/088ad7d7-4132-3fa9-f205-2f3f6fe592b5/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "大众点评 - 吃喝玩乐指南"
+ },
+ {
+  "id": "554499054",
+  "name": "滴滴出行",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/48/11/bf481140-f21a-9e90-a7fb-ad91708c6626/AppIcon_default-0-0-1x_U007emarketing-0-6-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "滴滴-打车骑车顺风车火车票租车代驾送货加油充电"
+ },
+ {
+  "id": "564818797",
+  "name": "铁路12306",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/05/62/ad056221-9f87-c034-ce27-00c21a921bf3/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "铁路12306"
+ },
+ {
+  "id": "379395415",
+  "name": "携程旅行",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/54/fa/d354fa63-59cb-b16a-71f5-5cfe152b790d/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "携程旅行-订酒店机票火车票"
+ },
+ {
+  "id": "461703208",
+  "name": "高德地图",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/db/ab/af/dbabaf38-596b-d2ef-af4d-102f25082729/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "高德地图-高德打车,导航公交地铁出行"
+ },
+ {
+  "id": "395096736",
+  "name": "去哪儿旅行",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a1/67/72/a167724f-9cc7-8dc6-974f-0f78741077bf/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "去哪儿旅行-订酒店机票火车票"
+ },
+ {
+  "id": "475966832",
+  "name": "同程旅行",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ba/d0/22/bad022ff-6ee5-d912-3d4f-74069c714936/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "同程旅行-订酒店机票火车票,低价打车"
+ },
+ {
+  "id": "480161784",
+  "name": "航旅纵横",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/20/ed/7820ed76-0017-fc6c-9d44-a39dc3eff752/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "航旅纵横-民航官方直销平台"
+ },
+ {
+  "id": "583700738",
+  "name": "中国移动",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/b1/2b/6cb12b04-241d-1b2b-83b9-a73d04ff5200/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国移动（手机营业厅）"
+ },
+ {
+  "id": "513836029",
+  "name": "中国电信",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cd/8b/a7/cd8ba720-a9b2-6d93-668d-6cf2b111372d/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国电信-全国统一官方服务平台"
+ },
+ {
+  "id": "416457422",
+  "name": "中国联通",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/98/31/a9/9831a9c9-10b2-d431-1b4f-4c7fc4044f1f/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国联通"
+ },
+ {
+  "id": "957323480",
+  "name": "米家",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/4b/c4/4f4bc417-9657-287b-c6ac-7e88a4fdda5f/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "米家"
+ },
+ {
+  "id": "1436002627",
+  "name": "个人所得税",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/54/15/0b/54150bd8-7ae2-083e-14c1-1e791f066ef8/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "个人所得税"
+ },
+ {
+  "id": "1039727169",
+  "name": "交管12123",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/89/9f/14899f3b-f775-7ef3-0e17-7dd3c7a9bc9e/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "交管12123"
+ },
+ {
+  "id": "1490383593",
+  "name": "国家医保服务平台",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/22/49/a7224973-00a8-6f8c-5222-ba678a51646a/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.jpeg/100x100bb.png",
+  "region": "cn",
+  "full": "国家医保服务平台"
+ },
+ {
+  "id": "1438998315",
+  "name": "网上国网",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/43/a3/63/43a3636e-7943-87ae-0fd3-8953c4058a9f/AppIcon-0-0-1x_U007ephone-0-6-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "网上国网"
+ },
+ {
+  "id": "480079300",
+  "name": "58同城",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ef/2f/6d/ef2f6d99-628b-e870-8b8a-f05aefcb8e27/AppIcon-0-0-1x_U007emarketing-0-8-0-0-P3-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "58同城-招聘求职找工作家政租房二手房二手车"
+ },
+ {
+  "id": "1232131998",
+  "name": "懂车帝",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/57/ed/8757ed2f-7518-8a61-7c19-e34ef49b3a94/DCDAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "懂车帝-选买新车二手车"
+ },
+ {
+  "id": "401626263",
+  "name": "Airbnb",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/27/a7/00/27a70009-118a-fa8a-6dbd-680dfd4eafc4/AppIcon-0-0-1x_U007epad-0-1-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Airbnb"
+ },
+ {
+  "id": "585027354",
+  "name": "Google Maps",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Google Maps"
+ },
+ {
+  "id": "368677368",
+  "name": "Uber",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/6c/d4/d36cd42b-b8be-1228-2ab4-e5593ca8ab8f/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Uber - Rides, Eats, Hotels"
+ },
+ {
+  "id": "719972451",
+  "name": "DoorDash",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/03/1e/e0/031ee040-f7a7-604a-d52e-f5609049ea08/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "DoorDash: Food, Grocery, More"
+ },
+ {
+  "id": "922103212",
+  "name": "麦当劳",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/e2/28/a5e2284a-b3b7-a133-e944-23440f73d1ab/AppIcon-US-0-0-1x_U007ephone-0-1-0-sRGB-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "McDonald's"
+ },
+ {
+  "id": "529379082",
+  "name": "Lyft",
+  "c": 4,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/20/f2/8b/20f28be4-163c-8667-71a0-2d53949936fc/PassengerRelease-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Lyft"
+ },
+ {
+  "id": "333206289",
+  "name": "支付宝",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/31/ef/a531effa-5ccf-7165-9a9b-040765599c8e/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "支付宝-你的生活伙伴"
+ },
+ {
+  "id": "392899425",
+  "name": "招商银行",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e9/54/73/e954739f-d10a-2446-3a9c-a6f083f079c6/AppIcon26-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "招商银行"
+ },
+ {
+  "id": "600273928",
+  "name": "云闪付",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/32/e7/aa/32e7aa14-8092-6b7c-aca9-2abd839d211a/AppIcon-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/100x100bb.png",
+  "region": "cn",
+  "full": "云闪付-银行业统一移动支付App"
+ },
+ {
+  "id": "423514795",
+  "name": "中国工商银行",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/75/c8/3a/75c83aef-1fa0-1d42-d954-b62d6ec68a10/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国工商银行"
+ },
+ {
+  "id": "391965015",
+  "name": "中国建设银行",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f3/16/a2/f316a254-ac73-e7d3-bdc2-f6c34ae41592/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国建设银行"
+ },
+ {
+  "id": "515651240",
+  "name": "中国农业银行",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/1f/68/141f68e4-112d-40de-0e7a-d1c188d0ce41/AppIcon-Release-1x_U007emarketing-0-6-0-sRGB-85-220-0.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国农业银行"
+ },
+ {
+  "id": "399608199",
+  "name": "中国银行",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ea/f0/0d/eaf00d78-a104-920e-6d3f-c0a1ba3854fd/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "中国银行"
+ },
+ {
+  "id": "493489515",
+  "name": "邮储银行",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/d7/df/4bd7df07-8c75-740d-2c85-b6b37c98b3e1/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "邮储银行"
+ },
+ {
+  "id": "895682747",
+  "name": "京东金融",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8e/41/6c/8e416ce2-73ab-9903-8435-87a113603e5b/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "京东金融-黄金基金理财借贷保险一站式平台"
+ },
+ {
+  "id": "796339836",
+  "name": "平安好车主",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/72/b6/9e72b68a-7a18-7644-4e60-2c662d2f62c0/AppIcon-1x_U007ephone-0-1-0-sRGB-85-220-0.png/100x100bb.png",
+  "region": "cn",
+  "full": "平安好车主—奔赴美好生活"
+ },
+ {
+  "id": "283646709",
+  "name": "PayPal",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/95/68/66956867-8531-3abf-5f47-f69c07b70289/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "PayPal - Pay, Send, Save"
+ },
+ {
+  "id": "298867247",
+  "name": "Chase",
+  "c": 5,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/b8/7d/4fb87d42-71b2-2646-c3bf-59028445bcf8/ChaseLiquidGlass-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Chase Mobile®: Bank & Invest"
+ },
+ {
+  "id": "6448311069",
+  "name": "ChatGPT",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/d5/73/79d57389-3bdc-2667-60a5-bdbfe128f6a5/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "ChatGPT"
+ },
+ {
+  "id": "6737597349",
+  "name": "DeepSeek",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/46/6d/84/466d84f3-078e-847c-5334-0df7c9844442/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "DeepSeek - AI 智能助手"
+ },
+ {
+  "id": "6459478672",
+  "name": "豆包",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5a/6c/14/5a6c148c-e7f6-4f71-75a9-9ae097b0049d/AppIcon-0-0-1x_U007epad-0-8-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "豆包 - 生活工作 AI 助手"
+ },
+ {
+  "id": "6466733523",
+  "name": "千问",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/36/1e/8c/361e8c36-b2bd-c0d3-7a65-b6930108c102/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "千问 - 阿里AI助手"
+ },
+ {
+  "id": "382201985",
+  "name": "百度",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0a/8e/03/0a8e034b-96f9-7889-5924-67d3176275f2/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "百度-AI智能搜索"
+ },
+ {
+  "id": "284815942",
+  "name": "Google",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b8/46/ba/b846ba8e-5fec-0db3-290f-d779a78f016d/SuperG_ios26-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Google"
+ },
+ {
+  "id": "6473753684",
+  "name": "Claude",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7e/d9/86/7ed986b9-62b5-3bb9-46ab-ad8729af801b/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Claude by Anthropic"
+ },
+ {
+  "id": "6477489729",
+  "name": "Gemini",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/0f/0c/6b0f0cc0-8996-e680-a9f7-f6dc48ff9f4a/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Google Gemini"
+ },
+ {
+  "id": "6670324846",
+  "name": "Grok",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/c2/1b/d3c21b38-e64c-29a7-0779-da58cd980db0/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Grok"
+ },
+ {
+  "id": "1160172628",
+  "name": "夸克",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9b/46/8f/9b468f41-f9cd-4203-3a9f-fc4b9fac6365/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "夸克-AI旗舰应用"
+ },
+ {
+  "id": "1458072671",
+  "name": "剪映",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fb/0a/2c/fb0a2c6d-3567-b4d0-138d-f255f22b13c4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "剪映 - 抖音官方AI创作神器"
+ },
+ {
+  "id": "1500526240",
+  "name": "醒图",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/07/ff/4b07fff0-4d78-44ea-5bb7-379b88e914b8/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "醒图 - 全能修图神器"
+ },
+ {
+  "id": "416048305",
+  "name": "美图秀秀",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/21/21/172121ba-7195-4e07-3e44-ee457cc0a61d/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "美图秀秀:视频/图片/Live人像精修工具"
+ },
+ {
+  "id": "6503676563",
+  "name": "即梦AI",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/d1/7e/6cd17efb-231a-5cb9-bb8b-ddf883a8843e/AppIcon-0-0-1x_U007ephone-0-1-P3-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "即梦AI - 抖音旗下AI图片和视频工具"
+ },
+ {
+  "id": "6670396916",
+  "name": "可灵AI",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/d3/2d/9dd32d90-5e3e-f8be-2ed6-17b79498eaf0/AppIconKlingapp-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "可灵AI - AI图片&视频创作工具"
+ },
+ {
+  "id": "1503466530",
+  "name": "迅雷",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d9/ce/8f/d9ce8f00-823e-6f70-a018-89b429ea2f21/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "迅雷-高速传输,网盘,4K原画"
+ },
+ {
+  "id": "586871187",
+  "name": "UC浏览器",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/5c/ac/c55cac09-59a0-0e08-97e3-09d657bd8318/AppIcon-0-0-1x_U007emarketing-0-5-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "UC浏览器-随心搜·畅快看"
+ },
+ {
+  "id": "6755949705",
+  "name": "夸克网盘",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/02/69/e1/0269e1f4-1ace-5a2c-2067-75319a9e09fd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "夸克网盘-Live图无损，极速无广"
+ },
+ {
+  "id": "370139302",
+  "name": "QQ浏览器",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b6/88/68/b68868c9-0967-95eb-3a42-10eed48ccd7c/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "QQ浏览器-腾讯AI浏览器"
+ },
+ {
+  "id": "406170251",
+  "name": "倒数日",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/50/e3/60/50e360f4-3c3a-9ca1-ac66-76105c0d0ffb/AppIconDefault-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "倒数日 · Days Matter"
+ },
+ {
+  "id": "6480136315",
+  "name": "Suno",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/89/7e/b6897ed5-4b87-23c4-d7b1-9f88c0646db2/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "Suno - AI Songs & Music Maker"
+ },
+ {
+  "id": "1500855883",
+  "name": "CapCut",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/48/2d/d4482d7c-f7a5-766b-2a1f-44eca137af13/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+  "region": "us",
+  "full": "CapCut: Video & Photo Editor"
+ },
+ {
+  "id": "535886823",
+  "name": "Chrome",
+  "c": 6,
+  "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/73/13/9d73139c-5b2b-1196-dfb9-29c1defe095e/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.png",
+  "region": "cn",
+  "full": "Google Chrome"
+ }
+]
