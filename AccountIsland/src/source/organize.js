@@ -1,28 +1,39 @@
 // Keep the current list live until the whole proposed change has been written.
 let committingBatch=false
-async function commitBatch(next,message,home=false,undo=true){
-  if(committingBatch)return
-  const previous=data,form=$('#editor')
+async function commitBatch(next,message,home=false,undo=true,after=null,keepOpen=false,checkCopy=false){
+  if(committingBatch||committingTransfer)return false
+  const previous=data,form=dialog.open?$('#editor'):null
   if(readOnly||!$('#warning').hidden){
     feedback('请先处理首页的保存提示，当前记录没有改变。')
-    return
+    return false
   }
   committingBatch=true
   if(form)form.inert=true
   let ok=false
-  try{ok=await save(next)}
+  try{ok=await save(next,checkCopy)}
   finally{committingBatch=false;if(form)form.inert=false}
   if(!ok){
-    feedback($('#warning').hidden?'未能写入，原记录已保留。请检查可用空间后重试。':$('#warning').textContent)
-    return
+    feedback($('#warning').hidden?(saveProblem||'未能写入，原记录已保留。请检查可用空间后重试。'):$('#warning').textContent)
+    return false
   }
   data=next
-  dismiss()
+  recordLocalChange(previous,next,checkCopy)
+  if(!keepOpen)dismiss()
+  if(![':none',':multi'].includes(state.bind)&&!lookup(state.bind))state.bind=''
+  if(state.category>=defaultGroups.length+data.categories.length)state.category=-1
+  if(after)after()
   if(home){
     state.listSort=0
     navigate(0)
   }else draw()
-  toast(message,undo?()=>{data=previous}:null)
+  if(message)toast(message,undo?()=>commitBatch(previous,'已撤销',false,false,()=>{
+    if(typeof undo==='function')undo()
+    reset()
+  }):null)
+  return true
+}
+function changeAccount(a,patch,message,undo=true){
+  return commitBatch({...data,accounts:data.accounts.map(item=>item.id===a.id?{...item,...patch}:item)},message,false,undo)
 }
 function matchesBinding(a,key){
   if(!key)return true
@@ -52,6 +63,7 @@ function bindingHub(){
     ${btn('organize-links','整理','',b.id,'link-btn','整理'+b.label)}
   </div>`).join('')
   show('我的绑定',`<div class="hub-stats">${counters}</div>
+    ${data.bindings.length?pref('link-2','switch-plan','绑定关系与换号','按手机号或邮箱查看换绑进度'):''}
     <div class="contact-list">${entries}</div>
     <p class="batch-caption">同一个账号可以绑定多个号码或邮箱。点左侧查看账号，点「整理」批量修改。</p>`,
     btn('new-bind','新增绑定','plus','','link-btn')+btn('organize-links','给账号添加绑定','link-2',':all','primary'))
@@ -186,6 +198,7 @@ function previewImport(incoming){
       </details>`:''}
       <label><input type="radio" name="method" value="replace"><span><b>完整替换</b><small>只保留备份中的记录和顺序。本机独有的内容${recentItems().length?'和最近删除的 '+recentItems().length+' 条记录':''}会被移除。</small></span></label>
     </div>`:''}
+    ${plan?mergeOptions(plan):''}
     <p id="import-summary" class="batch-summary" role="status"></p>`,cancel()+submit('确认恢复'))
   dialog.classList.add('organizer')
   if(c?.conflicts)renderComparisons(plan.merged,plan.differences)
@@ -194,22 +207,24 @@ function previewImport(incoming){
   const updates=()=>Array.from(document.querySelectorAll('#editor [name=replaceAccount]:checked'),x=>plan.differences[+x.value])
   function refresh(){
     const merge=merging()
-    const n=merge?updates().length:0
+    const keep=merge&&$('#keep-both')?.checked
+    const n=merge&&!keep?updates().length:0
+    if($('.merge-extras'))$('.merge-extras').hidden=!merge
+    for(const box of dialog.querySelectorAll('[name=replaceAccount]'))box.disabled=!!keep
     if($('.import-diffs'))$('.import-diffs').hidden=!merge
-    button.disabled=merge&&!change&&!n
+    button.disabled=merge&&!change&&!n&&!extraSelection()
     button.className=hasData&&!merge?'danger':'primary'
     button.textContent=merge?(n?'确认合并':'确认补充'):hasData?'确认替换':'确认恢复'
     $('#import-summary').textContent=button.disabled?(c.conflicts?'没有新记录。可展开差异，勾选需要更新的账号。':'本机已有全部记录，无需重复导入。'):
-      (merge?'合并后共 ':'恢复后共 ')+(merge?plan.merged:incoming).accounts.length+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
+      (merge?'合并后共 ':'恢复后共 ')+((merge?plan.merged:incoming).accounts.length+(keep?c.conflicts:0))+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
   }
   $('#editor').onchange=refresh
   refresh()
   formSubmit(()=>{
     const merge=merging()
     if(button.disabled)return
-    const next=merge?{...data,...plan.merged,accounts:plan.merged.accounts.slice()}:incoming
-    if(merge)for(const diff of updates())next.accounts[diff.index]=diff.incoming
-    const commit=()=>commitBatch(next,merge?'已合并备份':'已恢复备份',true)
+    const next=merge?mergedResult(plan,updates()):incoming
+    const commit=()=>commitImport(next,merge?'已合并备份':'已恢复备份')
     if(hasData)verifyFor(merge?'从备份合并记录':'用备份替换现有记录',commit)
     else commit()
   })

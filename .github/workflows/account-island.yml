@@ -1,0 +1,49 @@
+name: AccountIsland
+on:
+  push:
+    branches: [develop, main]
+    paths: ['AccountIsland/**', '.github/workflows/account-island.yml']
+  pull_request:
+    paths: ['AccountIsland/**', '.github/workflows/account-island.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: AccountIsland/src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild the offline page and verify artifacts
+        run: python3 tools/verify_release.py
+      - name: Exercise recovery and cross-platform migration with sample records
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
+          ./node_modules/.bin/playwright-core install --with-deps chromium webkit
+          export CHROME_PATH="$(node -p 'require("playwright-core").chromium.executablePath()')"
+          mkdir -p previews
+          unzip -q ../iPhone/Bindly.zip -d Bindly-Local
+          cp ../iPhone/Haoyu-iPhone.hyu .
+          node tools/integrity-check.cjs
+          node tools/care-check.cjs
+          node tools/iphone-update.cjs
+  ios-preview:
+    runs-on: macos-15
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: AccountIsland/src/ios
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build unsigned iOS simulator preview
+        run: |
+          python3 prepare.py
+          xcodebuild -project AccountIsland.xcodeproj -target AccountIsland -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO "ARCHS=$(uname -m)" build
+          test -f build/Debug-iphonesimulator/AccountIsland.app/ui.html

@@ -46,7 +46,7 @@ phoneApp=(()=>{
       <div class="list-actions">
         ${count?ib('select-records','多选账号','circle-check','','multi-start'):''}
         ${ib('filters',filtered?'筛选账号，已启用':'筛选账号','sliders-horizontal','',filtered?'on':'')}
-        ${ib('sort','排序，'+sorts[state.sort],'arrow-up-down','',state.sort?'on':'')}
+        ${ib('sort',innerWidth<375?'排序与视图':'排序，'+sorts[state.sort],'arrow-up-down','',state.sort?'on':'')}
         ${ib('view',state.view?'切换到列表视图':'切换到网格视图',state.view?'list':'grid-2x2',state.view?0:1)}
       </div>
     </div>`
@@ -113,8 +113,7 @@ phoneApp=(()=>{
       const value=input.value.trim()
       if(value===previous){dismiss();return}
       if(value.length>noteLimit||/[\x00-\x08\x0b-\x1f]/.test(value))return alertField('note','请检查备注中的特殊字符或长度')
-      a.note=value
-      changed(value?'备注已保存':'备注已清除',()=>{a.note=previous})
+      changeAccount(a,{note:value},value?'备注已保存':'备注已清除')
     })
     if(!previous)input.focus()
   }
@@ -401,7 +400,8 @@ phoneApp=(()=>{
   }
   async function saveFile(){
     try{
-      await navigator.share({files:[asFile(backup(data))]})
+      const text=exportable()
+      if(text){await navigator.share({files:[asFile(text)]});backupMarked(text)}
     }catch(error){
       if(error.name!=='AbortError')feedback('无法打开共享菜单，请改用“导出 JSON 备份”。')
     }
@@ -415,6 +415,6 @@ phoneApp=(()=>{
   if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{check();checkBuild()})
   if(standalone&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{})
   check()
-  return {...controls,welcome,guide,setting,check:()=>check(status==='failed'),fileOption,saveFile}
+  return {...controls,welcome,guide,setting,check:()=>check(status==='failed'),offlineStatus:()=>messages[status],fileOption,saveFile}
 })()
 

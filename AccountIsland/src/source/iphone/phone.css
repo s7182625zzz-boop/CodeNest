@@ -239,7 +239,8 @@
   .list-heading b{font-size:16px}
   .list-heading{gap:4px}
   .phone-tools{gap:0}
-  .phone-tools .id-eye{width:38px}
+  .phone-tools .id-eye,.phone-tools .list-actions .iconbtn{width:44px;min-width:44px;height:44px}
+  .phone-tools .list-actions [data-action=view]{display:none}
 }
 @media(max-width:740px) and (min-height:451px){
   main:has(.intro-brand) #header{display:none}

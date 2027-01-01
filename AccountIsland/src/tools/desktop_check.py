@@ -132,9 +132,9 @@ class Check(app.Desktop):
         document.querySelector('.bulk-user input').value='只填昵称';
         document.querySelectorAll('.bulk-id input')[1].value='00000012';
         document.querySelector('#editor').requestSubmit();
-        !dialog.open"""
+        committingBatch && dialog.open && data.accounts.length===32"""
         yield time.monotonic()+.5
-        yield "!writeCount && document.querySelector('#warning').hidden"
+        yield "!dialog.open && !committingBatch && !writeCount && document.querySelector('#warning').hidden"
         reopened=json.loads(app.Vault(self.vault.path.parent).read())["accounts"]
         assert len(reopened)==34
         assert [(a['user'],a.get('accountId',''),a.get('note',''),a['links']) for a in reopened[:2]]==[

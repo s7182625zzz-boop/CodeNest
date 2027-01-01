@@ -1,4 +1,4 @@
-# 号屿 1.2 源码
+# 号屿 1.3.0 源码
 
 成品和安装流程请看 [设备选择](../README.md#选择设备)。以下命令从本目录运行。发布包包含可运行的版本，源码目录不附带开发环境、签名私钥或用户数据。
 
@@ -27,6 +27,10 @@ Get-FileHash .\index.html -Algorithm SHA256
 | Windows | `python build.py` | `tools/python-build/runtime/` 下的 Python 3.12 x64 嵌入版，`tools/python-build/` 下的 pythonnet、clr_loader、cffi、pycparser、distlib 和 segno 的 wheel 文件，`tools/webview2/` 下解包的 WebView2 SDK |
 
 ## 验证
+
+运行 `python tools/verify_release.py`，核对五个分发文件、内部文件、文档链接和网页重建结果。该命令会重建当前源码目录中的 `index.html`。
+
+持续集成使用 Chromium 和 WebKit 运行 `tools/integrity-check.cjs`、`tools/care-check.cjs` 和 `tools/iphone-update.cjs`，覆盖保存失败、同名账号、加密迁移、导入恢复与离线更新。另在 macOS 构建[原生 iOS 工程预览](ios/README.md)的未签名模拟器版本。
 
 生成网页版后，准备 Node.js、Playwright Core 和 Chrome。可在本目录安装 `playwright-core`，或将 `PW_PATH` 指向本地包目录。非默认安装路径可通过 `CHROME_PATH` 指定浏览器。先创建 `previews/` 目录，再运行 `node tools/check.cjs`。
 

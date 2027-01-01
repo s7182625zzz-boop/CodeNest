@@ -224,7 +224,7 @@ async function run(){
     assert(await a.locator('#workspace').isVisible())
     await w.click('.get-started [data-action=sample]')
     await submit(w)
-    await w.waitForFunction(()=>mock.writes===1)
+    await w.waitForFunction(()=>mock.writes===1&&!committingBatch&&!dialog.open&&data.accounts.length===32)
     await w.evaluate(async()=>{
       data.categories.push({name:'影视收藏',avatar:'game'})
       data.accounts[1].c=defaultGroups.length

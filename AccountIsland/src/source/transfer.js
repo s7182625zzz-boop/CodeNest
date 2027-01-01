@@ -1,4 +1,4 @@
-// Only bundled into the two installed apps. The transfer code never enters the file.
+// All platforms use the same file format. The transfer code never enters the file.
 let reminderTime='09:00'
 let hideTransferCode=null
 let committingTransfer=false
@@ -66,11 +66,11 @@ function transferHome(){
   const hasRecords=data.bindings.length+data.accounts.length+data.categories.length>0
   show('换机迁移',`<section class="transfer">
     <div class="route-art" aria-hidden="true">${icon(from,32)}<i></i>${icon('lock-keyhole',20)}<i></i>${icon(to,32)}</div>
-    <h3>电脑与安卓之间迁移</h3>
-    <p>用数据线或系统文件分享传递加密文件，在另一台设备上输入迁移码。</p>
+    <h3>加密备份与换机</h3>
+    <p>在 iPhone、安卓、Windows 和网页版之间传递文件。迁移码与文件请分开保存。</p>
     ${hasRecords?pref('upload','send-transfer','从这台设备导出',data.accounts.length+' 个账号 · '+data.bindings.length+' 个绑定方式') : ''}
     ${pref('folder-open','open-transfer','从另一台设备导入','选择 .haoyu 文件或原有 JSON 备份')}
-    <input id="shift-file" type="file" accept=".haoyu,.json,application/json" hidden>
+    <input id="shift-file" type="file" ${phoneApp||isIOS?'':'accept=".haoyu,.json,application/json"'} hidden>
     <div class="tip">${icon('shield-check',19)}<span>导入前可以预览。默认合并，保留本机记录。备注、照片、分类、到期日和提前提醒天数会一起迁移。</span></div>
     </section>`)
   const file=$('#shift-file')
@@ -93,28 +93,47 @@ async function sendTransfer(){
   const filename='号屿-'+deltaDate(0)+'-'+Date.now().toString().slice(-5)+'.haoyu'
   try{
     feedback('正在加密，请选择文件保存位置…')
-    const text=await sealTransfer(backup(data),code)
+    const raw=exportable()
+    if(!raw)return
+    const text=await sealTransfer(raw,code)
     if(!dialog.open||!form.isConnected)return
-    const saved=await nativeCall('export',JSON.stringify({filename,text}))
+    const saved=!onDevice||await nativeCall('export',JSON.stringify({filename,text}))
     if(!dialog.open||!form.isConnected)return
     if(!saved){feedback('已取消，未创建迁移文件');return}
-    show('迁移文件已保存',`<section class="transfer">
+    if(onDevice)backupMarked(raw)
+    show(onDevice?'迁移文件已保存':'保存加密备份',`<section class="transfer">
       <h3>请先记下迁移码</h3>
-      <p>在另一台设备的「换机迁移」中选择刚保存的文件，输入下面的迁移码。</p>
+      <p>${onDevice?'在另一台设备的「换机迁移」中选择刚保存的文件，输入下面的迁移码。':'记下迁移码，然后点「保存加密文件」。恢复时在「换机迁移」选择 .haoyu 文件。'}</p>
       <div class="pass-box"><code id="transfer-code"></code>
       <button type="button" class="secondary" id="transfer-copy"></button></div>
       <div class="tip">${icon('key-round',19)}<span>迁移码不会保存。请与文件分开保管。忘记后需在原设备重新导出。</span></div>
-      </section>`,btn('locate-transfer',isAndroid?'分享加密文件':'打开所在文件夹',isAndroid?'share-2':'folder-open','','secondary')+btn('close','我已记下','','','primary'))
-    $('[data-action=locate-transfer]').onclick=()=>nativeCall('locate-transfer').catch(e=>feedback(e.message))
+      </section>`,(isIOS?'':onDevice?btn('locate-transfer',isAndroid?'分享加密文件':'打开所在文件夹',isAndroid?'share-2':'folder-open','','secondary'):'<button type="button" class="primary" id="save-encrypted">保存加密文件</button>')+
+      btn('close',onDevice?'我已记下':'完成','','',onDevice?'primary':'secondary'))
+    if(onDevice&&!isIOS)$('[data-action=locate-transfer]').onclick=()=>nativeCall('locate-transfer').catch(e=>feedback(e.message))
+    if(!onDevice)$('#save-encrypted').onclick=async()=>{
+      const file=new File([text],filename,{type:'application/octet-stream'})
+      try{
+        if(phoneApp&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]})
+        else download(text,file.type,filename)
+        backupMarked(raw)
+        feedback('请确认文件已保存，再关闭迁移码。')
+      }catch(error){
+        if(error.name!=='AbortError'){
+          download(text,file.type,filename)
+          feedback('已改用浏览器下载，请确认文件已保存。')
+        }
+      }
+    }
     const field=$('#transfer-code'),copy=$('#transfer-copy')
     const display=()=>{
       field.textContent=code.match(/.{4}/g).join(' ')
       copy.textContent='复制迁移码'
-      copy.onclick=()=>copyRecord(code)
+      copy.onclick=()=>onDevice?copyRecord(code):hideTransferCode()
+      if(!onDevice)copy.textContent='隐藏迁移码'
     }
     hideTransferCode=()=>{
       field.textContent='•••• •••• •••• ••••'
-      copy.textContent='验证后查看'
+      copy.textContent=onDevice?'验证后查看':'再次查看'
       copy.onclick=()=>verifyFor('查看迁移码',display)
     }
     dialog.addEventListener('close',()=>{
@@ -154,57 +173,52 @@ async function readTransfer(file){
   }catch{feedback('无法识别文件，请选择号屿导出的迁移文件或 JSON 备份')}
 }
 function previewTransfer(incoming){
-  const {merged,counts:c,differences}=mergeTransfer(data,incoming)
+  const plan=mergeTransfer(data,incoming)
+  const {merged,counts:c,differences}=plan
   const changed=c.added+c.categories+c.bindings
   show('导入预览',`<section class="transfer">
     <div class="transfer-counts">${[[c.added,'新增账号'],[c.same,'重复跳过'],[c.conflicts,'信息不同']].map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')}</div>
-    <p>新增 ${c.bindings} 个绑定方式、${c.categories} 个分类。相同手机号、邮箱和同名分类沿用本机设置。</p>
+    <p>新增 ${c.bindings} 个绑定方式、${c.categories} 个分类。默认保留本机已有信息。</p>
+    <label class="field">迁移方式<select id="merge-mode"><option value="merge">智能合并</option><option value="append">只补充新记录</option><option value="replace">完整换机</option></select></label>
+    <div id="merge-tuning">${mergeOptions(plan)}
     ${c.conflicts?`<label class="field">以下账号信息不同<select id="conflict-rule"><option value="local">全部保留本机信息</option><option value="incoming">全部使用导入信息</option><option value="some" disabled>仅更新勾选的账号</option></select></label>
     ${comparisonList(differences)}
     <small class="diff-hint">勾选要更新的账号。箭头左侧是本机信息，右侧是导入信息。</small>`:''}
-    <div class="tip">${icon('repeat-2',19)}<span>合并后共 ${merged.accounts.length} 个账号。原来的顺序不变，新账号排在后面。</span></div>
+    </div><label class="option-line" id="replace-caution" hidden><input type="checkbox">确认替换本机账号、分类、绑定和最近删除的内容</label>
+    <div class="tip">${icon('repeat-2',19)}<span id="result-count"></span></div>
     </section>`,btn('transfer','返回','','','secondary')+submit('确认合并'))
   renderComparisons(merged,differences)
   const form=$('#editor'),rule=$('#conflict-rule'),button=form.querySelector('[type=submit]')
   const boxes=Array.from(form.querySelectorAll('[name=replaceAccount]'))
+  const method=$('#merge-mode'),caution=$('#replace-caution input')
   const update=()=>{
+    const replace=method.value==='replace',tune=method.value==='merge'
+    $('#merge-tuning').hidden=!tune
+    $('#replace-caution').hidden=!replace
+    if(!replace)caution.checked=false
+    const both=tune&&$('#keep-both')?.checked
+    for(const box of boxes)box.disabled=!!both
+    if(rule)rule.disabled=!!both
     const checked=boxes.filter(x=>x.checked).length
     if(rule)rule.value=!checked?'local':checked===boxes.length?'incoming':'some'
-    button.disabled=!changed&&!checked
-    button.textContent=button.disabled?'无需导入':'确认合并'
+    button.disabled=replace?!caution.checked:!changed&&!(tune&&(checked||extraSelection()))
+    button.textContent=replace?'确认替换':button.disabled?'无需导入':tune?'确认合并':'确认补充'
+    button.className=replace?'danger':'primary'
+    $('#result-count').textContent='导入后共 '+(replace?incoming.accounts.length:merged.accounts.length+(both?c.conflicts:0))+' 个账号。'+(replace?'仅保留文件里的记录与顺序。':'未选择更新的本机信息保持不变。')+'本次打开期间可在「数据安全」回退。'
   }
   if(rule)rule.onchange=()=>{
     boxes.forEach(x=>x.checked=rule.value==='incoming')
     update()
   }
-  boxes.forEach(x=>x.onchange=update)
+  form.addEventListener('change',update)
   update()
   formSubmit(()=>{
     if(button.disabled)return
-    verifyFor('确认合并迁移记录',async()=>{
+    verifyFor(method.value==='replace'?'替换本机记录':'确认合并迁移记录',async()=>{
       if(!form.isConnected||button.disabled)return
-      button.disabled=true
-      committingTransfer=true
-      form.inert=true
-      try{
-        const result={...data,...merged,accounts:merged.accounts.slice()}
-        boxes.forEach((x,i)=>{
-          if(x.checked)result.accounts[differences[i].index]=differences[i].incoming
-        })
-        const text=localText(result)
-        if(new Blob([text]).size>16000000)throw Error('合并后超过 16 MB，请减少图片再试')
-        await writing
-        writeCount++
-        try{await nativeCall('write',text)}finally{writeCount--}
-        const prior=data
-        lastSaved=text
-        data=result
-        committingTransfer=false
-        $('#warning').hidden=true
-        dismiss();state.listSort=0;navigate(0);transmitReminders()
-        toast('合并完成，现有 '+data.accounts.length+' 个账号',()=>{data=prior})
-      }catch(e){feedback('未能合并。'+e.message);update()}
-      finally{committingTransfer=false;form.inert=false}
+      const updates=differences.filter((_,i)=>boxes[i].checked)
+      const result=method.value==='replace'?incoming:mergedResult(plan,updates,method.value==='append')
+      await commitImport(result,method.value==='replace'?'已完成换机':'合并完成')
     })
   })
 }

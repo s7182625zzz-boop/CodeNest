@@ -55,8 +55,10 @@ def web():
         x["img"]="data:image/jpeg;base64,"+encoded((ROOT/"assets"/(str(x["id"])+".jpg")).read_bytes())
         apps.append(x)
     html=read(SRC/"shell.html").replace("/*STYLES*/","\n".join([read(SRC/"style.css"),read(SRC/"glass.css"),scenery(),read(SRC/"themes.css"),read(SRC/"settings.css"),read(SRC/"organize.css"),read(SRC/"selection.css"),read(SRC/"library.css")]))
+    html=html.replace("</style>",read(SRC/"transfer.css")+"\n"+read(SRC/"care.css")+"\n</style>",1)
     html=html.replace("/*BUNDLE*/","const bundle="+compact(dict(icons=icons,apps=apps)))
     html=html.replace("/*LOGIC*/","\n".join(read(SRC/f) for f in ("model.js","device.js","merge.js","organize.js","agenda.js","selection.js","library.js","app.js")))
+    html=html.replace("// DEVICE_EXTENSIONS",read(SRC/"transfer.js")+"\n"+read(SRC/"care.js"),1)
     html=html.replace("/*BRAND_SVG*/",read(SRC/"brand.svg").strip())
     html=html.replace("/*FAVICON*/",encoded((SRC/"favicon.png").read_bytes()))
     html=html.replace("<!--CREDITS-->","<!-- App artwork from Apple App Store. See tools/apps.json for source URLs.\n"+read(vendor/"LICENSE")+"-->")
@@ -67,8 +69,7 @@ def web():
 
 def native_page(html,platform):
     html=html.replace("const platform='web'",f"const platform='{platform}'")
-    html=html.replace("// DEVICE_EXTENSIONS",read(SRC/"transfer.js"),1)
-    return html.replace("</style>",read(SRC/"transfer.css")+"\n</style>",1)
+    return html
 
 
 def android(html):

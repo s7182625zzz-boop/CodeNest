@@ -56,3 +56,7 @@ desktop.ini
 /src/tools/python-build/
 /src/tools/android-build/
 /src/tools/webview2/
+/src/ios/ui.html
+/src/ios/Assets.xcassets/
+/src/ios/AccountIsland.xcodeproj/
+/src/ios/build/

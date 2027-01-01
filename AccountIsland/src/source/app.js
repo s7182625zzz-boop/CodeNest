@@ -42,7 +42,7 @@ const sorts=['手动排序','最近添加','到期时间','应用名称','近期
 const tabNames=['全部账号','已填日期','7 天内到期','历史日期']
 const tabTitle=j=>j===1&&state.page===1?(agenda.period?(agenda.period.length===7?'月内到期':'当天到期'):'全部日期'):tabNames[j]
 const brand=`/*BRAND_SVG*/`
-let data=blankData(),readOnly=false,lastSaved=null,writing=Promise.resolve(),writeCount=0
+let data=blankData(),readOnly=false,lastSaved=null,writing=Promise.resolve(),writeCount=0,saveProblem=''
 const state={
   page:0,category:-1,bind:'',q:'',mask:true,listSort:0,view:0,tab:0,filter:-1,alertsOnly:false,
   idHidden:onDevice||prefValue('hide-id','0')==='1',flags:[],library:'mine',
@@ -60,16 +60,24 @@ function storageFailure(text){
   warning.textContent=text
   warning.hidden=false
 }
-const save=(records=data)=>{
+const save=(records=data,checkCopy=false)=>{
+  saveProblem=''
   if(readOnly)return false
   const staged=records!==data
   try{
     const serialized=localText(records)
-    if(new Blob([serialized]).size>16000000)throw Error()
+    if(new Blob([serialized]).size>16000000){
+      saveProblem='记录超过 16 MB。请减少图片后重试，本机原记录已保留。'
+      return false
+    }
     if(onDevice){
       writeCount++
       writing=writing.then(async()=>{
         await nativeCall('write',serialized)
+        if(checkCopy){
+          try{if(await nativeCall('load')!==serialized)throw Error()}
+          catch{storageFailure('写入后无法核对本机副本。已暂停写入，请保留原文件和备份，重新打开核对。');return false}
+        }
         lastSaved=serialized
         $('#warning').hidden=true
         transmitReminders()
@@ -85,11 +93,16 @@ const save=(records=data)=>{
         return false
       }
       localStorage.setItem(KEY,serialized)
+      if(checkCopy&&localStorage.getItem(KEY)!==serialized){
+        storageFailure('写入后记录发生变化。请保留备份，刷新并重新核对。')
+        return false
+      }
       lastSaved=serialized
       $('#warning').hidden=true
     }
     return true
-  }catch{
+  }catch(error){
+    saveProblem=error.name==='QuotaExceededError'?'本机存储空间不足。请释放空间后重试，原记录已保留。':'记录未写入，请检查输入内容、图片大小和可用空间。'
     if(!staged)storageFailure('本次改动未能写入本机，请检查可用空间或图片大小。关闭前请导出 JSON 备份。')
     return false
   }
@@ -105,6 +118,7 @@ window.addEventListener('storage',e=>{
   }
   try{
     data=e.newValue?readLocal(e.newValue):blankData()
+    recoveryPoint=null
     lastSaved=e.newValue
     pendingUndo=null
     navigate(0)
@@ -123,17 +137,6 @@ function dismiss(){
   appearance.endPreview()
   pop.hidePopover()
   dialog.close()
-}
-function changed(message,undo){
-  dismiss()
-  if(![':none',':multi'].includes(state.bind)&&!lookup(state.bind))state.bind=''
-  const stored=save()
-  draw()
-  if(message){
-    const notify=ok=>toast(ok?message:'未写入本机，请导出备份',undo)
-    if(stored instanceof Promise)stored.then(notify)
-    else notify(stored)
-  }
 }
 function nav(){
   const chosen=state.category
@@ -445,13 +448,12 @@ function bindingForm(b,back=''){
     if(data.bindings.some(x=>b?.id!==x.id&&normalized(x.value)===normalized(value)))return fail('这个绑定方式已经存在')
     if(!label)return alertField('label','请填写名称')
     const item={id:b?.id||id(),value,label,style:f.has('style')?+f.get('style'):style,avatar:f.get('avatar'),cover:f.get('cover')}
-    if(b)Object.assign(b,item)
-    else data.bindings.push(item)
-    if(back){
-      save();draw();bulk.links.push(item.id)
+    const bindings=b?data.bindings.map(x=>x===b?item:x):[...data.bindings,item]
+    commitBatch({...data,bindings},'绑定已保存',false,false,back?()=>{
+      bulk.links.push(item.id)
       if(back==='bulk')picker()
       else confirmApps()
-    }else changed('绑定已保存')
+    }:null,!!back)
   })
 }
 function alertField(name,msg){
@@ -468,16 +470,23 @@ function removeBinding(b){
       btn('binding-view','查看关联账号','',b.id,'secondary')+submit('删除绑定'))
   }else show('删除绑定',`<p class="explain">确定删除「${esc(b.label)}」吗？</p>`,cancel()+submit('删除绑定'))
   formSubmit(f=>{
-    const before=structuredClone(data)
-    for(const a of data.accounts)if(a.links.includes(b.id)){
+    const next=structuredClone(data),changedIds=new Set()
+    for(const a of next.accounts)if(a.links.includes(b.id)){
+      changedIds.add(a.id)
       a.links=a.links.filter(k=>k!==b.id)
       const dest=f.get('dest')
       if(dest&&!a.links.includes(dest))a.links.push(dest)
     }
 
-    for(const {account} of data.recent||[])account.links=account.links.filter(key=>key!==b.id)
-    data.bindings=data.bindings.filter(x=>x!==b)
-    changed('已移除绑定',()=>data=before)
+    const keys=new Map()
+    for(const a of next.accounts){
+      const key=accountKey(a),other=keys.get(key)
+      if(other&&(changedIds.has(other.id)||changedIds.has(a.id)))return feedback('「'+a.name+'」会出现无法区分的同名账号。请先补充账号 ID 或选择其他绑定。')
+      keys.set(key,a)
+    }
+    for(const {account} of next.recent||[])account.links=account.links.filter(key=>key!==b.id)
+    next.bindings=next.bindings.filter(x=>x.id!==b.id)
+    commitBatch(next,'已移除绑定')
   })
 }
 async function localPicture(file,width,height){
@@ -631,23 +640,23 @@ function categoryForm(index=-1){
     const label=f.get('categoryName').trim()
     if(!checkCategory(label,'categoryName',index))return
     const entry={name:label,avatar:f.get('avatar')}
-    if(editing)data.categories[index-defaultGroups.length]=entry
-    else data.categories.push(entry)
-    changed(editing?'分类已更新':'分类已添加，可在账号详情中选择')
+    const categories=data.categories.slice()
+    if(editing)categories[index-defaultGroups.length]=entry
+    else categories.push(entry)
+    commitBatch({...data,categories},editing?'分类已更新':'分类已添加，可在账号详情中选择',false,false)
   })
 }
 function removeCategory(index){
   const used=data.accounts.some(a=>a.c===index)
   const label=groups[index][0]
   ask('删除分类',`确认删除「${label}」吗？${used?'该分类下的账号将回到应用默认分类，自定义应用将归入未分类。':''}`, '删除分类',()=>{
-    const before=structuredClone(data)
-    for(const a of [...data.accounts,...(data.recent||[]).map(item=>item.account)]){
+    const next=structuredClone(data)
+    for(const a of [...next.accounts,...(next.recent||[]).map(item=>item.account)]){
       if(a.c===index)a.c=byName.get(a.name.toLowerCase())?.c??uncategorized
       else if(a.c>index)a.c--
     }
-    data.categories.splice(index-defaultGroups.length,1)
-    state.category=-1;reset()
-    changed('已删除分类，账号已保留',()=>data=before)
+    next.categories.splice(index-defaultGroups.length,1)
+    commitBatch(next,'已删除分类，账号已保留',true)
   },true)
 }
 const chips=(key,selected)=>`<div class="chips">${['全部',...defaultGroups.slice(0,uncategorized).map(g=>g[0])].map((g,i)=>btn(key,g,'',i-1,selected===i-1?'active':'')).join('')}</div>`
@@ -789,10 +798,9 @@ function confirmApps(){
         }
       }
     }
-    data.accounts.unshift(...records)
-    state.page=0;state.sort=0;state.category=-1;reset()
-    changed('已关联 '+records.length+' 个账号')
-    window.scrollTo(0,0)
+    const empty=records.filter(needsIdentity)
+    if(empty.length&&!confirmPlaceholder(empty.length))return
+    commitBatch({...data,accounts:[...records,...data.accounts]},'已关联 '+records.length+' 个账号',true,false)
   })
 }
 function edit(a,draft=a){
@@ -849,31 +857,33 @@ function edit(a,draft=a){
     if(url===null)return alertField('url','请填写有效的网页地址，或留空')
     const name=byName.get(entered.toLowerCase())?.name||entered
     const key=accountKey({name,user,accountId,links})
-    if(data.accounts.some(x=>x!==a&&accountKey(x)===key))return alertField('accountId',accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
+    if(data.accounts.some(x=>x.id!==a.id&&accountKey(x)===key)&&accountKey(a)!==key)return alertField('accountId',accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
+    if(needsIdentity({user,accountId,links,note,date:date.value})&&!confirmPlaceholder(1))return
+    const categories=data.categories.slice()
     let c=+category.value
     if(category.value==='new'){
       const label=f.get('newCategory').trim()
       if(!checkCategory(label,'newCategory'))return
       c=groups.length
-      data.categories.push({name:label,avatar:''})
+      categories.push({name:label,avatar:''})
     }
-    Object.assign(a,{name,avatar:f.get('avatar'),url,user,accountId,note,links,c,date:date.value,remind:toggle.checked?+remind.value:-1})
-
-    changed('账号已保存')
+    const accounts=data.accounts.map(item=>item.id===a.id?{...item,name,avatar:f.get('avatar'),url,user,accountId,note,links,c,date:date.value,remind:toggle.checked?+remind.value:-1}:item)
+    commitBatch({...data,categories,accounts},'账号已保存',false,false)
   })
 }
 function reminders(){
   const list=data.accounts.filter(needsReminder).sort((a,b)=>days(a.date)-days(b.date))
   show('续费提醒',`<div class="tip">${icon('bell-ring',21)}<span>请前往对应的官方 App 或官网续费，完成后点选下方账号，手动更新到期日。</span></div>
     <div class="reminders">${list.map(a=>`<button type="button" ${act('date',a.id)}>${art(a)}<span><b>${esc(a.name)}</b><small>${esc([userLabel(a,'user',true),a.accountId?'ID '+userLabel(a,'accountId',true):''].filter(Boolean).join(' · ')||a.links.map(id=>lookup(id).label).join('、')||'未绑定')}</small></span><em>${dueWhen(a)}<small>${a.date}</small></em>${icon('chevron-right',16)}</button>`).join('')||empty('当前没有需要提醒的账号')}</div>
-    <p class="hint">${isAndroid?'请在设置中开启系统通知。省电模式可能延迟提醒。':onDevice?'启用托盘提醒后，窗口关闭时仍可提醒。彻底退出后请使用日历提醒。':'导入日历后，关闭网页也可收到日历提醒。修改日期后请同步调整日历。'}</p>`,
+    <p class="hint">${mobileDevice?'请在设置中开启系统通知。系统设置可能影响提醒送达。':onDevice?'启用托盘提醒后，窗口关闭时仍可提醒。彻底退出后请使用日历提醒。':'导入日历后，关闭网页也可收到日历提醒。修改日期后请同步调整日历。'}</p>`,
     btn('calendar-all','导出全部日历提醒','calendar-days','','secondary')+btn('close','完成','','','primary'))
 }
 const pref=(i,k,name,desc,arg='')=>`<button type="button" class="pref" ${act(k,arg)}>${icon(i,21)}<span><b>${name}</b><small>${desc}</small></span>${icon('chevron-right',16)}</button>`
 function backupPanel(){
   show('数据管理',`<div class="tip">${icon('database',22)}<span>${data.bindings.length} 个绑定方式，${data.accounts.length} 个账号<br>JSON 包含完整的绑定信息、昵称、账号 ID 和备注，请妥善保管。</span></div>
     ${phoneApp?.fileOption()||''}
-    ${onDevice?pref('repeat-2','transfer','换机迁移','用加密文件迁移或合并账号，保留本机记录'):''}
+    ${pref('repeat-2','transfer','加密备份与换机','导出 .haoyu 文件，或导入其他设备的记录')}
+    ${pref('shield-check','health','数据安全',backupDue()?'建议导出一份新备份':'检查存储、恢复点与备份提醒')}
     ${pref('download','export','导出 JSON 备份','导出绑定、账号、备注、到期日和提醒设置')}
     ${pref('upload','import','导入 JSON 备份','对照差异，选择合并或完整替换')}
     ${recentEntry()}
@@ -928,7 +938,7 @@ function restoreSettings(){
   $('#style-options .link-btn').focus({preventScroll:true})
 }
 function notificationLabel(){
-  return notificationsOn?(isAndroid?'已开启，到期前发送通知':'已开启，关闭窗口后仍在托盘运行'):'已关闭，点击开启续费提醒'
+  return notificationsOn?(mobileDevice?'已开启，到期前发送通知':'已开启，关闭窗口后仍在托盘运行'):'已关闭，点击开启续费提醒'
 }
 function settings(){
   if(!settingsPage.hidden){
@@ -947,6 +957,9 @@ function settings(){
     <label class="appearance">${icon('monitor',21)}外观<select id="appearance" aria-label="外观">
       ${[['system','跟随系统'],['light','浅色'],['dark','深色']].map(([value,label])=>option(value,label,value===appearance.mode)).join('')}
     </select></label>
+    <label class="appearance">${icon('list',21)}列表密度<select id="density" aria-label="列表密度">
+      ${[['roomy','宽松'],['normal','标准'],['compact','紧凑']].map(([value,label])=>option(value,label,value===document.documentElement.dataset.density)).join('')}
+    </select></label>
     ${styleOptions()}
     <fieldset id="glass">
       <legend>${icon('sparkles',21)}液态玻璃</legend>
@@ -962,22 +975,26 @@ function settings(){
     <div class="settings-links">
       <section class="settings-group" aria-label="续费提醒">
         ${pref('bell','alerts','续费提醒','查看近期到期的账号，更新到期日')}
-        ${onDevice?pref('bell-ring','tray',isAndroid?'系统通知':'托盘提醒',notificationLabel())+timeSetting():''}
+        ${onDevice?pref('bell-ring','tray',mobileDevice?'系统通知':'托盘提醒',notificationLabel())+timeSetting():''}
       </section>
       <section class="settings-group" aria-label="数据与隐私">
         ${pref('database','backup','数据管理','备份、导入、导出日历或清空记录')}
         ${recentEntry()}
-        ${onDevice?pref('repeat-2','transfer','换机迁移','电脑与安卓之间加密传输，导入前预览'):''}
+        ${pref('repeat-2','transfer','换机迁移','加密备份、合并记录或完整换机')}
+        ${pref('shield-check','health','数据安全',backupDue()?'建议备份 · 查看存储和迁移恢复点':'本机存储、备份提醒与迁移恢复点')}
+        ${pref('link-2','switch-plan','绑定关系与换号','查看关联路径，逐个确认换绑进度')}
+        ${pref('lock-keyhole','privacy-settings','隐私遮挡','一键遮挡、切到后台时自动遮挡')}
         ${pref('eye','setting-mask',onDevice?'昵称、备注和绑定信息':'绑定信息遮挡',state.mask?(onDevice?'验证身份后显示 30 秒':'显示完整号码和邮箱'):'重新遮挡')}
       </section>
       <div class="settings-privacy">${icon('shield-check',18)}<span>${onDevice?'账号记录在本机加密保存。查看、复制和导出需系统验证。'+(isAndroid?'复制 30 秒后尝试清除，后台受限时返回应用再清理。':'复制后 30 秒清除。'):'网页版在浏览器中明文保存记录。'}不读取、保存或导出密码。</span></div>
-      <p class="product-version">号屿 1.2</p>
+      <p class="product-version">号屿 1.3.0</p>
     </div>
   </div>`
   displaySettings(true)
   window.scrollTo(0,0)
   $('#settings-title').focus({preventScroll:true})
   if(onDevice)wireTimeSetting()
+  $('#density').onchange=e=>{document.documentElement.dataset.density=e.target.value;setPref('density',e.target.value)}
   $('#appearance').onchange=e=>appearance.set(e.target.value,true)
   appearance.refreshStyle()
   if($('#neon-options input[type=color]').type!=='color'){
@@ -993,14 +1010,13 @@ function settings(){
   $('#glass').onchange=e=>appearance.setGlass(e.target.value,true)
 }
 function replaceData(d){
-  leaveSettings()
-  const prev=data
-  data=d
-  state.page=0;state.category=-1;state.sort=0;reset()
-  changed('数据已更新',()=>data=prev)
+  commitBatch(d,'数据已更新',true,true,()=>{
+    if(!d.accounts.length&&!d.bindings.length){forgetCare();recoveryPoint=null}
+  })
 }
 function exportJSON(){
-  download(backup(data),'application/json','号屿-'+deltaDate(0)+'.json')
+  const text=exportable()
+  if(text)download(text,'application/json','号屿-'+deltaDate(0)+'.json')
 }
 function exportCalendar(a){
   const date=$('#editor [name=date]'),remind=+$('#editor [name=remind]').value
@@ -1009,13 +1025,14 @@ function exportCalendar(a){
 }
 function download(text,type,filename){
   if(onDevice){
-    nativeCall('export',JSON.stringify({filename,text})).then(ok=>{if(ok)feedback('文件已导出')}).catch(e=>feedback(e.message))
+    nativeCall('export',JSON.stringify({filename,text})).then(ok=>{if(ok){if(type==='application/json')backupMarked(text);feedback('文件已导出')}}).catch(e=>feedback(e.message))
     return
   }
   const url=URL.createObjectURL(new Blob([text],{type}))
   const el=document.createElement('a')
   el.download=filename
   el.href=url;el.click()
+  if(type==='application/json')backupMarked(text)
   setTimeout(()=>URL.revokeObjectURL(url),15000)
 }
 $('#import-file').onchange=async e=>{
@@ -1032,17 +1049,15 @@ $('#import-file').onchange=async e=>{
 }
 function reorder(src,dest){
   if(!src||!dest||src===dest)return
-  const before=data.accounts.slice(),sort=state.sort,inAgenda=state.page===1
+  const sort=state.sort,inAgenda=state.page===1
   const visible=pick(results(),state.tab)
   const ids=new Set(visible.map(a=>a.id))
   moveBeforeOrAfter(visible,src,dest)
   let i=0
-  data.accounts=data.accounts.map(a=>ids.has(a.id)?visible[i++]:a)
-  state.sort=0
-  changed(sort?'已保存为手动排序':'已调整顺序',()=>{
-    data.accounts=before
+  const accounts=data.accounts.map(a=>ids.has(a.id)?visible[i++]:a)
+  commitBatch({...data,accounts},sort?'已保存为手动排序':'已调整顺序',false,()=>{
     if(inAgenda)agenda.sort=sort;else state.listSort=sort
-  })
+  },()=>{state.sort=0})
 
 }
 function toggleNav(){
@@ -1086,14 +1101,15 @@ function action(k,arg,el){
         if(notificationsOn)transmitReminders()
         const description=$('#settings-page [data-action=tray] small')
         if(description)description.textContent=notificationLabel()
-        feedback(!enabled?'已关闭后台提醒':!notificationsOn?'请在系统设置中允许号屿发送通知':isAndroid?'已开启系统通知':'已开启。可在托盘图标的菜单中彻底退出。')
+        feedback(!enabled?'已关闭后台提醒':!notificationsOn?'请在系统设置中允许号屿发送通知':mobileDevice?'已开启系统通知':'已开启。可在托盘图标的菜单中彻底退出。')
       }).catch(e=>feedback(e.message))
       break
     }
     case 'filters':filterForm();break
     case 'unfilter':dismiss();agenda.period='';Object.assign(state,{bind:'',filter:-1,alertsOnly:false,flags:[]});identities();content();break
     case 'remove-filter':removeFilter(arg);break
-    case 'sort':menu(el,(state.page===1?sorts:sorts.slice(0,4)).map((s,i)=>btn('set-sort',s,i===state.sort?'check':'',i,i===state.sort?'on':'')).join(''));break
+    case 'sort':menu(el,(state.page===1?sorts:sorts.slice(0,4)).map((s,i)=>btn('set-sort',s,i===state.sort?'check':'',i,i===state.sort?'on':'')).join('')+
+      (phoneApp&&innerWidth<375?btn('view',state.view?'列表视图':'网格视图',state.view?'list':'grid-2x2',state.view?0:1):''));break
     case 'set-sort':state.sort=+arg;content();break
     case 'reset':reset();draw();break
     case 'tab':case 'view':state[k]=+arg;if(k==='view')setPref('view',arg);content();break
@@ -1102,17 +1118,16 @@ function action(k,arg,el){
     case 'quick-note':if(a)phoneApp?.editNote(a);break
     case 'fold-bindings':phoneApp?.toggleBindings(el);break
     case 'star':{
-      a.star=!a.star
+      const star=!a.star
       const inDetails=dialog.open
-      if(inDetails){
-        el.classList.toggle('starred',a.star)
-        el.title=a.star?'取消收藏':'收藏'
+      const accounts=data.accounts.map(item=>item===a?{...a,star}:item)
+      commitBatch({...data,accounts},inDetails?'':star?'已添加到我的收藏':'已取消收藏',false,false,()=>{
+        if(!inDetails)return
+        el.classList.toggle('starred',star)
+        el.title=star?'取消收藏':'收藏'
         el.setAttribute('aria-label',el.title)
-      }
-      const message=a.star?'已添加到我的收藏':'已取消收藏'
-      const stored=save()
-      content()
-      if(!inDetails)Promise.resolve(stored).then(ok=>{if(ok)toast(message)})
+        pendingUndo=null
+      },inDetails)
       break
     }
     case 'new-bind':bindingForm();break
@@ -1151,7 +1166,7 @@ function action(k,arg,el){
     case 'select-records':selectRecords(false,arg);break
     case 'recent':selectRecords(true);break
     case 'delete':if(a)moveToRecent([a]);break
-    case 'undo':if(pendingUndo){pendingUndo();if(state.category>=defaultGroups.length+data.categories.length)state.category=-1;reset();changed('已撤销')}break
+    case 'undo':if(pendingUndo)pendingUndo();break
     case 'add':case 'bind-add':
       newBulk()
       if(b)bulk.links=[b.id]
@@ -1193,7 +1208,15 @@ function action(k,arg,el){
     case 'back':picker();break
     case 'confirm-apps':confirmApps();break
     case 'backup':backupPanel();break
-    case 'transfer':if(onDevice)transferHome();break
+    case 'health':healthPanel();break
+    case 'switch-plan':bindingTree(arg);break
+    case 'privacy-now':shieldScreen();break
+    case 'privacy-settings':privacyPanel();break
+    case 'restore-session':recoverSession();break
+    case 'forget-session':recoveryPoint=null;healthPanel();break
+    case 'audit-log':activityPanel();break
+    case 'erase-log':setPref('events','[]');activityPanel();break
+    case 'transfer':transferHome();break
     case 'settings':settings();break
     case 'iphone-help':phoneApp?.guide();break
     case 'iphone-retry':phoneApp?.check(true);break

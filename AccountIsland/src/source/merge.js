@@ -58,7 +58,7 @@ function mergeTransfer(local,source){
   const merged=JSON.parse(backup(local))
   const incoming=JSON.parse(backup(source))
   const counts={added:0,same:0,conflicts:0,bindings:0,categories:0}
-  const differences=[]
+  const differences=[],bindingUpdates=[],categoryUpdates=[],recordOrder=[]
   const catMap=defaultGroups.map((_,i)=>i)
   const categoryNames=new Map(groupList(merged.categories).map(([name],i)=>[name.toLowerCase(),i]))
   for(const cat of incoming.categories){
@@ -66,6 +66,9 @@ function mergeTransfer(local,source){
     if(!categoryNames.has(name)){
       categoryNames.set(name,defaultGroups.length+merged.categories.length)
       merged.categories.push(cat);counts.categories++
+    }else{
+      const index=categoryNames.get(name)-defaultGroups.length
+      if(index>=0&&merged.categories[index].avatar!==cat.avatar)categoryUpdates.push({index,cat})
     }
     catMap.push(categoryNames.get(name))
   }
@@ -83,42 +86,93 @@ function mergeTransfer(local,source){
       const next=uniqueId(used,b.id)
       merged.bindings.push({...b,id:next})
       values.set(val,next);counts.bindings++
+    }else{
+      const old=merged.bindings.find(item=>item.id===values.get(val))
+      if(['label','avatar','cover','style'].some(k=>(old[k]??'')!==(b[k]??''))){
+        bindingUpdates.push({...b,id:old.id,value:old.value})
+      }
     }
     bindMap.set(b.id,values.get(val))
   }
   const details=a=>JSON.stringify([a.user,a.accountId||'',a.note||'',[...a.links].sort(),a.c,a.date,a.remind,a.avatar,a.url,a.star])
-  const map=new Map(merged.accounts.map((a,i)=>[accountKey(a),i]))
+  // Only original rows can be matched, once each. Legacy files may contain
+  // multiple distinct records with the same nickname and binding.
+  const map=new Map()
+  merged.accounts.forEach((a,i)=>{
+    const key=accountKey(a)
+    if(!map.has(key))map.set(key,[])
+    map.get(key).push(i)
+  })
   const original=new Map(merged.accounts.map((a,i)=>[a.id,i]))
   const ids=new Set(original.keys())
   const entries=incoming.accounts.map(item=>({...item,c:catMap[item.c],links:item.links.map(v=>bindMap.get(v))}))
-  const incomingKeys=new Set(entries.map(accountKey))
+  const reserved=new Map(),claimed=new Set()
+  for(const a of entries){
+    const i=original.get(a.id),old=merged.accounts[i]
+    if(!old)continue
+    if(accountKey(old)===accountKey(a)||
+      (old.created===a.created&&old.name===a.name&&(!old.accountId||!a.accountId)&&
+        (old.user===a.user||sameLinks(old.links,a.links)))){
+      reserved.set(a.id,i)
+      claimed.add(i)
+    }
+  }
   for(const a of entries){
     const signature=accountKey(a)
-    let index=map.get(signature)
-    // A previously shared record can have its first platform ID added on just one device.
-    // Never erase a known ID when a pre-upgrade copy travels back.
-    if(index===undefined&&original.has(a.id)){
-      const prev=merged.accounts[original.get(a.id)]
-      // The same nickname-only record may have moved to a new phone since backup.
-      // A different explicit platform ID is always a separate account.
-      if((!prev.accountId||!a.accountId)&&!incomingKeys.has(accountKey(prev))&&
-          prev.created===a.created&&prev.name===a.name&&(prev.user===a.user||sameLinks(prev.links,a.links))){
-        index=original.get(a.id)
-        if(!a.accountId)a.accountId=prev.accountId
-      }
-    }
+    const candidates=map.get(signature)||[]
+    const index=reserved.get(a.id)??candidates.find(i=>!claimed.has(i)&&details(merged.accounts[i])===details(a))??candidates.find(i=>!claimed.has(i))
     if(index===undefined){
-      map.set(signature,merged.accounts.length)
+      recordOrder.push(merged.accounts.length)
       merged.accounts.push({...a,id:uniqueId(ids,a.id)})
       counts.added++
     }else{
       const old=merged.accounts[index]
+      recordOrder.push(index)
+      claimed.add(index)
+      if(!a.accountId&&old.accountId)a.accountId=old.accountId
       if(details(old)===details(a))counts.same++
       else{
         counts.conflicts++
-        differences.push({index,old,incoming:{...a,id:old.id,created:old.created}})
+        differences.push({index,old,incoming:{...a,id:old.id,created:old.created},source:a})
       }
     }
   }
-  return {merged:validate(merged),counts,differences}
+  if(counts.same+counts.added+counts.conflicts!==entries.length)throw Error('迁移数量核对失败')
+  const orderChanged=recordOrder.some((n,i)=>n!==i)
+  return {merged:validate(merged),counts,differences,bindingUpdates,categoryUpdates,recordOrder,orderChanged}
+}
+function mergeOptions(plan){
+  const total=plan.bindingUpdates.length+plan.categoryUpdates.length
+  const toggle=(key,text)=>`<label class="option-line"><input type="checkbox" id="${key}"><span>${text}</span></label>`
+  return '<div class="merge-extras">'+
+    (total?toggle('import-art','同步副本中的 '+plan.bindingUpdates.length+' 个绑定的名称和图片、'+plan.categoryUpdates.length+' 个分类图标'):'')+
+    (plan.orderChanged?toggle('import-order','沿用导入顺序，本机独有账号排在后面'):'')+
+    (plan.counts.conflicts?toggle('keep-both','有差异的账号全部保留两份，稍后整理'):'')+'</div>'
+}
+function extraSelection(){
+  return ['import-art','import-order','keep-both'].some(k=>$('#'+k)?.checked)
+}
+function mergedResult(plan,updates,onlyNew=false){
+  const result={...data,...plan.merged,accounts:plan.merged.accounts.slice()}
+  if(onlyNew)return result
+  if($('#keep-both')?.checked){
+    const ids=new Set(result.accounts.map(a=>a.id))
+    for(const {source} of plan.differences){
+      let next=source.id
+      while(ids.has(next))next=id()
+      ids.add(next)
+      result.accounts.push({...source,id:next})
+    }
+  }else for(const change of updates)result.accounts[change.index]=change.incoming
+  if($('#import-art')?.checked){
+    const map=new Map(plan.bindingUpdates.map(b=>[b.id,b]))
+    result.bindings=result.bindings.map(b=>map.get(b.id)||b)
+    result.categories=result.categories.slice()
+    for(const {index,cat} of plan.categoryUpdates)result.categories[index]=cat
+  }
+  if($('#import-order')?.checked){
+    const used=new Set(plan.recordOrder)
+    result.accounts=[...plan.recordOrder.map(i=>result.accounts[i]),...result.accounts.filter((_,i)=>!used.has(i))]
+  }
+  return result
 }

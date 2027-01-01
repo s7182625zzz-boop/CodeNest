@@ -1,8 +1,8 @@
-# 号屿 1.2 · 安卓版
+# 号屿 1.3.0 · 安卓版
 
 [下载 Haoyu.apk](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/Android/Haoyu.apk) · [核对 SHA-256](../SHA256SUMS.txt)
 
-适用于 Android 9 及以上。系统安装界面显示的包版本为 `1.6.0 (11)`，包名为 `app.haoyu.offline`，对应号屿 1.2。
+适用于 Android 9 及以上。系统安装界面显示的包版本为 `1.7.0 (12)`，包名为 `app.haoyu.offline`，对应号屿 1.3.0。
 
 1. 在手机上下载并打开 `Haoyu.apk`。如果系统询问安装来源，请先确认下载来自本仓库，只为本次使用的浏览器或文件管理器临时允许安装，完成后可收回权限。
 2. 打开号屿。请设置系统锁屏密码或生物识别，供查看、复制和迁移时验证。若界面空白，请检查系统 WebView 是否可用。

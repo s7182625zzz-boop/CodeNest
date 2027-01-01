@@ -135,9 +135,8 @@ function editRenewal(a){
   date.oninput=toggle.onchange=refresh
   refresh()
   formSubmit(()=>{
-    a.date=date.value
-    a.remind=toggle.checked?+time.value:-1
-    if(a.date===before.date&&a.remind===before.remind){dismiss();return}
-    changed(a.date?'已更新到期日 · '+a.date.replaceAll('-','.'):'已清除到期日',()=>Object.assign(a,before))
+    const patch={date:date.value,remind:toggle.checked?+time.value:-1}
+    if(patch.date===before.date&&patch.remind===before.remind){dismiss();return}
+    changeAccount(a,patch,patch.date?'已更新到期日 · '+patch.date.replaceAll('-','.'):'已清除到期日')
   })
 }

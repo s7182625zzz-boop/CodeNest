@@ -1884,6 +1884,70 @@ dialog{background:var(--surface-raised)}
   .service-date,.service-links button{font-size:13px;gap:6px}
   .filter-choices label{font-size:13px;gap:6px;padding-inline:7px}
 }
+#alarm-time{margin-left:auto;max-width:140px;height:40px;background:var(--control);color:var(--ink);border:1px solid var(--control-stroke);border-radius:10px;padding:6px 10px;font:inherit}
+.transfer{padding-top:4px}
+.transfer h3{font-size:19px;letter-spacing:.02em;margin:0 0 8px}
+.transfer p{color:var(--gray);line-height:1.65;font-size:14px;margin:0 0 18px}
+.transfer .pref{border-top:1px solid var(--line);padding-block:17px;border-radius:0}
+.transfer .pref>span{white-space:normal;overflow-wrap:anywhere}
+.transfer .tip{margin:16px 0 0;align-items:start}
+.transfer .tip>.ic{flex:none;margin-top:2px}
+.route-art{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--tint);color:var(--blue);border-radius:18px;height:106px;margin:0 0 22px}
+.route-art i{width:10%;border-top:2px dotted currentColor;opacity:.5}
+.route-art .ic-lock-keyhole{padding:11px;box-sizing:content-box;border-radius:50%;background:var(--surface)}
+.transfer-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.transfer-counts div{display:grid;gap:3px;text-align:center;background:var(--paper);border-radius:14px;padding:14px 2px}
+.transfer-counts b{font-size:23px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.transfer-counts span{font-size:13px;color:var(--gray)}
+.transfer-counts div:first-child{background:var(--tint)}
+.transfer-counts div:first-child b{color:var(--blue)}
+.pass-box{display:grid;justify-items:center;background:var(--tint);border-radius:16px;gap:13px;padding:22px 4px}
+.pass-box code{white-space:nowrap;font:600 clamp(15px,4.6vw,22px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:.035em;color:var(--blue)}
+.pass-box button{min-height:42px}
+#pass-input{font:600 17px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:370px){.transfer-counts{gap:4px}.transfer-counts span{font-size:12px}.pass-box code{letter-spacing:0}}
+
+#placeholder-note{margin:12px 0;line-height:1.6;white-space:normal;align-items:center;gap:10px}
+#placeholder-note input{width:20px;height:20px;flex-shrink:0}
+.care-hero{display:flex;gap:15px;align-items:center;background:var(--tint);color:var(--blue);padding:19px;border-radius:18px}
+.care-hero strong{font-size:18px}
+.care-hero p{margin:5px 0 0;font-size:13px;color:var(--ink)}
+.care-note{font-size:13px;line-height:1.65;color:var(--gray);margin:12px 0}
+.care-list{display:grid;padding:8px 0}
+.care-list>div,.care-list>label{display:flex;justify-content:space-between;align-items:center;min-height:46px;gap:14px;border-bottom:1px solid var(--line);padding:7px 0;font-size:14px}
+.care-list b,.care-list small{font-size:13px;font-weight:500;text-align:right;color:var(--gray)}
+.care-list small,.care-list select{flex:none}
+.care-list select{width:auto;max-width:60%}
+.option-line:not([hidden]){display:flex;align-items:center;gap:10px;min-height:46px;line-height:1.5;font-size:14px;text-align:left}
+.option-line input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.merge-extras{margin:10px 0}
+.merge-extras:empty,.option-line[hidden],#merge-tuning[hidden]{display:none}
+#replace-caution{color:var(--red)}
+.transfer .foot{flex-wrap:wrap}
+#privacy-screen{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100%;margin:0;border:none;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none}
+#privacy-screen[open]{display:grid;place-items:center;text-align:center}
+#privacy-screen::backdrop{background:var(--paper)}
+#privacy-screen .ic{color:var(--blue)}
+#privacy-screen h2{margin:18px 0 0}
+#privacy-screen p{color:var(--gray);margin:8px 0 26px}
+#privacy-screen button{min-width:150px;min-height:46px}
+.care-note,.tree-main small{color:var(--gray)}
+.rel-tree article{position:relative;margin-inline-start:10px;padding:8px 0 8px 18px;border-left:2px solid var(--line)}
+.rel-tree article:before{content:"";position:absolute;top:26px;left:-5px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--surface)}
+.tree-main{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+.tree-main button{display:grid;text-align:left;justify-content:stretch;min-height:44px;gap:1px;min-width:0}
+.tree-main small,.tree-main b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.tree-main small{color:var(--gray);font-size:13px}
+.tree-main select{width:auto;max-width:115px;min-height:44px;font-size:14px}
+.tree-extra{display:flex;flex-wrap:wrap;gap:10px;padding-left:44px}
+.tree-extra button{min-height:40px;font-size:13px}
+.tree-extra .ic{width:15px}
+:root[data-density=roomy] #content .records:not(.grid) .account{padding-block:15px;min-height:94px}
+:root[data-density=compact] #content .records:not(.grid) .account{padding-block:0;min-height:58px}
+:root[data-density=compact] #content .records:not(.grid) .account .art{max-width:34px;max-height:34px}
+:root[data-density=roomy] #content .grid .account{padding-block:22px}
+:root[data-density=compact] #content .grid .account{padding-block:9px}
+
 </style>
 </head>
 <body>
@@ -2164,8 +2228,14 @@ function moveBeforeOrAfter(items,src,dest){
 // The Python package sets this constant. Standalone browser pages have no native access.
 const platform='web'
 const isAndroid=platform==='android'
-const onDevice=platform==='windows'||isAndroid
+const isIOS=platform==='ios'
+const mobileDevice=isAndroid||isIOS
+const onDevice=platform==='windows'||mobileDevice
 const nativeCall=(()=>{
+  if(isIOS)return async(action,value='')=>{
+    try{return await window.webkit.messageHandlers.island.postMessage({action,value})}
+    catch(error){throw Error(error?.message||'操作未完成，请重试')}
+  }
   let next=0
   const pending=new Map()
   const receive=result=>{
@@ -2300,9 +2370,9 @@ async function start(){
 }
 let privacyTimer
 function backgroundMask(){
+  if(typeof hideTransferCode==='function')hideTransferCode()
   if(!onDevice)return
   hideRowNote?.()
-  if(typeof hideTransferCode==='function')hideTransferCode()
   dialog.querySelector('#show-comparison')?.dispatchEvent(new Event('protect'))
   dialog.querySelector('#selection-privacy')?.dispatchEvent(new Event('protect'))
   dialog.querySelector('#service-privacy')?.dispatchEvent(new Event('protect'))
@@ -2417,7 +2487,7 @@ function firstUse(){
   </div>`
   panel.innerHTML=`<div class="get-started"><h2>开始使用</h2>
   ${recentItems().length?recentEntry():''}
-  ${onDevice?pref('repeat-2','transfer','换机迁移','在电脑和安卓之间传递加密文件，自动去重'):''}
+  ${pref('repeat-2','transfer','换机迁移','导入加密文件，先预览再合并')}
   ${pref('layout-grid','add','添加账号','从 '+apps.length+' 个应用中多选，或自定义添加')}
   ${pref('upload','import','导入已有备份','选择号屿导出的 JSON 文件')}
   ${pref('book-open','sample','先看示例','用 32 条记录体验绑定、排序和提醒')}</div>`
@@ -2485,7 +2555,7 @@ function mergeTransfer(local,source){
   const merged=JSON.parse(backup(local))
   const incoming=JSON.parse(backup(source))
   const counts={added:0,same:0,conflicts:0,bindings:0,categories:0}
-  const differences=[]
+  const differences=[],bindingUpdates=[],categoryUpdates=[],recordOrder=[]
   const catMap=defaultGroups.map((_,i)=>i)
   const categoryNames=new Map(groupList(merged.categories).map(([name],i)=>[name.toLowerCase(),i]))
   for(const cat of incoming.categories){
@@ -2493,6 +2563,9 @@ function mergeTransfer(local,source){
     if(!categoryNames.has(name)){
       categoryNames.set(name,defaultGroups.length+merged.categories.length)
       merged.categories.push(cat);counts.categories++
+    }else{
+      const index=categoryNames.get(name)-defaultGroups.length
+      if(index>=0&&merged.categories[index].avatar!==cat.avatar)categoryUpdates.push({index,cat})
     }
     catMap.push(categoryNames.get(name))
   }
@@ -2510,71 +2583,133 @@ function mergeTransfer(local,source){
       const next=uniqueId(used,b.id)
       merged.bindings.push({...b,id:next})
       values.set(val,next);counts.bindings++
+    }else{
+      const old=merged.bindings.find(item=>item.id===values.get(val))
+      if(['label','avatar','cover','style'].some(k=>(old[k]??'')!==(b[k]??''))){
+        bindingUpdates.push({...b,id:old.id,value:old.value})
+      }
     }
     bindMap.set(b.id,values.get(val))
   }
   const details=a=>JSON.stringify([a.user,a.accountId||'',a.note||'',[...a.links].sort(),a.c,a.date,a.remind,a.avatar,a.url,a.star])
-  const map=new Map(merged.accounts.map((a,i)=>[accountKey(a),i]))
+  // Only original rows can be matched, once each. Legacy files may contain
+  // multiple distinct records with the same nickname and binding.
+  const map=new Map()
+  merged.accounts.forEach((a,i)=>{
+    const key=accountKey(a)
+    if(!map.has(key))map.set(key,[])
+    map.get(key).push(i)
+  })
   const original=new Map(merged.accounts.map((a,i)=>[a.id,i]))
   const ids=new Set(original.keys())
   const entries=incoming.accounts.map(item=>({...item,c:catMap[item.c],links:item.links.map(v=>bindMap.get(v))}))
-  const incomingKeys=new Set(entries.map(accountKey))
+  const reserved=new Map(),claimed=new Set()
+  for(const a of entries){
+    const i=original.get(a.id),old=merged.accounts[i]
+    if(!old)continue
+    if(accountKey(old)===accountKey(a)||
+      (old.created===a.created&&old.name===a.name&&(!old.accountId||!a.accountId)&&
+        (old.user===a.user||sameLinks(old.links,a.links)))){
+      reserved.set(a.id,i)
+      claimed.add(i)
+    }
+  }
   for(const a of entries){
     const signature=accountKey(a)
-    let index=map.get(signature)
-    // A previously shared record can have its first platform ID added on just one device.
-    // Never erase a known ID when a pre-upgrade copy travels back.
-    if(index===undefined&&original.has(a.id)){
-      const prev=merged.accounts[original.get(a.id)]
-      // The same nickname-only record may have moved to a new phone since backup.
-      // A different explicit platform ID is always a separate account.
-      if((!prev.accountId||!a.accountId)&&!incomingKeys.has(accountKey(prev))&&
-          prev.created===a.created&&prev.name===a.name&&(prev.user===a.user||sameLinks(prev.links,a.links))){
-        index=original.get(a.id)
-        if(!a.accountId)a.accountId=prev.accountId
-      }
-    }
+    const candidates=map.get(signature)||[]
+    const index=reserved.get(a.id)??candidates.find(i=>!claimed.has(i)&&details(merged.accounts[i])===details(a))??candidates.find(i=>!claimed.has(i))
     if(index===undefined){
-      map.set(signature,merged.accounts.length)
+      recordOrder.push(merged.accounts.length)
       merged.accounts.push({...a,id:uniqueId(ids,a.id)})
       counts.added++
     }else{
       const old=merged.accounts[index]
+      recordOrder.push(index)
+      claimed.add(index)
+      if(!a.accountId&&old.accountId)a.accountId=old.accountId
       if(details(old)===details(a))counts.same++
       else{
         counts.conflicts++
-        differences.push({index,old,incoming:{...a,id:old.id,created:old.created}})
+        differences.push({index,old,incoming:{...a,id:old.id,created:old.created},source:a})
       }
     }
   }
-  return {merged:validate(merged),counts,differences}
+  if(counts.same+counts.added+counts.conflicts!==entries.length)throw Error('迁移数量核对失败')
+  const orderChanged=recordOrder.some((n,i)=>n!==i)
+  return {merged:validate(merged),counts,differences,bindingUpdates,categoryUpdates,recordOrder,orderChanged}
+}
+function mergeOptions(plan){
+  const total=plan.bindingUpdates.length+plan.categoryUpdates.length
+  const toggle=(key,text)=>`<label class="option-line"><input type="checkbox" id="${key}"><span>${text}</span></label>`
+  return '<div class="merge-extras">'+
+    (total?toggle('import-art','同步副本中的 '+plan.bindingUpdates.length+' 个绑定的名称和图片、'+plan.categoryUpdates.length+' 个分类图标'):'')+
+    (plan.orderChanged?toggle('import-order','沿用导入顺序，本机独有账号排在后面'):'')+
+    (plan.counts.conflicts?toggle('keep-both','有差异的账号全部保留两份，稍后整理'):'')+'</div>'
+}
+function extraSelection(){
+  return ['import-art','import-order','keep-both'].some(k=>$('#'+k)?.checked)
+}
+function mergedResult(plan,updates,onlyNew=false){
+  const result={...data,...plan.merged,accounts:plan.merged.accounts.slice()}
+  if(onlyNew)return result
+  if($('#keep-both')?.checked){
+    const ids=new Set(result.accounts.map(a=>a.id))
+    for(const {source} of plan.differences){
+      let next=source.id
+      while(ids.has(next))next=id()
+      ids.add(next)
+      result.accounts.push({...source,id:next})
+    }
+  }else for(const change of updates)result.accounts[change.index]=change.incoming
+  if($('#import-art')?.checked){
+    const map=new Map(plan.bindingUpdates.map(b=>[b.id,b]))
+    result.bindings=result.bindings.map(b=>map.get(b.id)||b)
+    result.categories=result.categories.slice()
+    for(const {index,cat} of plan.categoryUpdates)result.categories[index]=cat
+  }
+  if($('#import-order')?.checked){
+    const used=new Set(plan.recordOrder)
+    result.accounts=[...plan.recordOrder.map(i=>result.accounts[i]),...result.accounts.filter((_,i)=>!used.has(i))]
+  }
+  return result
 }
 
 // Keep the current list live until the whole proposed change has been written.
 let committingBatch=false
-async function commitBatch(next,message,home=false,undo=true){
-  if(committingBatch)return
-  const previous=data,form=$('#editor')
+async function commitBatch(next,message,home=false,undo=true,after=null,keepOpen=false,checkCopy=false){
+  if(committingBatch||committingTransfer)return false
+  const previous=data,form=dialog.open?$('#editor'):null
   if(readOnly||!$('#warning').hidden){
     feedback('请先处理首页的保存提示，当前记录没有改变。')
-    return
+    return false
   }
   committingBatch=true
   if(form)form.inert=true
   let ok=false
-  try{ok=await save(next)}
+  try{ok=await save(next,checkCopy)}
   finally{committingBatch=false;if(form)form.inert=false}
   if(!ok){
-    feedback($('#warning').hidden?'未能写入，原记录已保留。请检查可用空间后重试。':$('#warning').textContent)
-    return
+    feedback($('#warning').hidden?(saveProblem||'未能写入，原记录已保留。请检查可用空间后重试。'):$('#warning').textContent)
+    return false
   }
   data=next
-  dismiss()
+  recordLocalChange(previous,next,checkCopy)
+  if(!keepOpen)dismiss()
+  if(![':none',':multi'].includes(state.bind)&&!lookup(state.bind))state.bind=''
+  if(state.category>=defaultGroups.length+data.categories.length)state.category=-1
+  if(after)after()
   if(home){
     state.listSort=0
     navigate(0)
   }else draw()
-  toast(message,undo?()=>{data=previous}:null)
+  if(message)toast(message,undo?()=>commitBatch(previous,'已撤销',false,false,()=>{
+    if(typeof undo==='function')undo()
+    reset()
+  }):null)
+  return true
+}
+function changeAccount(a,patch,message,undo=true){
+  return commitBatch({...data,accounts:data.accounts.map(item=>item.id===a.id?{...item,...patch}:item)},message,false,undo)
 }
 function matchesBinding(a,key){
   if(!key)return true
@@ -2604,6 +2739,7 @@ function bindingHub(){
     ${btn('organize-links','整理','',b.id,'link-btn','整理'+b.label)}
   </div>`).join('')
   show('我的绑定',`<div class="hub-stats">${counters}</div>
+    ${data.bindings.length?pref('link-2','switch-plan','绑定关系与换号','按手机号或邮箱查看换绑进度'):''}
     <div class="contact-list">${entries}</div>
     <p class="batch-caption">同一个账号可以绑定多个号码或邮箱。点左侧查看账号，点「整理」批量修改。</p>`,
     btn('new-bind','新增绑定','plus','','link-btn')+btn('organize-links','给账号添加绑定','link-2',':all','primary'))
@@ -2738,6 +2874,7 @@ function previewImport(incoming){
       </details>`:''}
       <label><input type="radio" name="method" value="replace"><span><b>完整替换</b><small>只保留备份中的记录和顺序。本机独有的内容${recentItems().length?'和最近删除的 '+recentItems().length+' 条记录':''}会被移除。</small></span></label>
     </div>`:''}
+    ${plan?mergeOptions(plan):''}
     <p id="import-summary" class="batch-summary" role="status"></p>`,cancel()+submit('确认恢复'))
   dialog.classList.add('organizer')
   if(c?.conflicts)renderComparisons(plan.merged,plan.differences)
@@ -2746,22 +2883,24 @@ function previewImport(incoming){
   const updates=()=>Array.from(document.querySelectorAll('#editor [name=replaceAccount]:checked'),x=>plan.differences[+x.value])
   function refresh(){
     const merge=merging()
-    const n=merge?updates().length:0
+    const keep=merge&&$('#keep-both')?.checked
+    const n=merge&&!keep?updates().length:0
+    if($('.merge-extras'))$('.merge-extras').hidden=!merge
+    for(const box of dialog.querySelectorAll('[name=replaceAccount]'))box.disabled=!!keep
     if($('.import-diffs'))$('.import-diffs').hidden=!merge
-    button.disabled=merge&&!change&&!n
+    button.disabled=merge&&!change&&!n&&!extraSelection()
     button.className=hasData&&!merge?'danger':'primary'
     button.textContent=merge?(n?'确认合并':'确认补充'):hasData?'确认替换':'确认恢复'
     $('#import-summary').textContent=button.disabled?(c.conflicts?'没有新记录。可展开差异，勾选需要更新的账号。':'本机已有全部记录，无需重复导入。'):
-      (merge?'合并后共 ':'恢复后共 ')+(merge?plan.merged:incoming).accounts.length+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
+      (merge?'合并后共 ':'恢复后共 ')+((merge?plan.merged:incoming).accounts.length+(keep?c.conflicts:0))+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
   }
   $('#editor').onchange=refresh
   refresh()
   formSubmit(()=>{
     const merge=merging()
     if(button.disabled)return
-    const next=merge?{...data,...plan.merged,accounts:plan.merged.accounts.slice()}:incoming
-    if(merge)for(const diff of updates())next.accounts[diff.index]=diff.incoming
-    const commit=()=>commitBatch(next,merge?'已合并备份':'已恢复备份',true)
+    const next=merge?mergedResult(plan,updates()):incoming
+    const commit=()=>commitImport(next,merge?'已合并备份':'已恢复备份')
     if(hasData)verifyFor(merge?'从备份合并记录':'用备份替换现有记录',commit)
     else commit()
   })
@@ -2904,10 +3043,9 @@ function editRenewal(a){
   date.oninput=toggle.onchange=refresh
   refresh()
   formSubmit(()=>{
-    a.date=date.value
-    a.remind=toggle.checked?+time.value:-1
-    if(a.date===before.date&&a.remind===before.remind){dismiss();return}
-    changed(a.date?'已更新到期日 · '+a.date.replaceAll('-','.'):'已清除到期日',()=>Object.assign(a,before))
+    const patch={date:date.value,remind:toggle.checked?+time.value:-1}
+    if(patch.date===before.date&&patch.remind===before.remind){dismiss();return}
+    changeAccount(a,patch,patch.date?'已更新到期日 · '+patch.date.replaceAll('-','.'):'已清除到期日')
   })
 }
 
@@ -3394,7 +3532,7 @@ const brand=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" wid
   <path fill="url(#hy-tide)" d="M0 762C434 975 630 570 1024 535V1024H0Z"/>
   <path fill="url(#hy-deep)" d="M0 762C397 979 774 779 1024 664V1024H0Z"/>
 </svg>`
-let data=blankData(),readOnly=false,lastSaved=null,writing=Promise.resolve(),writeCount=0
+let data=blankData(),readOnly=false,lastSaved=null,writing=Promise.resolve(),writeCount=0,saveProblem=''
 const state={
   page:0,category:-1,bind:'',q:'',mask:true,listSort:0,view:0,tab:0,filter:-1,alertsOnly:false,
   idHidden:onDevice||prefValue('hide-id','0')==='1',flags:[],library:'mine',
@@ -3412,16 +3550,24 @@ function storageFailure(text){
   warning.textContent=text
   warning.hidden=false
 }
-const save=(records=data)=>{
+const save=(records=data,checkCopy=false)=>{
+  saveProblem=''
   if(readOnly)return false
   const staged=records!==data
   try{
     const serialized=localText(records)
-    if(new Blob([serialized]).size>16000000)throw Error()
+    if(new Blob([serialized]).size>16000000){
+      saveProblem='记录超过 16 MB。请减少图片后重试，本机原记录已保留。'
+      return false
+    }
     if(onDevice){
       writeCount++
       writing=writing.then(async()=>{
         await nativeCall('write',serialized)
+        if(checkCopy){
+          try{if(await nativeCall('load')!==serialized)throw Error()}
+          catch{storageFailure('写入后无法核对本机副本。已暂停写入，请保留原文件和备份，重新打开核对。');return false}
+        }
         lastSaved=serialized
         $('#warning').hidden=true
         transmitReminders()
@@ -3437,11 +3583,16 @@ const save=(records=data)=>{
         return false
       }
       localStorage.setItem(KEY,serialized)
+      if(checkCopy&&localStorage.getItem(KEY)!==serialized){
+        storageFailure('写入后记录发生变化。请保留备份，刷新并重新核对。')
+        return false
+      }
       lastSaved=serialized
       $('#warning').hidden=true
     }
     return true
-  }catch{
+  }catch(error){
+    saveProblem=error.name==='QuotaExceededError'?'本机存储空间不足。请释放空间后重试，原记录已保留。':'记录未写入，请检查输入内容、图片大小和可用空间。'
     if(!staged)storageFailure('本次改动未能写入本机，请检查可用空间或图片大小。关闭前请导出 JSON 备份。')
     return false
   }
@@ -3457,6 +3608,7 @@ window.addEventListener('storage',e=>{
   }
   try{
     data=e.newValue?readLocal(e.newValue):blankData()
+    recoveryPoint=null
     lastSaved=e.newValue
     pendingUndo=null
     navigate(0)
@@ -3475,17 +3627,6 @@ function dismiss(){
   appearance.endPreview()
   pop.hidePopover()
   dialog.close()
-}
-function changed(message,undo){
-  dismiss()
-  if(![':none',':multi'].includes(state.bind)&&!lookup(state.bind))state.bind=''
-  const stored=save()
-  draw()
-  if(message){
-    const notify=ok=>toast(ok?message:'未写入本机，请导出备份',undo)
-    if(stored instanceof Promise)stored.then(notify)
-    else notify(stored)
-  }
 }
 function nav(){
   const chosen=state.category
@@ -3797,13 +3938,12 @@ function bindingForm(b,back=''){
     if(data.bindings.some(x=>b?.id!==x.id&&normalized(x.value)===normalized(value)))return fail('这个绑定方式已经存在')
     if(!label)return alertField('label','请填写名称')
     const item={id:b?.id||id(),value,label,style:f.has('style')?+f.get('style'):style,avatar:f.get('avatar'),cover:f.get('cover')}
-    if(b)Object.assign(b,item)
-    else data.bindings.push(item)
-    if(back){
-      save();draw();bulk.links.push(item.id)
+    const bindings=b?data.bindings.map(x=>x===b?item:x):[...data.bindings,item]
+    commitBatch({...data,bindings},'绑定已保存',false,false,back?()=>{
+      bulk.links.push(item.id)
       if(back==='bulk')picker()
       else confirmApps()
-    }else changed('绑定已保存')
+    }:null,!!back)
   })
 }
 function alertField(name,msg){
@@ -3820,16 +3960,23 @@ function removeBinding(b){
       btn('binding-view','查看关联账号','',b.id,'secondary')+submit('删除绑定'))
   }else show('删除绑定',`<p class="explain">确定删除「${esc(b.label)}」吗？</p>`,cancel()+submit('删除绑定'))
   formSubmit(f=>{
-    const before=structuredClone(data)
-    for(const a of data.accounts)if(a.links.includes(b.id)){
+    const next=structuredClone(data),changedIds=new Set()
+    for(const a of next.accounts)if(a.links.includes(b.id)){
+      changedIds.add(a.id)
       a.links=a.links.filter(k=>k!==b.id)
       const dest=f.get('dest')
       if(dest&&!a.links.includes(dest))a.links.push(dest)
     }
 
-    for(const {account} of data.recent||[])account.links=account.links.filter(key=>key!==b.id)
-    data.bindings=data.bindings.filter(x=>x!==b)
-    changed('已移除绑定',()=>data=before)
+    const keys=new Map()
+    for(const a of next.accounts){
+      const key=accountKey(a),other=keys.get(key)
+      if(other&&(changedIds.has(other.id)||changedIds.has(a.id)))return feedback('「'+a.name+'」会出现无法区分的同名账号。请先补充账号 ID 或选择其他绑定。')
+      keys.set(key,a)
+    }
+    for(const {account} of next.recent||[])account.links=account.links.filter(key=>key!==b.id)
+    next.bindings=next.bindings.filter(x=>x.id!==b.id)
+    commitBatch(next,'已移除绑定')
   })
 }
 async function localPicture(file,width,height){
@@ -3983,23 +4130,23 @@ function categoryForm(index=-1){
     const label=f.get('categoryName').trim()
     if(!checkCategory(label,'categoryName',index))return
     const entry={name:label,avatar:f.get('avatar')}
-    if(editing)data.categories[index-defaultGroups.length]=entry
-    else data.categories.push(entry)
-    changed(editing?'分类已更新':'分类已添加，可在账号详情中选择')
+    const categories=data.categories.slice()
+    if(editing)categories[index-defaultGroups.length]=entry
+    else categories.push(entry)
+    commitBatch({...data,categories},editing?'分类已更新':'分类已添加，可在账号详情中选择',false,false)
   })
 }
 function removeCategory(index){
   const used=data.accounts.some(a=>a.c===index)
   const label=groups[index][0]
   ask('删除分类',`确认删除「${label}」吗？${used?'该分类下的账号将回到应用默认分类，自定义应用将归入未分类。':''}`, '删除分类',()=>{
-    const before=structuredClone(data)
-    for(const a of [...data.accounts,...(data.recent||[]).map(item=>item.account)]){
+    const next=structuredClone(data)
+    for(const a of [...next.accounts,...(next.recent||[]).map(item=>item.account)]){
       if(a.c===index)a.c=byName.get(a.name.toLowerCase())?.c??uncategorized
       else if(a.c>index)a.c--
     }
-    data.categories.splice(index-defaultGroups.length,1)
-    state.category=-1;reset()
-    changed('已删除分类，账号已保留',()=>data=before)
+    next.categories.splice(index-defaultGroups.length,1)
+    commitBatch(next,'已删除分类，账号已保留',true)
   },true)
 }
 const chips=(key,selected)=>`<div class="chips">${['全部',...defaultGroups.slice(0,uncategorized).map(g=>g[0])].map((g,i)=>btn(key,g,'',i-1,selected===i-1?'active':'')).join('')}</div>`
@@ -4141,10 +4288,9 @@ function confirmApps(){
         }
       }
     }
-    data.accounts.unshift(...records)
-    state.page=0;state.sort=0;state.category=-1;reset()
-    changed('已关联 '+records.length+' 个账号')
-    window.scrollTo(0,0)
+    const empty=records.filter(needsIdentity)
+    if(empty.length&&!confirmPlaceholder(empty.length))return
+    commitBatch({...data,accounts:[...records,...data.accounts]},'已关联 '+records.length+' 个账号',true,false)
   })
 }
 function edit(a,draft=a){
@@ -4201,31 +4347,33 @@ function edit(a,draft=a){
     if(url===null)return alertField('url','请填写有效的网页地址，或留空')
     const name=byName.get(entered.toLowerCase())?.name||entered
     const key=accountKey({name,user,accountId,links})
-    if(data.accounts.some(x=>x!==a&&accountKey(x)===key))return alertField('accountId',accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
+    if(data.accounts.some(x=>x.id!==a.id&&accountKey(x)===key)&&accountKey(a)!==key)return alertField('accountId',accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
+    if(needsIdentity({user,accountId,links,note,date:date.value})&&!confirmPlaceholder(1))return
+    const categories=data.categories.slice()
     let c=+category.value
     if(category.value==='new'){
       const label=f.get('newCategory').trim()
       if(!checkCategory(label,'newCategory'))return
       c=groups.length
-      data.categories.push({name:label,avatar:''})
+      categories.push({name:label,avatar:''})
     }
-    Object.assign(a,{name,avatar:f.get('avatar'),url,user,accountId,note,links,c,date:date.value,remind:toggle.checked?+remind.value:-1})
-
-    changed('账号已保存')
+    const accounts=data.accounts.map(item=>item.id===a.id?{...item,name,avatar:f.get('avatar'),url,user,accountId,note,links,c,date:date.value,remind:toggle.checked?+remind.value:-1}:item)
+    commitBatch({...data,categories,accounts},'账号已保存',false,false)
   })
 }
 function reminders(){
   const list=data.accounts.filter(needsReminder).sort((a,b)=>days(a.date)-days(b.date))
   show('续费提醒',`<div class="tip">${icon('bell-ring',21)}<span>请前往对应的官方 App 或官网续费，完成后点选下方账号，手动更新到期日。</span></div>
     <div class="reminders">${list.map(a=>`<button type="button" ${act('date',a.id)}>${art(a)}<span><b>${esc(a.name)}</b><small>${esc([userLabel(a,'user',true),a.accountId?'ID '+userLabel(a,'accountId',true):''].filter(Boolean).join(' · ')||a.links.map(id=>lookup(id).label).join('、')||'未绑定')}</small></span><em>${dueWhen(a)}<small>${a.date}</small></em>${icon('chevron-right',16)}</button>`).join('')||empty('当前没有需要提醒的账号')}</div>
-    <p class="hint">${isAndroid?'请在设置中开启系统通知。省电模式可能延迟提醒。':onDevice?'启用托盘提醒后，窗口关闭时仍可提醒。彻底退出后请使用日历提醒。':'导入日历后，关闭网页也可收到日历提醒。修改日期后请同步调整日历。'}</p>`,
+    <p class="hint">${mobileDevice?'请在设置中开启系统通知。系统设置可能影响提醒送达。':onDevice?'启用托盘提醒后，窗口关闭时仍可提醒。彻底退出后请使用日历提醒。':'导入日历后，关闭网页也可收到日历提醒。修改日期后请同步调整日历。'}</p>`,
     btn('calendar-all','导出全部日历提醒','calendar-days','','secondary')+btn('close','完成','','','primary'))
 }
 const pref=(i,k,name,desc,arg='')=>`<button type="button" class="pref" ${act(k,arg)}>${icon(i,21)}<span><b>${name}</b><small>${desc}</small></span>${icon('chevron-right',16)}</button>`
 function backupPanel(){
   show('数据管理',`<div class="tip">${icon('database',22)}<span>${data.bindings.length} 个绑定方式，${data.accounts.length} 个账号<br>JSON 包含完整的绑定信息、昵称、账号 ID 和备注，请妥善保管。</span></div>
     ${phoneApp?.fileOption()||''}
-    ${onDevice?pref('repeat-2','transfer','换机迁移','用加密文件迁移或合并账号，保留本机记录'):''}
+    ${pref('repeat-2','transfer','加密备份与换机','导出 .haoyu 文件，或导入其他设备的记录')}
+    ${pref('shield-check','health','数据安全',backupDue()?'建议导出一份新备份':'检查存储、恢复点与备份提醒')}
     ${pref('download','export','导出 JSON 备份','导出绑定、账号、备注、到期日和提醒设置')}
     ${pref('upload','import','导入 JSON 备份','对照差异，选择合并或完整替换')}
     ${recentEntry()}
@@ -4280,7 +4428,7 @@ function restoreSettings(){
   $('#style-options .link-btn').focus({preventScroll:true})
 }
 function notificationLabel(){
-  return notificationsOn?(isAndroid?'已开启，到期前发送通知':'已开启，关闭窗口后仍在托盘运行'):'已关闭，点击开启续费提醒'
+  return notificationsOn?(mobileDevice?'已开启，到期前发送通知':'已开启，关闭窗口后仍在托盘运行'):'已关闭，点击开启续费提醒'
 }
 function settings(){
   if(!settingsPage.hidden){
@@ -4299,6 +4447,9 @@ function settings(){
     <label class="appearance">${icon('monitor',21)}外观<select id="appearance" aria-label="外观">
       ${[['system','跟随系统'],['light','浅色'],['dark','深色']].map(([value,label])=>option(value,label,value===appearance.mode)).join('')}
     </select></label>
+    <label class="appearance">${icon('list',21)}列表密度<select id="density" aria-label="列表密度">
+      ${[['roomy','宽松'],['normal','标准'],['compact','紧凑']].map(([value,label])=>option(value,label,value===document.documentElement.dataset.density)).join('')}
+    </select></label>
     ${styleOptions()}
     <fieldset id="glass">
       <legend>${icon('sparkles',21)}液态玻璃</legend>
@@ -4314,22 +4465,26 @@ function settings(){
     <div class="settings-links">
       <section class="settings-group" aria-label="续费提醒">
         ${pref('bell','alerts','续费提醒','查看近期到期的账号，更新到期日')}
-        ${onDevice?pref('bell-ring','tray',isAndroid?'系统通知':'托盘提醒',notificationLabel())+timeSetting():''}
+        ${onDevice?pref('bell-ring','tray',mobileDevice?'系统通知':'托盘提醒',notificationLabel())+timeSetting():''}
       </section>
       <section class="settings-group" aria-label="数据与隐私">
         ${pref('database','backup','数据管理','备份、导入、导出日历或清空记录')}
         ${recentEntry()}
-        ${onDevice?pref('repeat-2','transfer','换机迁移','电脑与安卓之间加密传输，导入前预览'):''}
+        ${pref('repeat-2','transfer','换机迁移','加密备份、合并记录或完整换机')}
+        ${pref('shield-check','health','数据安全',backupDue()?'建议备份 · 查看存储和迁移恢复点':'本机存储、备份提醒与迁移恢复点')}
+        ${pref('link-2','switch-plan','绑定关系与换号','查看关联路径，逐个确认换绑进度')}
+        ${pref('lock-keyhole','privacy-settings','隐私遮挡','一键遮挡、切到后台时自动遮挡')}
         ${pref('eye','setting-mask',onDevice?'昵称、备注和绑定信息':'绑定信息遮挡',state.mask?(onDevice?'验证身份后显示 30 秒':'显示完整号码和邮箱'):'重新遮挡')}
       </section>
       <div class="settings-privacy">${icon('shield-check',18)}<span>${onDevice?'账号记录在本机加密保存。查看、复制和导出需系统验证。'+(isAndroid?'复制 30 秒后尝试清除，后台受限时返回应用再清理。':'复制后 30 秒清除。'):'网页版在浏览器中明文保存记录。'}不读取、保存或导出密码。</span></div>
-      <p class="product-version">号屿 1.2</p>
+      <p class="product-version">号屿 1.3.0</p>
     </div>
   </div>`
   displaySettings(true)
   window.scrollTo(0,0)
   $('#settings-title').focus({preventScroll:true})
   if(onDevice)wireTimeSetting()
+  $('#density').onchange=e=>{document.documentElement.dataset.density=e.target.value;setPref('density',e.target.value)}
   $('#appearance').onchange=e=>appearance.set(e.target.value,true)
   appearance.refreshStyle()
   if($('#neon-options input[type=color]').type!=='color'){
@@ -4345,14 +4500,13 @@ function settings(){
   $('#glass').onchange=e=>appearance.setGlass(e.target.value,true)
 }
 function replaceData(d){
-  leaveSettings()
-  const prev=data
-  data=d
-  state.page=0;state.category=-1;state.sort=0;reset()
-  changed('数据已更新',()=>data=prev)
+  commitBatch(d,'数据已更新',true,true,()=>{
+    if(!d.accounts.length&&!d.bindings.length){forgetCare();recoveryPoint=null}
+  })
 }
 function exportJSON(){
-  download(backup(data),'application/json','号屿-'+deltaDate(0)+'.json')
+  const text=exportable()
+  if(text)download(text,'application/json','号屿-'+deltaDate(0)+'.json')
 }
 function exportCalendar(a){
   const date=$('#editor [name=date]'),remind=+$('#editor [name=remind]').value
@@ -4361,13 +4515,14 @@ function exportCalendar(a){
 }
 function download(text,type,filename){
   if(onDevice){
-    nativeCall('export',JSON.stringify({filename,text})).then(ok=>{if(ok)feedback('文件已导出')}).catch(e=>feedback(e.message))
+    nativeCall('export',JSON.stringify({filename,text})).then(ok=>{if(ok){if(type==='application/json')backupMarked(text);feedback('文件已导出')}}).catch(e=>feedback(e.message))
     return
   }
   const url=URL.createObjectURL(new Blob([text],{type}))
   const el=document.createElement('a')
   el.download=filename
   el.href=url;el.click()
+  if(type==='application/json')backupMarked(text)
   setTimeout(()=>URL.revokeObjectURL(url),15000)
 }
 $('#import-file').onchange=async e=>{
@@ -4384,17 +4539,15 @@ $('#import-file').onchange=async e=>{
 }
 function reorder(src,dest){
   if(!src||!dest||src===dest)return
-  const before=data.accounts.slice(),sort=state.sort,inAgenda=state.page===1
+  const sort=state.sort,inAgenda=state.page===1
   const visible=pick(results(),state.tab)
   const ids=new Set(visible.map(a=>a.id))
   moveBeforeOrAfter(visible,src,dest)
   let i=0
-  data.accounts=data.accounts.map(a=>ids.has(a.id)?visible[i++]:a)
-  state.sort=0
-  changed(sort?'已保存为手动排序':'已调整顺序',()=>{
-    data.accounts=before
+  const accounts=data.accounts.map(a=>ids.has(a.id)?visible[i++]:a)
+  commitBatch({...data,accounts},sort?'已保存为手动排序':'已调整顺序',false,()=>{
     if(inAgenda)agenda.sort=sort;else state.listSort=sort
-  })
+  },()=>{state.sort=0})
 
 }
 function toggleNav(){
@@ -4438,14 +4591,15 @@ function action(k,arg,el){
         if(notificationsOn)transmitReminders()
         const description=$('#settings-page [data-action=tray] small')
         if(description)description.textContent=notificationLabel()
-        feedback(!enabled?'已关闭后台提醒':!notificationsOn?'请在系统设置中允许号屿发送通知':isAndroid?'已开启系统通知':'已开启。可在托盘图标的菜单中彻底退出。')
+        feedback(!enabled?'已关闭后台提醒':!notificationsOn?'请在系统设置中允许号屿发送通知':mobileDevice?'已开启系统通知':'已开启。可在托盘图标的菜单中彻底退出。')
       }).catch(e=>feedback(e.message))
       break
     }
     case 'filters':filterForm();break
     case 'unfilter':dismiss();agenda.period='';Object.assign(state,{bind:'',filter:-1,alertsOnly:false,flags:[]});identities();content();break
     case 'remove-filter':removeFilter(arg);break
-    case 'sort':menu(el,(state.page===1?sorts:sorts.slice(0,4)).map((s,i)=>btn('set-sort',s,i===state.sort?'check':'',i,i===state.sort?'on':'')).join(''));break
+    case 'sort':menu(el,(state.page===1?sorts:sorts.slice(0,4)).map((s,i)=>btn('set-sort',s,i===state.sort?'check':'',i,i===state.sort?'on':'')).join('')+
+      (phoneApp&&innerWidth<375?btn('view',state.view?'列表视图':'网格视图',state.view?'list':'grid-2x2',state.view?0:1):''));break
     case 'set-sort':state.sort=+arg;content();break
     case 'reset':reset();draw();break
     case 'tab':case 'view':state[k]=+arg;if(k==='view')setPref('view',arg);content();break
@@ -4454,17 +4608,16 @@ function action(k,arg,el){
     case 'quick-note':if(a)phoneApp?.editNote(a);break
     case 'fold-bindings':phoneApp?.toggleBindings(el);break
     case 'star':{
-      a.star=!a.star
+      const star=!a.star
       const inDetails=dialog.open
-      if(inDetails){
-        el.classList.toggle('starred',a.star)
-        el.title=a.star?'取消收藏':'收藏'
+      const accounts=data.accounts.map(item=>item===a?{...a,star}:item)
+      commitBatch({...data,accounts},inDetails?'':star?'已添加到我的收藏':'已取消收藏',false,false,()=>{
+        if(!inDetails)return
+        el.classList.toggle('starred',star)
+        el.title=star?'取消收藏':'收藏'
         el.setAttribute('aria-label',el.title)
-      }
-      const message=a.star?'已添加到我的收藏':'已取消收藏'
-      const stored=save()
-      content()
-      if(!inDetails)Promise.resolve(stored).then(ok=>{if(ok)toast(message)})
+        pendingUndo=null
+      },inDetails)
       break
     }
     case 'new-bind':bindingForm();break
@@ -4503,7 +4656,7 @@ function action(k,arg,el){
     case 'select-records':selectRecords(false,arg);break
     case 'recent':selectRecords(true);break
     case 'delete':if(a)moveToRecent([a]);break
-    case 'undo':if(pendingUndo){pendingUndo();if(state.category>=defaultGroups.length+data.categories.length)state.category=-1;reset();changed('已撤销')}break
+    case 'undo':if(pendingUndo)pendingUndo();break
     case 'add':case 'bind-add':
       newBulk()
       if(b)bulk.links=[b.id]
@@ -4545,7 +4698,15 @@ function action(k,arg,el){
     case 'back':picker();break
     case 'confirm-apps':confirmApps();break
     case 'backup':backupPanel();break
-    case 'transfer':if(onDevice)transferHome();break
+    case 'health':healthPanel();break
+    case 'switch-plan':bindingTree(arg);break
+    case 'privacy-now':shieldScreen();break
+    case 'privacy-settings':privacyPanel();break
+    case 'restore-session':recoverSession();break
+    case 'forget-session':recoveryPoint=null;healthPanel();break
+    case 'audit-log':activityPanel();break
+    case 'erase-log':setPref('events','[]');activityPanel();break
+    case 'transfer':transferHome();break
     case 'settings':settings();break
     case 'iphone-help':phoneApp?.guide();break
     case 'iphone-retry':phoneApp?.check(true);break
@@ -4743,7 +4904,470 @@ function refreshDay(){
 }
 setInterval(refreshDay,60000)
 document.addEventListener('visibilitychange',refreshDay)
-// DEVICE_EXTENSIONS
+// All platforms use the same file format. The transfer code never enters the file.
+let reminderTime='09:00'
+let hideTransferCode=null
+let committingTransfer=false
+dialog.addEventListener('cancel',e=>{if(committingTransfer)e.preventDefault()})
+function timeSetting(){
+  return '<label class="appearance">'+icon('clock-3',21)+'每日提醒时间<input id="alarm-time" aria-label="每日提醒时间" type="time" required value="'+esc(reminderTime)+'"></label>'
+}
+function wireTimeSetting(){
+  const field=$('#alarm-time')
+  field.onchange=async()=>{
+    if(!field.reportValidity())return
+    const value=field.value
+    try{
+      await nativeCall('reminder-time',value)
+      reminderTime=value
+      feedback(notificationsOn?'已更新提醒时间':'时间已保存，开启提醒后生效')
+    }catch(e){field.value=reminderTime;feedback(e.message)}
+  }
+}
+function deviceBack(){
+  if(pop.offsetWidth){pop.hidePopover();return}
+  if(dialog.open){dismiss();return}
+  if(document.body.classList.contains('expanded')){document.body.classList.remove('expanded');return}
+  if(!settingsPage.hidden){leaveSettings();return}
+  if(state.q||state.bind||state.category!==-1||state.page||state.tab||state.filter!==-1||state.flags.length||state.alertsOnly){navigate(0);return}
+  backgroundMask()
+  nativeCall('minimize').catch(()=>{})
+}
+const transferAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+function newTransferCode(){
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>transferAlphabet[v&31]).join('')
+}
+function transferKey(code,salt,usage){
+  if(!crypto.subtle)throw Error('请更新系统 WebView 后再试')
+  const bytes=new TextEncoder().encode(code)
+  return crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveKey']).then(pass=>
+    crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},pass,
+      {name:'AES-GCM',length:256},false,[usage]))
+}
+const transferHeader='HAOYU-1\n'
+async function sealTransfer(raw,code){
+  const bytes=new TextEncoder().encode(raw)
+  if(bytes.length>16000000)throw Error('记录超过 16 MB')
+  const salt=crypto.getRandomValues(new Uint8Array(16))
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const key=await transferKey(code,salt,'encrypt')
+  const body=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))
+  const chunks=[String.fromCharCode(...salt,...iv)]
+  for(let i=0;i<body.length;i+=8192)chunks.push(String.fromCharCode(...body.subarray(i,i+8192)))
+  return transferHeader+btoa(chunks.join(''))
+}
+async function openTransfer(text,code){
+  if(!text.startsWith(transferHeader)||text.length>21400000)throw Error()
+  const raw=atob(text.slice(transferHeader.length))
+  if(raw.length<45||raw.length>16000044)throw Error()
+  const bytes=new Uint8Array(raw.length)
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+  const key=await transferKey(code,bytes.subarray(0,16),'decrypt')
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(16,28)},key,bytes.subarray(28))
+  return validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data)))
+}
+
+function transferHome(){
+  const from=isAndroid?'smartphone':'monitor',to=isAndroid?'monitor':'smartphone'
+  const hasRecords=data.bindings.length+data.accounts.length+data.categories.length>0
+  show('换机迁移',`<section class="transfer">
+    <div class="route-art" aria-hidden="true">${icon(from,32)}<i></i>${icon('lock-keyhole',20)}<i></i>${icon(to,32)}</div>
+    <h3>加密备份与换机</h3>
+    <p>在 iPhone、安卓、Windows 和网页版之间传递文件。迁移码与文件请分开保存。</p>
+    ${hasRecords?pref('upload','send-transfer','从这台设备导出',data.accounts.length+' 个账号 · '+data.bindings.length+' 个绑定方式') : ''}
+    ${pref('folder-open','open-transfer','从另一台设备导入','选择 .haoyu 文件或原有 JSON 备份')}
+    <input id="shift-file" type="file" ${phoneApp||isIOS?'':'accept=".haoyu,.json,application/json"'} hidden>
+    <div class="tip">${icon('shield-check',19)}<span>导入前可以预览。默认合并，保留本机记录。备注、照片、分类、到期日和提前提醒天数会一起迁移。</span></div>
+    </section>`)
+  const file=$('#shift-file')
+  $('[data-action=open-transfer]').onclick=async()=>{
+    if(!isAndroid){file.click();return}
+    try{
+      const text=await nativeCall('pick-transfer')
+      if(text!==false&&file.isConnected)readTransfer(new Blob([text]))
+    }catch(e){if(file.isConnected)feedback(e.message)}
+  }
+  file.onchange=()=>{if(file.files[0])readTransfer(file.files[0])}
+  if(hasRecords)$('[data-action=send-transfer]').onclick=()=>verifyFor('创建加密迁移文件',sendTransfer)
+}
+async function sendTransfer(){
+  const form=$('#editor')
+  const send=form.querySelector('[data-action=send-transfer]')
+  if(!send||send.disabled)return
+  send.disabled=true
+  const code=newTransferCode()
+  const filename='号屿-'+deltaDate(0)+'-'+Date.now().toString().slice(-5)+'.haoyu'
+  try{
+    feedback('正在加密，请选择文件保存位置…')
+    const raw=exportable()
+    if(!raw)return
+    const text=await sealTransfer(raw,code)
+    if(!dialog.open||!form.isConnected)return
+    const saved=!onDevice||await nativeCall('export',JSON.stringify({filename,text}))
+    if(!dialog.open||!form.isConnected)return
+    if(!saved){feedback('已取消，未创建迁移文件');return}
+    if(onDevice)backupMarked(raw)
+    show(onDevice?'迁移文件已保存':'保存加密备份',`<section class="transfer">
+      <h3>请先记下迁移码</h3>
+      <p>${onDevice?'在另一台设备的「换机迁移」中选择刚保存的文件，输入下面的迁移码。':'记下迁移码，然后点「保存加密文件」。恢复时在「换机迁移」选择 .haoyu 文件。'}</p>
+      <div class="pass-box"><code id="transfer-code"></code>
+      <button type="button" class="secondary" id="transfer-copy"></button></div>
+      <div class="tip">${icon('key-round',19)}<span>迁移码不会保存。请与文件分开保管。忘记后需在原设备重新导出。</span></div>
+      </section>`,(isIOS?'':onDevice?btn('locate-transfer',isAndroid?'分享加密文件':'打开所在文件夹',isAndroid?'share-2':'folder-open','','secondary'):'<button type="button" class="primary" id="save-encrypted">保存加密文件</button>')+
+      btn('close',onDevice?'我已记下':'完成','','',onDevice?'primary':'secondary'))
+    if(onDevice&&!isIOS)$('[data-action=locate-transfer]').onclick=()=>nativeCall('locate-transfer').catch(e=>feedback(e.message))
+    if(!onDevice)$('#save-encrypted').onclick=async()=>{
+      const file=new File([text],filename,{type:'application/octet-stream'})
+      try{
+        if(phoneApp&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]})
+        else download(text,file.type,filename)
+        backupMarked(raw)
+        feedback('请确认文件已保存，再关闭迁移码。')
+      }catch(error){
+        if(error.name!=='AbortError'){
+          download(text,file.type,filename)
+          feedback('已改用浏览器下载，请确认文件已保存。')
+        }
+      }
+    }
+    const field=$('#transfer-code'),copy=$('#transfer-copy')
+    const display=()=>{
+      field.textContent=code.match(/.{4}/g).join(' ')
+      copy.textContent='复制迁移码'
+      copy.onclick=()=>onDevice?copyRecord(code):hideTransferCode()
+      if(!onDevice)copy.textContent='隐藏迁移码'
+    }
+    hideTransferCode=()=>{
+      field.textContent='•••• •••• •••• ••••'
+      copy.textContent=onDevice?'验证后查看':'再次查看'
+      copy.onclick=()=>verifyFor('查看迁移码',display)
+    }
+    dialog.addEventListener('close',()=>{
+      hideTransferCode=null
+      field.textContent=''
+      copy.onclick=null
+    },{once:true})
+    display()
+  }catch(e){if(form.isConnected)feedback(e.message||'未能导出，请重试')}
+  finally{send.disabled=false}
+}
+async function readTransfer(file){
+  const current=$('#editor')
+  try{
+    if(!file.size||file.size>21400000)throw Error()
+    const text=(await file.text()).replace(/^\uFEFF/,'')
+    if(!current.isConnected)return
+    if(!text.startsWith(transferHeader)){
+      if(file.size>16000000)throw Error()
+      return previewTransfer(validate(JSON.parse(text)))
+    }
+    show('输入迁移码',`<section class="transfer"><p>输入导出设备上显示的 16 位迁移码。</p>
+      <label class="field">迁移码<input id="pass-input" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX XXXX XXXX XXXX" maxlength="24" required></label></section>`,btn('transfer','返回','','','secondary')+submit('预览导入'))
+    const form=$('#editor'),input=$('#pass-input'),button=form.querySelector('[type=submit]')
+    input.focus()
+    formSubmit(async()=>{
+      const code=input.value.replace(/[\s-]/g,'').toUpperCase()
+      if(code.length!==16||![...code].every(c=>transferAlphabet.includes(c)))return feedback('请检查 16 位迁移码')
+      if(button.disabled)return
+      button.disabled=true
+      try{
+        const records=await openTransfer(text,code)
+        if(form.isConnected){input.value='';previewTransfer(records)}
+      }catch{if(form.isConnected)feedback('迁移码不匹配或文件损坏，原有记录未改动')}
+      finally{button.disabled=false}
+    })
+  }catch{feedback('无法识别文件，请选择号屿导出的迁移文件或 JSON 备份')}
+}
+function previewTransfer(incoming){
+  const plan=mergeTransfer(data,incoming)
+  const {merged,counts:c,differences}=plan
+  const changed=c.added+c.categories+c.bindings
+  show('导入预览',`<section class="transfer">
+    <div class="transfer-counts">${[[c.added,'新增账号'],[c.same,'重复跳过'],[c.conflicts,'信息不同']].map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')}</div>
+    <p>新增 ${c.bindings} 个绑定方式、${c.categories} 个分类。默认保留本机已有信息。</p>
+    <label class="field">迁移方式<select id="merge-mode"><option value="merge">智能合并</option><option value="append">只补充新记录</option><option value="replace">完整换机</option></select></label>
+    <div id="merge-tuning">${mergeOptions(plan)}
+    ${c.conflicts?`<label class="field">以下账号信息不同<select id="conflict-rule"><option value="local">全部保留本机信息</option><option value="incoming">全部使用导入信息</option><option value="some" disabled>仅更新勾选的账号</option></select></label>
+    ${comparisonList(differences)}
+    <small class="diff-hint">勾选要更新的账号。箭头左侧是本机信息，右侧是导入信息。</small>`:''}
+    </div><label class="option-line" id="replace-caution" hidden><input type="checkbox">确认替换本机账号、分类、绑定和最近删除的内容</label>
+    <div class="tip">${icon('repeat-2',19)}<span id="result-count"></span></div>
+    </section>`,btn('transfer','返回','','','secondary')+submit('确认合并'))
+  renderComparisons(merged,differences)
+  const form=$('#editor'),rule=$('#conflict-rule'),button=form.querySelector('[type=submit]')
+  const boxes=Array.from(form.querySelectorAll('[name=replaceAccount]'))
+  const method=$('#merge-mode'),caution=$('#replace-caution input')
+  const update=()=>{
+    const replace=method.value==='replace',tune=method.value==='merge'
+    $('#merge-tuning').hidden=!tune
+    $('#replace-caution').hidden=!replace
+    if(!replace)caution.checked=false
+    const both=tune&&$('#keep-both')?.checked
+    for(const box of boxes)box.disabled=!!both
+    if(rule)rule.disabled=!!both
+    const checked=boxes.filter(x=>x.checked).length
+    if(rule)rule.value=!checked?'local':checked===boxes.length?'incoming':'some'
+    button.disabled=replace?!caution.checked:!changed&&!(tune&&(checked||extraSelection()))
+    button.textContent=replace?'确认替换':button.disabled?'无需导入':tune?'确认合并':'确认补充'
+    button.className=replace?'danger':'primary'
+    $('#result-count').textContent='导入后共 '+(replace?incoming.accounts.length:merged.accounts.length+(both?c.conflicts:0))+' 个账号。'+(replace?'仅保留文件里的记录与顺序。':'未选择更新的本机信息保持不变。')+'本次打开期间可在「数据安全」回退。'
+  }
+  if(rule)rule.onchange=()=>{
+    boxes.forEach(x=>x.checked=rule.value==='incoming')
+    update()
+  }
+  form.addEventListener('change',update)
+  update()
+  formSubmit(()=>{
+    if(button.disabled)return
+    verifyFor(method.value==='replace'?'替换本机记录':'确认合并迁移记录',async()=>{
+      if(!form.isConnected||button.disabled)return
+      const updates=differences.filter((_,i)=>boxes[i].checked)
+      const result=method.value==='replace'?incoming:mergedResult(plan,updates,method.value==='append')
+      await commitImport(result,method.value==='replace'?'已完成换机':'合并完成')
+    })
+  })
+}
+
+
+// Optional placeholders are explicit. Never save a blank row by accident.
+const needsIdentity=a=>!(a.user||a.accountId||a.links.length||a.note||a.date)
+function confirmPlaceholder(count){
+  if($('#record-placeholder')?.checked)return true
+  let prompt=$('#placeholder-note')
+  if(!prompt){
+    prompt=document.createElement('label')
+    prompt.id='placeholder-note'
+    prompt.className='checkline'
+    prompt.innerHTML='<input id="record-placeholder" type="checkbox"><span></span>'
+    $('#editor .dialog-body').append(prompt)
+  }
+  prompt.lastChild.textContent=count+' 条未填写账号信息。确认仅记录应用，稍后补充'
+  prompt.scrollIntoView({block:'nearest'})
+  prompt.firstChild.focus()
+  return false
+}
+function exportable(){
+  try{
+    const text=backup(data)
+    validate(JSON.parse(text))
+    if(new Blob([text]).size>16000000)throw Error()
+    return text
+  }catch{
+    feedback('无法生成可恢复的备份，请检查记录并将图片和数据总量降到 16 MB 以内。')
+    return null
+  }
+}
+
+// Restore points stay in this app instance, never in browser preferences.
+let recoveryPoint=null
+const timeLabel=ms=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
+function commitImport(next,label){
+  const previous=data
+  return commitBatch(next,label+' · 核对通过，共 '+next.accounts.length+' 个账号',true,true,()=>{
+    recoveryPoint={previous,time:Date.now()}
+  },false,true)
+}
+function recoverSession(){
+  const snapshot=recoveryPoint
+  if(!snapshot)return
+  ask('恢复到上次导入前','将恢复当时的 '+snapshot.previous.accounts.length+' 个账号。此后在本机的更改会被替换，建议先导出。','恢复记录',()=>
+    verifyFor('恢复导入前的本机记录',()=>{
+      if(snapshot===recoveryPoint)commitBatch(snapshot.previous,'已恢复导入前的记录',true,true,()=>{recoveryPoint=null},false,true)
+    }),true)
+}
+function backupMarked(raw){
+  setPref('backed-up',String(Date.now()))
+  if(raw===backup(data))setPref('edits','0')
+}
+const editCount=()=>Math.max(0,Number(prefValue('edits',0))||0)
+const activityTypes=['新增账号','移除账号','修改昵称','修改账号 ID','调整关联','修改到期时间','调整备注','修改收藏','更新分类','更改绑定','调整顺序','导入或恢复','更新账号','最近删除']
+function recentActivity(){
+  try{
+    const events=JSON.parse(prefValue('events','[]'))
+    return events.filter(v=>Array.isArray(v)&&Number.isSafeInteger(v[0])&&Date.now()-v[0]<30*86400000&&Array.isArray(v[1])&&v[1].every(i=>Number.isInteger(i)&&activityTypes[i])).slice(0,80)
+  }catch{return []}
+}
+function recordLocalChange(prev,next,imported){
+  trimFlags(next)
+  if(next===recoveryPoint?.previous)recoveryPoint=null
+  if(!next.accounts.length&&!next.bindings.length&&!next.categories.length&&!next.recent?.length&&!imported)return
+  setPref('edits',String(editCount()+1))
+  if(prev.recent?.some(item=>!next.recent?.includes(item))&&!imported)recoveryPoint=null
+  if(prefValue('activity','0')!=='1')return
+  const types=new Set()
+  if(imported)types.add(11)
+  else{
+    const before=new Map(prev.accounts.map((a,i)=>[a.id,{a,i}]))
+    next.accounts.forEach((a,i)=>{
+      const prior=before.get(a.id)
+      if(!prior){types.add(0);return}
+      before.delete(a.id)
+      if(prior.i!==i&&prev.accounts.length===next.accounts.length)types.add(10)
+      if(a===prior.a)return
+      for(const [field,n] of [['user',2],['accountId',3],['date',5],['remind',5],['note',6],['star',7],['c',8],['name',12],['avatar',12],['url',12]]){
+        if((a[field]??'')!==(prior.a[field]??''))types.add(n)
+      }
+      if(!sameLinks(a.links,prior.a.links))types.add(4)
+    })
+    if(before.size)types.add(1)
+    if(next.categories!==prev.categories&&JSON.stringify(next.categories)!==JSON.stringify(prev.categories))types.add(8)
+    if(next.bindings!==prev.bindings&&JSON.stringify(next.bindings)!==JSON.stringify(prev.bindings))types.add(9)
+  }
+  if(!types.size)types.add(13)
+  setPref('events',JSON.stringify([[Date.now(),[...types]],...recentActivity()].slice(0,80)))
+}
+function forgetCare(){
+  for(const key of ['events','backed-up','edits','switch-plan'])try{localStorage.removeItem('bindly-'+key)}catch{}
+}
+document.documentElement.dataset.density=prefValue('density','normal')
+let curtain=null
+function shieldScreen(){
+  if(curtain?.open)return
+  pop.hidePopover()
+  if(drag)endDrag(false)
+  if(!curtain){
+    curtain=document.createElement('dialog')
+    curtain.id='privacy-screen'
+    curtain.setAttribute('aria-label','隐私遮挡')
+    curtain.innerHTML=`<section>${icon('shield-check',46)}<h2>号屿</h2><p>内容已遮挡</p><button type="button" class="primary">${onDevice?'验证后继续':'继续使用'}</button><p role="status"></p></section>`
+    document.body.append(curtain)
+    curtain.oncancel=e=>e.preventDefault()
+    const button=curtain.querySelector('button')
+    button.onclick=async()=>{
+      button.disabled=true
+      try{
+        if(!onDevice||await nativeCall('verify','继续查看号屿')===true){
+          curtain.querySelector('[role=status]').textContent=''
+          curtain.close()
+        }
+      }catch{curtain.querySelector('[role=status]').textContent='验证未完成，请重试'}
+      finally{button.disabled=false}
+    }
+  }
+  curtain.showModal()
+}
+function privacyPanel(){
+  show('隐私遮挡',`<section class="care">
+    <div class="care-hero">${icon('eye-off',28)}<div><strong>临时遮住整个页面</strong><p>昵称、备注、绑定、头像和编辑中的内容都会隐藏。</p></div></div>
+    <label class="option-line"><input type="checkbox" id="auto-shade" ${prefValue('auto-shade','0')==='1'?'checked':''}>切到后台或重新打开时自动遮挡</label>
+    <p class="care-note">${onDevice?'继续使用需要系统验证。':'网页只能遮挡画面，点击即可继续，不提供系统身份验证。'}桌面可按 Shift + Esc。无法保证系统生成的每张后台缩略图都被遮挡。</p>
+    </section>`,cancel()+btn('privacy-now','立即遮挡','eye-off','','primary'))
+  $('#auto-shade').onchange=e=>setPref('auto-shade',e.target.checked?'1':'0')
+}
+document.addEventListener('keydown',e=>{
+  if(e.shiftKey&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();shieldScreen()}
+},true)
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&prefValue('auto-shade','0')==='1')shieldScreen()
+})
+if(prefValue('auto-shade','0')==='1')shieldScreen()
+const switchTypes=['待处理','已换绑','已注销','无需更换']
+function switchFlags(){
+  try{
+    const values=JSON.parse(prefValue('switch-plan','[]'))
+    return new Map(values.filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&[1,2,3].includes(e[1])))
+  }catch{return new Map()}
+}
+function switchKey(contact,account){return contact.id+':'+account.id}
+function trimFlags(next){
+  const flags=switchFlags()
+  if(!flags.size)return
+  const valid=new Set(next.accounts.flatMap(a=>a.links.map(b=>b+':'+a.id)))
+  setPref('switch-plan',JSON.stringify([...flags].filter(([k])=>valid.has(k))))
+}
+function bindingTree(key=''){
+  if(!data.bindings.length){
+    show('绑定关系与换号',empty('先添加一个手机号或邮箱，即可查看关联路径。'),cancel()+btn('new-bind','添加绑定','plus','','primary'))
+    return
+  }
+  const contact=lookup(key)||data.bindings[0],flags=switchFlags()
+  const rows=data.accounts.filter(a=>a.links.includes(contact.id))
+  const identity=a=>identityLine(a,onDevice||state.mask)
+  show('绑定关系与换号',`<section class="care">
+    <label class="field">查看绑定<select id="tree-source">${data.bindings.map(b=>option(b.id,b.label+' · '+privateContact(b),b===contact)).join('')}</select></label>
+    <div class="care-hero">${icon(phone(contact),28)}<div><strong>${esc(contact.label)} · ${rows.length} 个账号</strong><p id="switch-stat" aria-live="polite"></p></div></div>
+    <p class="care-note">请先到官方平台处理，再标记进度。标记仅在本机保存，不会改动账号绑定。点其他绑定可继续查看关联路径。</p>
+    <div class="rel-tree">${rows.map((a,i)=>`<article>
+      <div class="tree-main">${art(a,34)}<button type="button" ${act('edit',a.id)}><b>${esc(a.name)}</b><small>${esc(identity(a))}</small></button>
+      <select data-progress="${i}" aria-label="${esc(a.name)}的换绑进度">${switchTypes.map((v,n)=>option(n,v,(flags.get(switchKey(contact,a))||0)===n)).join('')}</select></div>
+      <div class="tree-extra">${a.links.filter(k=>k!==contact.id).map(k=>btn('switch-plan',esc(lookup(k).label),phone(lookup(k)),k,'link-btn')).join('')}
+      ${a.url?btn('open-url','打开已填网址','link',a.id,'link-btn'):''}</div>
+      </article>`).join('')||'<p class="care-note">此绑定下暂无账号。</p>'}</div>
+    </section>`,btn('binding-hub','我的绑定','','','secondary')+(rows.length?btn('organize-links','整理关联账号','link-2',contact.id,'primary'):btn('close','完成','','','primary')))
+  $('#tree-source').onchange=e=>bindingTree(e.target.value)
+  function refresh(){
+    const counts=switchTypes.map((_,i)=>rows.filter(a=>(flags.get(switchKey(contact,a))||0)===i).length)
+    $('#switch-stat').textContent=counts.map((n,i)=>switchTypes[i]+' '+n).join(' · ')
+  }
+  refresh()
+  for(const select of dialog.querySelectorAll('[data-progress]'))select.onchange=()=>{
+    const id=switchKey(contact,rows[+select.dataset.progress]),prior=flags.get(id)||0
+    const next=+select.value
+    if(next)flags.set(id,next);else flags.delete(id)
+    const serialized=JSON.stringify([...flags])
+    setPref('switch-plan',serialized)
+    if(prefValue('switch-plan','')!==serialized){
+      if(prior)flags.set(id,prior);else flags.delete(id)
+      select.value=String(prior)
+      feedback('进度未保存，请检查本机可用空间。')
+    }
+    refresh()
+  }
+}
+function activityPanel(){
+  const list=recentActivity()
+  show('变更历史',`<label class="option-line"><input type="checkbox" id="remember-events" ${prefValue('activity','0')==='1'?'checked':''}>仅在本机记录操作</label>
+    <p class="care-note">保留最近 30 天内的 80 次操作。只记时间和变动类型，不记录账号、号码或备注原文。关闭即清空。</p>
+    <div class="care-list">${list.map(([t,types])=>`<div><span>${types.map(i=>activityTypes[i]).join('、')}</span><small>${timeLabel(t)}</small></div>`).join('')||'<p>还没有变更记录</p>'}</div>`,
+    (list.length?btn('erase-log','清空历史','trash-2','','secondary'):'')+btn('close','完成','','','primary'))
+  $('#remember-events').onchange=e=>{
+    setPref('activity',e.target.checked?'1':'0')
+    if(!e.target.checked)setPref('events','[]')
+    activityPanel()
+  }
+}
+function backupDue(){
+  const t=Number(prefValue('backed-up',0)),days=Number(prefValue('cadence','7'))
+  return days>0&&data.accounts.length>0&&(!t||editCount()>0&&Date.now()-t>=days*86400000)
+}
+async function healthPanel(){
+  const when=Number(prefValue('backed-up',0)),n=editCount()
+  const line=(k,v)=>`<div><span>${k}</span><b>${esc(v)}</b></div>`
+  let bytes=0,valid=false
+  try{
+    const raw=localText(data)
+    bytes=new Blob([raw]).size
+    valid=!readOnly&&$('#warning').hidden&&readLocal(raw).accounts.length===data.accounts.length
+  }catch{}
+  const storage=onDevice?'本机加密':'浏览器本地明文'
+  const interval=Number(prefValue('cadence','7'))
+  show('数据安全',`<section class="care">
+    <div class="care-hero">${icon(valid?'shield-check':'triangle-alert',30)}<div><strong>${valid?'记录格式正常':'请检查本机数据'}</strong>
+      <p>${data.accounts.length} 个账号 · ${data.bindings.length} 个绑定 · ${storage}</p></div></div>
+    <div class="care-list">
+    ${line('记录大小',bytes<1000000?Math.ceil(bytes/1000)+' KB':(bytes/1000000).toFixed(2)+' MB')}
+    ${!onDevice?'<div><span>持久化存储</span><b id="persistence">正在检查</b></div>':''}
+    ${line('离线程序',phoneApp?.offlineStatus?.().replace('点此检查或重新保存','请到更新与备份检查')||(onDevice?'随应用安装':'保存在本地文件'))}
+    ${line(onDevice?'上次导出':'上次发起导出',when?timeLabel(when):'暂无记录')}
+    ${line('此后修改',n+' 次')}
+    <label>备份提醒<select id="cadence">${[0,7,14,30].map(d=>option(d,d?d+' 天':'关闭',d===interval)).join('')}</select></label>
+    </div>
+    <p class="care-note">${backupDue()?'建议现在备份。':''}有修改时在设置中提醒。${onDevice?'':'请自行确认文件已落盘。浏览器可能清理本地数据。'}单份上限 16 MB，设备实际可用空间可能更小。</p>
+    ${phoneApp?.offlineStatus?pref('smartphone','iphone-help','更新与备份','检查并重新保存离线文件'):''}
+    ${pref('lock-keyhole','transfer','加密备份与换机','加密文件和迁移码请分开保管')}
+    ${pref('clock-3','audit-log','变更历史',prefValue('activity','0')==='1'?'已开启 · 本机保留 30 天':'已关闭')}
+    ${recoveryPoint?pref('archive-restore','restore-session','恢复到上次导入前',timeLabel(recoveryPoint.time)+' · 仅本次打开有效')+btn('forget-session','删除恢复点','trash-2','','link-btn'):'<p class="care-note">导入时自动保留一个恢复点，仅本次打开有效。</p>'}
+    </section>`,btn('close','完成','','','primary'))
+  $('#cadence').onchange=e=>{setPref('cadence',e.target.value);healthPanel()}
+  const node=$('#persistence')
+  if(!node)return
+  try{
+    const persistent=await navigator.storage.persisted()
+    node.textContent=persistent?'已获得':'未获得，请定期备份'
+  }catch{node.textContent='浏览器不支持查询'}
+}
+
 // PHONE_START
 start()
 

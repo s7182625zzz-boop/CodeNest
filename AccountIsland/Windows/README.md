@@ -1,4 +1,4 @@
-# 号屿 1.2 · Windows 便携版
+# 号屿 1.3.0 · Windows 便携版
 
 [下载 Windows ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/Windows/Bindly-Python-Windows.zip) · [核对 SHA-256](../SHA256SUMS.txt)
 

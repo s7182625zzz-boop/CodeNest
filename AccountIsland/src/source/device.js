@@ -1,8 +1,14 @@
 // The Python package sets this constant. Standalone browser pages have no native access.
 const platform='web'
 const isAndroid=platform==='android'
-const onDevice=platform==='windows'||isAndroid
+const isIOS=platform==='ios'
+const mobileDevice=isAndroid||isIOS
+const onDevice=platform==='windows'||mobileDevice
 const nativeCall=(()=>{
+  if(isIOS)return async(action,value='')=>{
+    try{return await window.webkit.messageHandlers.island.postMessage({action,value})}
+    catch(error){throw Error(error?.message||'操作未完成，请重试')}
+  }
   let next=0
   const pending=new Map()
   const receive=result=>{
@@ -137,9 +143,9 @@ async function start(){
 }
 let privacyTimer
 function backgroundMask(){
+  if(typeof hideTransferCode==='function')hideTransferCode()
   if(!onDevice)return
   hideRowNote?.()
-  if(typeof hideTransferCode==='function')hideTransferCode()
   dialog.querySelector('#show-comparison')?.dispatchEvent(new Event('protect'))
   dialog.querySelector('#selection-privacy')?.dispatchEvent(new Event('protect'))
   dialog.querySelector('#service-privacy')?.dispatchEvent(new Event('protect'))
@@ -254,7 +260,7 @@ function firstUse(){
   </div>`
   panel.innerHTML=`<div class="get-started"><h2>开始使用</h2>
   ${recentItems().length?recentEntry():''}
-  ${onDevice?pref('repeat-2','transfer','换机迁移','在电脑和安卓之间传递加密文件，自动去重'):''}
+  ${pref('repeat-2','transfer','换机迁移','导入加密文件，先预览再合并')}
   ${pref('layout-grid','add','添加账号','从 '+apps.length+' 个应用中多选，或自定义添加')}
   ${pref('upload','import','导入已有备份','选择号屿导出的 JSON 文件')}
   ${pref('book-open','sample','先看示例','用 32 条记录体验绑定、排序和提醒')}</div>`

@@ -126,6 +126,9 @@ open(async p=>{
   await $('.choice').first().click()
   await click('confirm-apps')
   await submit()
+  assert.equal((await saved()).accounts.length,0)
+  await $('#record-placeholder').check()
+  await submit()
   assert.equal((await saved()).accounts[0].links.length,0)
   const old={version:1,bindings:snapshot.bindings,accounts:[{id:'old',name:'微信',c:0,user:'旧账号',binding:'main',plan:'某等级',date:soon,renew:true,star:false,created:2022}]}
   await click('backup')
