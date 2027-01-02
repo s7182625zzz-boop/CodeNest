@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta id="metaThemeColor" name="theme-color" content="#f2f2f7" />
+<meta name="mf-token" content="__MF_SESSION_TOKEN__" />
+<title>主页 — 多邮箱转发助手 Windows v1.0</title>
+<link rel="icon" href="/favicon.ico" />
+<link rel="stylesheet" href="/styles/tokens.css" />
+<link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+<div id="shell" class="shell">
+  <!-- Floating Inset Liquid Glass Sidebar (macOS Tahoe >= 900px) -->
+  <aside class="sidebar glass" aria-label="主导航">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">多邮箱转发助手</div>
+        <div class="brand-sub">Windows · v1.0</div>
+      </div>
+    </div>
+
+    <div id="sideStatus" class="relay-pill" role="status" aria-live="polite">
+      <span class="relay-dot" aria-hidden="true"></span>
+      <span id="sideStatusText">正在连接…</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button type="button" class="nav-row" data-tab="home" data-action="switch-tab" aria-current="page">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>主页</span>
+      </button>
+      <button type="button" class="nav-row" data-tab="dashboard" data-action="switch-tab">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7"/><path d="M6 8.5V14a4 4 0 0 0 4 4h5.5"/></svg>
+        <span>路由分流</span>
+      </button>
+      <button type="button" class="nav-row" data-tab="accounts" data-action="switch-tab">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>邮箱管理</span>
+        <span id="navAccBadge" class="nav-count">0/0</span>
+      </button>
+      <button type="button" class="nav-row" data-tab="channels" data-action="switch-tab">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        <span>发送通道</span>
+        <span id="navChBadge" class="nav-count">0/0</span>
+      </button>
+      <button type="button" class="nav-row" data-tab="history" data-action="switch-tab">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>转发历史</span>
+        <span id="navHistBadge" class="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-row" data-tab="settings" data-action="switch-tab">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>全局设置</span>
+      </button>
+      <button type="button" class="nav-row" data-tab="logs" data-action="switch-tab">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+        <span>实时日志</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Main Content Pane -->
+  <div id="mainPane" class="pane on-home">
+    <header class="toolbar">
+      <div class="toolbar-leading">
+        <button class="btn btn-plain btn-icon sidebar-toggle-btn" type="button" data-action="toggle-sidebar" aria-label="显示或隐藏侧边栏" title="显示或隐藏侧边栏">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+        <h1 id="toolbarTitle" class="toolbar-title">主页</h1>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-plain btn-icon compact-logs-btn" type="button" data-action="switch-tab" data-tab="logs" aria-label="查看实时日志" title="查看实时日志">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+        </button>
+        <div id="toolbarActions" class="flex-row"></div>
+      </div>
+    </header>
+
+    <main id="scroller" class="scroller">
+      <div class="content-col">
+        <div id="offlineBanner" class="offline-banner" role="alert">
+          <span>本地监控服务暂时断开，正在自动重连…</span>
+          <button class="btn btn-neutral btn-sm" type="button" data-action="retry-connect">立即重试</button>
+        </div>
+
+        <!-- View: Home (Calm Daily Hub — zero forwarding records, count-only mailboxes) -->
+        <section id="view-home" class="view active" aria-label="主页">
+          <div class="home-hero">
+            <div>
+              <h2 id="homeGreeting" class="home-greeting">欢迎回来</h2>
+              <div id="homeHeroSub" class="home-sub">正在连接本地监控引擎…</div>
+            </div>
+            <div class="home-hero-actions">
+              <button id="homeBtnPoll" class="btn btn-neutral btn-sm" type="button" data-action="poll-now" aria-label="立即检查新邮件">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                <span>立即检查</span>
+              </button>
+              <button id="homeBtnToggle" class="btn btn-prominent btn-sm" type="button" data-action="toggle-monitor">启动监控</button>
+            </div>
+          </div>
+
+          <div class="hub-stage">
+            <div id="homeSpotlight" class="hub-focus"></div>
+            <div class="hub-relay-strip">
+              <div class="hub-strip-col">
+                <div class="hub-strip-label">
+                  <span>活跃邮箱</span>
+                  <button class="btn btn-plain btn-micro" type="button" data-action="switch-tab" data-tab="accounts">管理</button>
+                </div>
+                <button type="button" id="homeMailboxSummary" class="pipe-node hub-select-surface hub-mailbox-pill" data-action="switch-tab" data-tab="accounts" title="前往邮箱管理">
+                  <span class="flex-row">
+                    <svg class="ico ico-sm accent-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span id="homeAccCountVal" class="pipe-node-val">0 / 0 个邮箱</span>
+                  </span>
+                  <span id="homeAccCountPill" class="pill">待启动</span>
+                </button>
+              </div>
+              <div class="hub-strip-col">
+                <div class="hub-strip-label">
+                  <span>默认发送出口</span>
+                  <button class="btn btn-plain btn-micro" type="button" data-action="switch-tab" data-tab="dashboard">分流规则</button>
+                </div>
+                <div id="homeChCtrl"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">快捷操作</h2>
+          </div>
+          <div class="grouped">
+            <div class="list-row clickable" tabindex="0" role="button" data-action="open-account-modal">
+              <div class="row-main">
+                <span class="row-ico-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <div class="row-body">
+                  <div class="row-title">添加新邮箱</div>
+                  <div class="row-sub">接入 QQ、网易 163/126、Gmail、企业邮或 Outlook</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <svg class="ico ico-sm row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="list-row clickable" tabindex="0" role="button" data-action="open-channel-modal" data-ch-type="feishu">
+              <div class="row-main">
+                <span class="row-ico-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                </span>
+                <div class="row-body">
+                  <div class="row-title">接入飞书、企业微信或其他发送通道</div>
+                  <div class="row-sub">支持 8 种通知通道，内置限速保护、熔断与自动重试队列</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <svg class="ico ico-sm row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="list-row clickable" tabindex="0" role="button" data-action="switch-tab" data-tab="dashboard">
+              <div class="row-main">
+                <span class="row-ico-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7"/><path d="M6 8.5V14a4 4 0 0 0 4 4h5.5"/></svg>
+                </span>
+                <div class="row-body">
+                  <div class="row-title">管理路由与智能内容分流</div>
+                  <div id="homeRouteSummarySub" class="row-sub">查看实时链路拓扑，配置单邮箱与关键词/验证码分流规则</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <svg class="ico ico-sm row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="list-row clickable" tabindex="0" role="button" data-action="switch-tab" data-tab="history">
+              <div class="row-main">
+                <span class="row-ico-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <div class="row-body">
+                  <div class="row-title">查看转发历史与投递回执</div>
+                  <div id="homeHistorySub" class="row-sub">SQLite 持久化检索、每通道延迟审计与失败重推</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <span id="homeHistoryCount" class="pill">0 条</span>
+                <svg class="ico ico-sm row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Routing & Topology -->
+        <section id="view-dashboard" class="view" aria-label="路由分流">
+          <div class="topology-card">
+            <div class="topology-head">
+              <div>
+                <div class="topology-title" id="heroTitle">实时中继已暂停</div>
+                <div class="topology-sub" id="heroSub">启用邮箱与发送通道后，点击「启动监控」开始转发。</div>
+              </div>
+              <div class="flex-row">
+                <button id="btnPollNow" class="btn btn-neutral btn-sm" type="button" data-action="poll-now" aria-label="立即检查新邮件">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                  <span>立即检查</span>
+                </button>
+                <button id="btnToggleMonitor" class="btn btn-prominent btn-sm" type="button" data-action="toggle-monitor">启动监控</button>
+              </div>
+            </div>
+
+            <div class="pipeline">
+              <div class="pipe-sources">
+                <button type="button" class="pipe-node" data-action="switch-tab" data-tab="accounts" title="前往邮箱管理">
+                  <svg class="ico accent-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <div>
+                    <div class="pipe-node-val"><span id="statEnabled">0</span> / <span id="statTotal">0</span> 邮箱</div>
+                    <div class="pipe-node-lbl">IMAP 长连接</div>
+                  </div>
+                </button>
+                <div id="dashLiveChips" class="live-chips"></div>
+              </div>
+
+              <div class="pipe-bridge" aria-hidden="true">
+                <div class="pipe-metric">今日 <span id="statToday">0</span> · 本次 <span id="statForwarded">0</span></div>
+                <div id="pipeTrack" class="pipe-track"></div>
+              </div>
+
+              <div id="dashChannels" class="flex-1"></div>
+            </div>
+
+            <div id="dashSparkStrip" class="spark-strip"></div>
+            <div id="dashOverrideStrip" class="override-strip"></div>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">邮箱分流规则</h2>
+            <span class="field-help">改派通道零断线即时生效，未指定时跟随上方默认出口</span>
+          </div>
+          <div class="grouped" id="routeMatrix"></div>
+
+          <div class="section-head">
+            <h2 class="section-title">智能内容路由规则</h2>
+            <button type="button" class="btn btn-neutral btn-sm" data-action="open-rule-modal">添加内容规则</button>
+          </div>
+          <div class="grouped" id="contentRulesList"></div>
+
+          <details class="disclosure card-disclosure" id="dryRunBox">
+            <summary>
+              <span>规则沙盒模拟测试（不发送真实通知，预览过滤、验证码提取与最终出口）</span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="form-grid">
+              <div class="field">
+                <label for="drAccount">模拟来源邮箱</label>
+                <select id="drAccount"></select>
+              </div>
+              <div class="field">
+                <label for="drSender">发件人</label>
+                <input id="drSender" type="text" value="GitHub <noreply@github.com>" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="drSubject">邮件主题</label>
+                <input id="drSubject" type="text" value="[GitHub] Please verify your device" />
+              </div>
+              <div class="field">
+                <label for="drAttachments">附件名（可选，逗号分隔）</label>
+                <input id="drAttachments" type="text" placeholder="例如 invoice.pdf" />
+              </div>
+            </div>
+            <div class="form-grid one">
+              <div class="field">
+                <label for="drBody">邮件正文</label>
+                <textarea id="drBody" rows="2">Your verification code is: 482-910. Valid for 10 minutes.</textarea>
+              </div>
+            </div>
+            <div class="flex-between">
+              <span class="field-help">支持正则 /pattern/i 与通配符 * 匹配测试</span>
+              <button type="button" class="btn btn-prominent btn-sm" data-action="run-dry-run">运行路由模拟</button>
+            </div>
+            <div id="drResult" class="inline-banner" role="status"></div>
+          </details>
+        </section>
+
+        <!-- View: Accounts -->
+        <section id="view-accounts" class="view" aria-label="邮箱管理">
+          <div id="batchBox" class="grouped batch-panel"></div>
+          <div id="accListWrap"></div>
+        </section>
+
+        <!-- View: Channels -->
+        <section id="view-channels" class="view" aria-label="发送通道">
+          <div id="chBatchBox" class="grouped batch-panel"></div>
+          <div class="section-head">
+            <h2 class="section-title">已配置的发送通道</h2>
+            <span class="field-help">实时追踪近 7 天送达率与平均耗时，异常自动熔断保护</span>
+          </div>
+          <div id="channelList" class="grouped"></div>
+
+          <div id="quickChSection">
+            <div class="section-head">
+              <h2 class="section-title">快速添加其他通道</h2>
+              <span class="field-help">支持飞书、企业微信、钉钉、Telegram 与微信推送</span>
+            </div>
+            <div class="grouped-pad">
+              <div id="quickChGrid" class="quick-ch-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: History -->
+        <section id="view-history" class="view" aria-label="转发历史">
+          <div class="search-bar">
+            <div class="search-input-wrap">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="histSearch" type="text" placeholder="搜索全部邮件记录与正文摘要" aria-label="搜索转发历史" />
+              <button id="histClearBtn" class="search-clear" type="button" data-action="clear-hist-search" aria-label="清除搜索词">
+                <svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <select id="histAccountFilter" class="filter-select" aria-label="按邮箱筛选">
+              <option value="ALL">全部邮箱</option>
+            </select>
+            <div class="segmented" role="tablist" aria-label="按推送状态筛选">
+              <button type="button" class="seg-btn" role="tab" data-hstatus="ALL" data-action="set-hist-status" aria-selected="true">全部</button>
+              <button type="button" class="seg-btn" role="tab" data-hstatus="PUSHED" data-action="set-hist-status" aria-selected="false">已推送</button>
+              <button type="button" class="seg-btn" role="tab" data-hstatus="FILTERED" data-action="set-hist-status" aria-selected="false">已过滤</button>
+              <button type="button" class="seg-btn" role="tab" data-hstatus="QUEUE" data-action="set-hist-status" aria-selected="false">队列</button>
+              <button type="button" class="seg-btn" role="tab" data-hstatus="FAILED" data-action="set-hist-status" aria-selected="false">异常</button>
+            </div>
+            <button id="btnCodeOnly" type="button" class="btn btn-toggle-chip btn-sm" data-action="toggle-code-only" aria-pressed="false">仅看验证码</button>
+          </div>
+          <nav class="archive-nav" aria-label="历史分页">
+            <span id="historyRange" role="status" aria-live="polite"></span>
+            <div class="flex-row">
+              <button id="histPrev" type="button" class="btn btn-neutral btn-sm" data-action="history-prev" disabled>上一页</button>
+              <button id="histNext" type="button" class="btn btn-neutral btn-sm" data-action="history-next" disabled>下一页</button>
+            </div>
+          </nav>
+          <div id="historyContainer"></div>
+        </section>
+
+        <!-- View: Global Settings -->
+        <section id="view-settings" class="view" aria-label="全局设置">
+          <div class="section-head"><h2 class="section-title">系统与外观</h2></div>
+          <div class="grouped">
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">外观主题</div>
+                  <div class="row-sub">默认自动跟随 Windows 系统浅色或深色外观</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <div class="segmented" role="tablist" aria-label="外观主题">
+                  <button type="button" class="seg-btn" role="tab" data-theme-opt="system" data-action="set-theme" aria-selected="true">跟随系统</button>
+                  <button type="button" class="seg-btn" role="tab" data-theme-opt="light" data-action="set-theme" aria-selected="false">浅色</button>
+                  <button type="button" class="seg-btn" role="tab" data-theme-opt="dark" data-action="set-theme" aria-selected="false">深色</button>
+                </div>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">Windows 桌面弹窗提醒</div>
+                  <div class="row-sub">软件最小化到托盘时，收到新邮件在屏幕右下角弹出原生提醒</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <div class="segmented" role="tablist" aria-label="桌面弹窗提醒">
+                  <button type="button" class="seg-btn" role="tab" data-dnotify="off" data-action="set-dnotify" aria-selected="false">关闭</button>
+                  <button type="button" class="seg-btn" role="tab" data-dnotify="code" data-action="set-dnotify" aria-selected="true">仅验证码</button>
+                  <button type="button" class="seg-btn" role="tab" data-dnotify="all" data-action="set-dnotify" aria-selected="false">全部邮件</button>
+                </div>
+                <button class="btn btn-neutral btn-sm" type="button" data-action="test-dnotify">测试</button>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">收到验证码自动复制到剪贴板</div>
+                  <div class="row-sub">开启后收到验证码邮件会自动写入 Windows 剪贴板，直接 Ctrl+V 粘贴</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <label class="apple-switch">
+                  <input type="checkbox" id="setAutoCopyCode" role="switch" aria-label="收到验证码自动复制到剪贴板" />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </label>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">Windows 开机自启</div>
+                  <div class="row-sub">跟随系统开机静默启动并驻留托盘监控</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <label class="apple-switch">
+                  <input type="checkbox" id="setAutostart" role="switch" aria-label="Windows 开机自启" />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </label>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">桌面快捷方式与程序目录</div>
+                  <div class="row-sub">在桌面创建启动图标，或打开本地配置文件夹</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <button class="btn btn-neutral btn-sm" type="button" data-action="create-shortcut">发送到桌面</button>
+                <button class="btn btn-neutral btn-sm" type="button" data-action="open-dir" data-target="root">打开目录</button>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">键盘快捷键</div>
+                  <div class="row-sub">Ctrl+1～7 切换页面 · Ctrl+K 搜索历史 · Esc 关闭弹窗 · 右键托盘一键复制验证码</div>
+                </div>
+              </div>
+            </div>
+            <div class="list-row clickable" tabindex="0" role="button" data-action="switch-tab" data-tab="logs">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">实时运行日志</div>
+                  <div class="row-sub">实时 SSE 日志流，支持按级别/关键词筛选与导出</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <svg class="ico ico-sm row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head"><h2 class="section-title">实时推送与轮询</h2></div>
+          <div class="grouped">
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">加密新邮件的历史内容</div>
+                  <div class="row-sub">仅当前 Windows 用户可解密。主题、发件人、正文、验证码和附件名称不再参与关键词搜索。原有记录和导出文件不变。</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <label class="apple-switch">
+                  <input type="checkbox" id="setProtectContent" role="switch" aria-label="加密新邮件的历史内容" />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </label>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">IMAP IDLE 实时推送（推荐）</div>
+                  <div class="row-sub">支持 RFC 2177 IDLE 的邮箱秒级送达，内置休眠唤醒检测与 TCP KeepAlive</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <label class="apple-switch">
+                  <input type="checkbox" id="setImapIdle" role="switch" aria-label="IMAP IDLE 实时推送" checked />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="grouped-pad">
+            <div class="form-grid three mb-0">
+              <div class="field">
+                <label for="setPollInterval">默认轮询间隔（秒）</label>
+                <input id="setPollInterval" type="number" min="5" max="600" value="15" />
+                <div class="field-help">不支持 IDLE 或多文件夹时的轮询周期</div>
+              </div>
+              <div class="field">
+                <label for="setBodyMax">正文摘要最大字数</label>
+                <input id="setBodyMax" type="number" min="50" max="1500" value="240" />
+              </div>
+              <div class="field">
+                <label for="setMaxBatch">每轮处理上限（积压自动续传）</label>
+                <input id="setMaxBatch" type="number" min="1" max="50" value="10" />
+                <div class="field-help">避免长期关机后开机刷屏</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head"><h2 class="section-title">免打扰与默认代理</h2></div>
+          <div class="grouped-pad">
+            <div class="form-grid mb-0">
+              <div class="field">
+                <label for="setQuietHours">免打扰时段（留空则关闭）</label>
+                <input id="setQuietHours" type="text" placeholder="例如 23:30-07:30" />
+                <label class="check-line mt-xs">
+                  <input type="checkbox" id="setBypassCode" checked />
+                  <span>验证码邮件在免打扰时段依然提醒</span>
+                </label>
+              </div>
+              <div class="field">
+                <label>全局默认代理（供选择「跟随全局」的邮箱继承）</label>
+                <div class="segmented full" role="tablist" aria-label="全局代理模式">
+                  <button type="button" class="seg-btn" role="tab" data-gproxy="direct" data-action="set-gproxy" aria-selected="true">直连</button>
+                  <button type="button" class="seg-btn" role="tab" data-gproxy="system" data-action="set-gproxy" aria-selected="false">跟随系统</button>
+                  <button type="button" class="seg-btn" role="tab" data-gproxy="custom" data-action="set-gproxy" aria-selected="false">手动</button>
+                </div>
+                <input id="setGlobalProxy" type="text" class="is-hidden mt-xs" placeholder="http://127.0.0.1:7897 或 socks5://127.0.0.1:7891" />
+                <div id="sysProxyHint" class="field-help">正在检测 Windows 系统代理…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head"><h2 class="section-title">全局广告过滤（支持子串、通配符 * 与 /正则/i）</h2></div>
+          <div class="grouped-pad">
+            <div class="form-grid mb-0">
+              <div class="field">
+                <label for="setGlobalExcludeKw">屏蔽关键词（每行一个或逗号分隔）</label>
+                <textarea id="setGlobalExcludeKw" rows="3" placeholder="退订, 广告推广, /unsubscribe|promo/i"></textarea>
+              </div>
+              <div class="field">
+                <label for="setGlobalExcludeSender">屏蔽发件人（每行一个或逗号分隔）</label>
+                <textarea id="setGlobalExcludeSender" rows="3" placeholder="newsletter@, *@marketing.example.com"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head"><h2 class="section-title">安全保护、数据引擎与诊断</h2></div>
+          <div class="grouped">
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title-line">
+                    <span class="row-title">本地凭据加密 (Windows DPAPI)</span>
+                    <span id="dpapiStatusPill" class="pill">检测中…</span>
+                  </div>
+                  <div id="dpapiStatusSub" class="row-sub">绑定当前 Windows 用户密钥加密本地 config.json 中的授权码与 Webhook 密钥</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <button id="btnToggleDpapi" class="btn btn-neutral btn-sm" type="button" data-action="toggle-dpapi">开启加密</button>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title-line">
+                    <span class="row-title">SQLite WAL 存储与持久化队列</span>
+                    <span id="sqliteStatusPill" class="pill pill-green">WAL</span>
+                  </div>
+                  <div id="sqliteStatusSub" class="row-sub">正在读取数据库状态…</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <button id="btnRetryDeadLetters" class="btn btn-neutral btn-sm is-hidden" type="button" data-action="retry-all-dl">重试失败投递</button>
+                <button class="btn btn-neutral btn-sm" type="button" data-action="run-diagnostics">全链路体检</button>
+                <button class="btn btn-neutral btn-sm" type="button" data-action="download-diagnostics">导出诊断包</button>
+              </div>
+            </div>
+          </div>
+          <div id="diagPanel" class="grouped batch-panel"></div>
+
+          <div class="section-head"><h2 class="section-title">配置备份与恢复</h2></div>
+          <div class="grouped">
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">导出配置备份</div>
+                  <div class="row-sub">「完整备份」自动解密以便跨机迁移请妥善保管；「脱敏导出」隐藏全部密钥便于分享排查</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <button class="btn btn-neutral btn-sm" type="button" data-action="export-config" data-masked="1">脱敏导出</button>
+                <button class="btn btn-neutral btn-sm" type="button" data-action="export-config" data-masked="0">完整备份</button>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">从备份恢复配置</div>
+                  <div class="row-sub">导入 JSON 备份文件，覆盖前会自动保留一份 config.json.bak</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <input id="importConfigInput" type="file" accept=".json,application/json" class="is-hidden" />
+                <button class="btn btn-neutral btn-sm" type="button" data-action="pick-import-file">选择备份文件</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head"><h2 class="section-title">程序控制</h2></div>
+          <div class="grouped">
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-body">
+                  <div class="row-title">完全退出多邮箱转发助手</div>
+                  <div class="row-sub">停止所有后台监控、刷新数据库并移除系统托盘图标</div>
+                </div>
+              </div>
+              <div class="row-trailing">
+                <button class="btn btn-destructive-tinted btn-sm" type="button" data-action="quit-app">退出程序</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Logs -->
+        <section id="view-logs" class="view" aria-label="实时日志">
+          <div class="search-bar">
+            <div class="search-input-wrap">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="logSearch" type="text" placeholder="筛选日志关键词" aria-label="筛选日志关键词" />
+            </div>
+            <div class="segmented" role="tablist" aria-label="日志级别">
+              <button type="button" class="seg-btn" role="tab" data-loglv="ALL" data-action="set-log-level" aria-selected="true">全部</button>
+              <button type="button" class="seg-btn" role="tab" data-loglv="INFO" data-action="set-log-level" aria-selected="false">常规</button>
+              <button type="button" class="seg-btn" role="tab" data-loglv="WARN" data-action="set-log-level" aria-selected="false">告警</button>
+            </div>
+            <button class="btn btn-neutral btn-sm" type="button" data-action="export-logs">导出日志</button>
+            <button class="btn btn-neutral btn-sm" type="button" data-action="clear-logs">清空视图</button>
+            <button class="btn btn-neutral btn-sm" type="button" data-action="open-dir" data-target="logs">日志目录</button>
+          </div>
+          <div class="grouped-pad console-wrap">
+            <div id="logBox" class="log-console" role="log" aria-live="off">正在加载日志…</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Narrow Liquid Glass Floating Tab Bar (< 900px) -->
+  <nav class="tabbar glass" aria-label="底部导航">
+    <button type="button" class="tab-btn" data-tab="home" data-action="switch-tab" aria-current="page">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>主页</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="accounts" data-action="switch-tab">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span>邮箱</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="channels" data-action="switch-tab">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+      <span>通道</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="history" data-action="switch-tab">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>历史</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="settings" data-action="switch-tab">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>设置</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Sheet: History Detail Inspector & Per-Channel Delivery Ledger -->
+<div id="detailModal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle" data-backdrop-close="detailModal">
+  <div class="sheet narrow">
+    <div class="sheet-head">
+      <h2 id="detailTitle">邮件详情</h2>
+      <button class="btn btn-neutral btn-icon btn-sm" type="button" data-action="close-modal" data-modal="detailModal" aria-label="关闭详情">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="detailBody" class="sheet-body"></div>
+    <div id="detailFoot" class="sheet-foot"></div>
+  </div>
+</div>
+
+<!-- Sheet: Add / Edit Content Routing Rule -->
+<div id="ruleModal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="ruleModalTitle" data-backdrop-close="ruleModal">
+  <div class="sheet narrow">
+    <div class="sheet-head">
+      <h2 id="ruleModalTitle">添加智能内容路由规则</h2>
+      <button class="btn btn-neutral btn-icon btn-sm" type="button" data-action="close-modal" data-modal="ruleModal" aria-label="关闭窗口">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="callout-note">内容规则按列表顺序匹配，优先级高于单邮箱与默认通道。适合将「验证码优先送 iPhone Bark」或「服务器/GitHub 告警单独送飞书」。</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="rName">规则名称</label>
+          <input id="rName" type="text" placeholder="例如：验证码走 Bark" />
+        </div>
+        <div class="field">
+          <label for="rScopeAccount">生效邮箱范围</label>
+          <select id="rScopeAccount"></select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="rMatchType">触发条件</label>
+          <select id="rMatchType">
+            <option value="has_code">邮件包含验证码</option>
+            <option value="sender">发件人匹配（支持 * 和 /正则/i）</option>
+            <option value="subject">主题匹配（支持 * 和 /正则/i）</option>
+            <option value="keyword">主题或正文匹配</option>
+            <option value="has_attachment">邮件包含附件</option>
+          </select>
+        </div>
+        <div class="field" id="rPatternField">
+          <label for="rPattern">匹配内容</label>
+          <input id="rPattern" type="text" placeholder="例如 @github.com 或 /告警|outage/i" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="rAction">命中动作</label>
+          <select id="rAction">
+            <option value="route">定向转发到指定通道</option>
+            <option value="drop">静默拦截（不转发）</option>
+          </select>
+        </div>
+        <div class="field" id="rBarkLvField">
+          <label for="rBarkLevel">Bark 提醒级别覆盖（可选）</label>
+          <select id="rBarkLevel">
+            <option value="">跟随原设置</option>
+            <option value="timeSensitive">穿透专注模式 (timeSensitive)</option>
+            <option value="active">普通响铃 (active)</option>
+            <option value="passive">静默通知 (passive)</option>
+          </select>
+        </div>
+      </div>
+      <div id="rChannelsBox" class="route-box">
+        <strong class="route-box-title">选择目标发送通道</strong>
+        <div id="rChannelChecks" class="route-checks"></div>
+      </div>
+      <div id="ruleModalErr" class="inline-banner" role="status"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-neutral" type="button" data-action="close-modal" data-modal="ruleModal">取消</button>
+      <button class="btn btn-prominent" type="button" data-action="save-rule">保存规则</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet: Add / Edit Channel -->
+<div id="channelModal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="chModalTitle" data-backdrop-close="channelModal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="chModalTitle">添加发送通道</h2>
+      <button class="btn btn-neutral btn-icon btn-sm" type="button" data-action="close-modal" data-modal="channelModal" aria-label="关闭窗口">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="field mb-sm"><label>选择发送方式</label></div>
+      <div id="chTypeGrid" class="preset-grid four"></div>
+      <div id="chTypeHint" class="callout-note"></div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="cName">通道名称</label>
+          <input id="cName" type="text" placeholder="例如：飞书工作群" />
+        </div>
+        <div class="field">
+          <label>网络代理</label>
+          <div class="segmented full" role="tablist" aria-label="通道代理模式">
+            <button type="button" class="seg-btn" role="tab" data-cproxy="direct" data-action="set-cproxy" aria-selected="true">直连</button>
+            <button type="button" class="seg-btn" role="tab" data-cproxy="system" data-action="set-cproxy" aria-selected="false">跟随系统</button>
+            <button type="button" class="seg-btn" role="tab" data-cproxy="custom" data-action="set-cproxy" aria-selected="false">手动</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cCustomProxyRow" class="form-grid one is-hidden">
+        <div class="field">
+          <label for="cProxy">自定义代理地址</label>
+          <input id="cProxy" type="text" placeholder="http://127.0.0.1:7897 或 socks5://127.0.0.1:7891" />
+        </div>
+      </div>
+
+      <div id="cFieldsBark" class="ch-fields is-hidden">
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cBarkUrl">Bark 推送地址</label>
+            <input id="cBarkUrl" type="text" placeholder="https://api.day.app/你的22位专属Key/" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cBarkLevel">默认推送级别</label>
+            <select id="cBarkLevel">
+              <option value="active">普通响铃亮屏 (active)</option>
+              <option value="timeSensitive">穿透专注模式 (timeSensitive)</option>
+              <option value="passive">静默通知中心 (passive)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cBarkSound">默认提示音</label>
+            <select id="cBarkSound">
+              <option value="">跟随系统默认</option>
+              <option value="bell">bell (清脆铃声)</option>
+              <option value="minuet">minuet (轻柔钢琴)</option>
+              <option value="glass">glass (玻璃声)</option>
+              <option value="calypso">calypso (轻快)</option>
+              <option value="telegraph">telegraph (电报声)</option>
+              <option value="anticipate">anticipate (提示音)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsFeishu" class="ch-fields is-hidden">
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cFeishuUrl">飞书机器人 Webhook 地址</label>
+            <input id="cFeishuUrl" type="text" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx" />
+          </div>
+        </div>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cFeishuSecret">签名校验密钥（未开启请留空）</label>
+            <input id="cFeishuSecret" type="password" placeholder="可选" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsWecom" class="ch-fields is-hidden">
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cWecomUrl">企业微信机器人 Webhook 地址</label>
+            <input id="cWecomUrl" type="text" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxxxxxx" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsDingtalk" class="ch-fields is-hidden">
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cDingUrl">钉钉机器人 Webhook 地址</label>
+            <input id="cDingUrl" type="text" placeholder="https://oapi.dingtalk.com/robot/send?access_token=xxxxxxxx" />
+          </div>
+        </div>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cDingSecret">加签密钥（SEC 开头，未开启请留空）</label>
+            <input id="cDingSecret" type="password" placeholder="SECxxxxxxxx" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsTelegram" class="ch-fields is-hidden">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cTgToken">Bot Token</label>
+            <input id="cTgToken" type="password" placeholder="123456789:ABCdef…" />
+          </div>
+          <div class="field">
+            <label for="cTgChatId">Chat ID</label>
+            <input id="cTgChatId" type="text" placeholder="用户 ID 或群组 ID" />
+          </div>
+        </div>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cTgBase">API 服务器</label>
+            <input id="cTgBase" type="text" value="https://api.telegram.org" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsPushplus" class="ch-fields is-hidden">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cPpToken">PushPlus Token</label>
+            <input id="cPpToken" type="password" placeholder="官网复制的 Token" />
+          </div>
+          <div class="field">
+            <label for="cPpTopic">群组编码（可选）</label>
+            <input id="cPpTopic" type="text" placeholder="一对一推送请留空" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsServerchan" class="ch-fields is-hidden">
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cScKey">SendKey 或完整推送 URL</label>
+            <input id="cScKey" type="password" placeholder="SCTxxxx / sctp123t… / https://…" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cFieldsWebhook" class="ch-fields is-hidden">
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cWhUrl">目标 Webhook URL</label>
+            <input id="cWhUrl" type="text" placeholder="https://your-server.com/hook" />
+          </div>
+        </div>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="cWhHeaders">自定义请求头（可选，每行 Key: Value 或 JSON）</label>
+            <textarea id="cWhHeaders" rows="3" placeholder="Authorization: Bearer your_token"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <details class="disclosure">
+        <summary>
+          <span>高级设置：自定义消息模板（可选）</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="form-grid one mb-0">
+          <div class="field">
+            <label for="cTemplate">正文模板（留空为标准格式，填 compact 为精简模式）</label>
+            <textarea id="cTemplate" rows="2" placeholder="可用变量：{account} {sender} {subject} {code} {attachments} {summary} {time}"></textarea>
+          </div>
+        </div>
+      </details>
+
+      <div id="chTestResult" class="inline-banner" role="status"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-neutral" type="button" id="btnChTest" data-action="test-channel-modal">发送测试消息</button>
+      <div class="flex-row">
+        <button class="btn btn-neutral" type="button" data-action="close-modal" data-modal="channelModal">取消</button>
+        <button class="btn btn-prominent" type="button" data-action="save-channel">保存通道</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet: Add / Edit Account -->
+<div id="accountModal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-backdrop-close="accountModal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="modalTitle">添加邮箱</h2>
+      <button class="btn btn-neutral btn-icon btn-sm" type="button" data-action="close-modal" data-modal="accountModal" aria-label="关闭窗口">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="field mb-sm"><label>选择邮箱类型</label></div>
+      <div id="presetGrid" class="preset-grid"></div>
+      <div id="providerHint" class="callout-note"></div>
+
+      <div id="notifPreview" class="notif-preview" aria-label="推送效果预览">
+        <div class="notif-card-head">
+          <span id="prevCardHeader">飞书消息卡片预览</span>
+          <span id="prevCardTag">实时转发</span>
+        </div>
+        <div class="notif-inner">
+          <div class="notif-app-ico" aria-hidden="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="flex-1">
+            <div class="notif-top">
+              <span id="prevTopLeft">分组：<strong>邮件-QQ邮箱</strong></span>
+              <span id="prevMeta">普通响铃</span>
+            </div>
+            <div class="notif-title" id="prevTitle">[QQ邮箱] 示例：您的登录验证码</div>
+            <div class="notif-body">发件人: 系统通知 · 验证码 482910（支持一键复制）· 附件(1)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="mName">邮箱别名（消息标题前缀）</label>
+          <input id="mName" type="text" placeholder="例如：QQ工作邮箱" />
+        </div>
+        <div class="field">
+          <label for="mGroup">Bark 分组名</label>
+          <input id="mGroup" type="text" placeholder="例如：邮件-QQ工作" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="mEmail">邮箱地址</label>
+          <input id="mEmail" type="text" placeholder="name@qq.com" />
+          <div id="mEmailErr" class="field-err"></div>
+        </div>
+        <div class="field" id="mPasswordWrap">
+          <label for="mPassword">IMAP 授权码 / 专用密码</label>
+          <div class="input-inline">
+            <input id="mPassword" type="password" placeholder="填写授权码，非登录密码" />
+            <button class="btn btn-neutral btn-icon" type="button" data-action="toggle-pwd-vis" aria-label="显示或隐藏授权码">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="mPwdSavedHint" class="field-help is-hidden">授权码已安全保存，编辑时留空即保持不变</div>
+        </div>
+      </div>
+
+      <div id="mRouteBox" class="route-box">
+        <div class="flex-between">
+          <strong class="route-box-title">消息发送路由</strong>
+          <div class="segmented" role="tablist" aria-label="发送路由模式">
+            <button type="button" class="seg-btn" role="tab" data-rmode="default" data-action="set-rmode" aria-selected="true" id="mDefaultRouteLabel">走默认通道</button>
+            <button type="button" class="seg-btn" role="tab" data-rmode="custom" data-action="set-rmode" aria-selected="false">走单独通道</button>
+          </div>
+        </div>
+        <div id="mChannelPicker" class="route-checks is-hidden"></div>
+      </div>
+
+      <div id="outlookAuthBox" class="route-box is-hidden">
+        <div class="form-grid mb-sm">
+          <div class="field">
+            <label for="mAuthType">认证方式</label>
+            <select id="mAuthType">
+              <option value="oauth2_microsoft">微软 OAuth2 浏览器授权</option>
+              <option value="password">普通密码 / 授权码</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mTenant">微软租户</label>
+            <input id="mTenant" type="text" value="consumers" placeholder="个人填 consumers" />
+          </div>
+        </div>
+        <div class="form-grid one mb-0">
+          <div class="field">
+            <label for="mClientId">Azure 客户端 ID</label>
+            <div class="input-inline">
+              <input id="mClientId" type="text" placeholder="Application (client) ID" />
+              <button class="btn btn-prominent btn-sm" type="button" data-action="start-outlook-auth">浏览器授权</button>
+            </div>
+          </div>
+        </div>
+        <div id="outlookFlowBox" class="inline-banner"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="mLevel">Bark 推送级别</label>
+          <select id="mLevel">
+            <option value="active">普通响铃</option>
+            <option value="timeSensitive">穿透专注</option>
+            <option value="passive">静默通知</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mSound">Bark 提示音</label>
+          <select id="mSound">
+            <option value="">跟随通道默认</option>
+            <option value="bell">bell (清脆)</option>
+            <option value="minuet">minuet (轻柔)</option>
+            <option value="glass">glass (玻璃声)</option>
+            <option value="calypso">calypso (轻快)</option>
+            <option value="telegraph">telegraph (电报声)</option>
+            <option value="anticipate">anticipate (提示音)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid one">
+        <div class="field">
+          <label>拉取邮件网络代理</label>
+          <div class="segmented full" role="tablist" aria-label="拉取邮件代理模式">
+            <button type="button" class="seg-btn" role="tab" data-mproxy="inherit" data-action="set-mproxy" aria-selected="true">跟随全局</button>
+            <button type="button" class="seg-btn" role="tab" data-mproxy="direct" data-action="set-mproxy" aria-selected="false">强制直连</button>
+            <button type="button" class="seg-btn" role="tab" data-mproxy="system" data-action="set-mproxy" aria-selected="false">系统代理</button>
+            <button type="button" class="seg-btn" role="tab" data-mproxy="custom" data-action="set-mproxy" aria-selected="false">手动</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mCustomProxyRow" class="form-grid one is-hidden">
+        <div class="field">
+          <label for="mProxy">自定义代理地址</label>
+          <input id="mProxy" type="text" placeholder="http://127.0.0.1:7897 或 socks5://127.0.0.1:7891" />
+        </div>
+      </div>
+
+      <details class="disclosure">
+        <summary>
+          <span>高级设置：IMAP 服务器、中文文件夹与正则过滤规则</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="form-grid three">
+          <div class="field">
+            <label for="mHost">IMAP 服务器</label>
+            <input id="mHost" type="text" placeholder="imap.qq.com" />
+          </div>
+          <div class="field">
+            <label for="mPort">端口</label>
+            <input id="mPort" type="number" value="993" />
+          </div>
+          <div class="field">
+            <label for="mPoll">独立轮询（秒）</label>
+            <input id="mPoll" type="number" placeholder="留空用全局" />
+          </div>
+        </div>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="mFolders">监听文件夹（支持中文文件夹，逗号分隔）</label>
+            <div class="input-inline">
+              <input id="mFolders" type="text" value="INBOX" />
+              <button class="btn btn-neutral btn-sm" type="button" id="btnFetchFolders" data-action="fetch-folders">获取服务器文件夹</button>
+            </div>
+            <div id="mFolderChips" class="folder-chips is-hidden"></div>
+          </div>
+        </div>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="mBarkUrl">附加 Bark 地址（可选）</label>
+            <input id="mBarkUrl" type="text" placeholder="一般留空，统一在发送通道管理" />
+          </div>
+        </div>
+        <div class="check-row-group">
+          <label class="check-line"><input type="checkbox" id="mUseSsl" checked /><span>SSL 加密</span></label>
+          <label class="check-line"><input type="checkbox" id="mExtractCode" checked /><span>自动提取验证码</span></label>
+          <label class="check-line"><input type="checkbox" id="mMarkRead" /><span>抓取后标为已读</span></label>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="mIncSenders">仅转发指定发件人（白名单）</label>
+            <textarea id="mIncSenders" rows="2" placeholder="每行一个，如 @bank.com 或 /@.*\\.gov/i"></textarea>
+          </div>
+          <div class="field">
+            <label for="mExcSenders">屏蔽发件人（黑名单）</label>
+            <textarea id="mExcSenders" rows="2" placeholder="每行一个，如 promo@"></textarea>
+          </div>
+        </div>
+        <div class="form-grid mb-0">
+          <div class="field">
+            <label for="mIncKw">仅转发包含关键词（白名单）</label>
+            <textarea id="mIncKw" rows="2" placeholder="每行一个，如 验证码"></textarea>
+          </div>
+          <div class="field">
+            <label for="mExcKw">屏蔽关键词（过滤广告）</label>
+            <textarea id="mExcKw" rows="2" placeholder="每行一个，如 退订, /促销|特惠/i"></textarea>
+          </div>
+        </div>
+      </details>
+
+      <div id="modalTestResult" class="inline-banner" role="status"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-neutral" type="button" id="btnModalTest" data-action="test-account-modal">测试登录连接</button>
+      <div class="flex-row">
+        <button class="btn btn-neutral" type="button" data-action="close-modal" data-modal="accountModal">取消</button>
+        <button class="btn btn-prominent" type="button" data-action="save-account">保存邮箱</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HIG Alert Dialog -->
+<div id="alertBackdrop" class="sheet-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg">
+  <div class="alert-dialog">
+    <h3 id="alertTitle">提示</h3>
+    <p id="alertMsg"></p>
+    <div id="alertActions" class="alert-actions"></div>
+  </div>
+</div>
+
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/renderers.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

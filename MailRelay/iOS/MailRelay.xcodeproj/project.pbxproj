@@ -1,0 +1,29 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  AA0000000000000000000001 = {isa = PBXProject; buildConfigurationList = AA0000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = AA0000000000000000000003; productRefGroup = AA0000000000000000000004; packageReferences = (AA0000000000000000000005); projectDirPath = ""; projectRoot = ""; targets = (AA0000000000000000000006); };
+  AA0000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000007,AA0000000000000000000008); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AA0000000000000000000003 = {isa = PBXGroup; children = (AA0000000000000000000009,AA0000000000000000000010,AA0000000000000000000004); sourceTree = "<group>"; };
+  AA0000000000000000000004 = {isa = PBXGroup; children = (AA0000000000000000000011); name = Products; sourceTree = "<group>"; };
+  AA0000000000000000000005 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/Cocoanetics/SwiftMail.git"; requirement = {kind = exactVersion; version = 1.19.1; }; };
+  AA0000000000000000000006 = {isa = PBXNativeTarget; buildConfigurationList = AA0000000000000000000012; buildPhases = (AA0000000000000000000013,AA0000000000000000000014,AA0000000000000000000015); buildRules = (); dependencies = (); name = MailRelay; packageProductDependencies = (AA0000000000000000000016); productName = MailRelay; productReference = AA0000000000000000000011; productType = "com.apple.product-type.application"; };
+  AA0000000000000000000007 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+  AA0000000000000000000008 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 18.0; }; name = Release; };
+  AA0000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relay.swift; sourceTree = "<group>"; };
+  AA0000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  AA0000000000000000000011 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = MailRelay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  AA0000000000000000000012 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000017,AA0000000000000000000018); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AA0000000000000000000013 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AA0000000000000000000019); runOnlyForDeploymentPostprocessing = 0; };
+  AA0000000000000000000014 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (AA0000000000000000000020); runOnlyForDeploymentPostprocessing = 0; };
+  AA0000000000000000000015 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  AA0000000000000000000016 = {isa = XCSwiftPackageProductDependency; package = AA0000000000000000000005; productName = SwiftMail; };
+  AA0000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_STYLE = Automatic; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = cn.mailrelay.pocket; PRODUCT_NAME = MailRelay; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+  AA0000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_STYLE = Automatic; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = cn.mailrelay.pocket; PRODUCT_NAME = MailRelay; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+  AA0000000000000000000019 = {isa = PBXBuildFile; fileRef = AA0000000000000000000009; };
+  AA0000000000000000000020 = {isa = PBXBuildFile; productRef = AA0000000000000000000016; };
+ };
+ rootObject = AA0000000000000000000001;
+}
