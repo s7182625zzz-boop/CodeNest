@@ -57,7 +57,7 @@ const noteLimit=300
 // The record's internal id never doubles as a platform's user-facing identifier.
 const accountKey = a => JSON.stringify(a.accountId
   ? [a.name,'id',a.accountId]
-  : [a.name,'nickname',a.user,[...a.links].sort()])
+  : [a.name,'nickname',a.user,[...a.links].sort(),a.parentId||''])
 function sample(){
   const data=blankData()
   data.bindings=[
@@ -119,7 +119,25 @@ function visibleBinding(v,mask=true){
   v=normalized(v)
   return v.slice(0,v.length>9?3:1)+' **** '+v.slice(v.length>9?-4:-2)
 }
-function validate(raw){
+// Keep the display order in the file. This traversal is only for resolving
+// references, including when a child appears earlier than its provider.
+function relationOrder(accounts){
+  const rows=new Map(accounts.map(a=>[a.id,a])),ordered=[],done=new Set()
+  for(const start of accounts){
+    const path=new Set()
+    let a=start
+    while(a&&!done.has(a.id)){
+      if(path.has(a))throw Error('账号之间不能循环关联，请检查主账号')
+      path.add(a)
+      if(!a.parentId)break
+      a=rows.get(a.parentId)
+      if(!a)throw Error('关联的主账号不存在')
+    }
+    for(const item of [...path].reverse()){ordered.push(item);done.add(item.id)}
+  }
+  return ordered
+}
+function validate(raw,archived=false){
   function check(ok){if(!ok)throw Error('文件内容或格式不符合号屿备份规范')}
   function fields(obj,list){
     check(obj && typeof obj==='object' && !Array.isArray(obj))
@@ -161,7 +179,9 @@ function validate(raw){
   for (const a of raw.accounts){
     const hasAccountId=raw.version===3&&Object.hasOwn(a,'accountId')
     const hasNote=raw.version===3&&Object.hasOwn(a,'note')
-    const current='id name c user links date remind avatar url star created'+(hasAccountId?' accountId':'')+(hasNote?' note':'')
+    const linked=raw.version===3&&Object.hasOwn(a,'parentId')
+    if(linked)check(typeof a.parentId==='string'&&/^[A-Za-z0-9_-]{1,50}$/.test(a.parentId)&&['shared','login'].includes(a.relation))
+    const current='id name c user links date remind avatar url star created'+(hasAccountId?' accountId':'')+(hasNote?' note':'')+(linked?' parentId relation':'')
     fields(a,legacy?'id name c user binding plan date star renew created':raw.version===2?'id name c user binding date remind avatar url star created':current)
     unique(ids,a.id)
     str(a.name,40)
@@ -196,12 +216,13 @@ function validate(raw){
     return upgraded
   }
 
+  if(!archived)relationOrder(raw.accounts)
   return raw
 }
 function backup(data){
   const {version,categories,bindings,accounts}=data
   return JSON.stringify({version,categories:categories.map(({name,avatar})=>({name,avatar})),bindings:bindings.map(({id,label,value,style,avatar='',cover=''})=>({id,label,value,style,avatar,cover})),
-    accounts:accounts.map(({id,name,c,user,accountId,note,links,date,remind,avatar,url,star,created})=>({id,name,c,user,accountId:accountId||undefined,note:note||undefined,links,date,remind,avatar,url,star,created}))},null,2)
+    accounts:accounts.map(({id,name,c,user,accountId,note,links,date,remind,avatar,url,star,created,parentId,relation})=>({id,name,c,user,accountId:accountId||undefined,note:note||undefined,links,date,remind,avatar,url,star,created,parentId,relation}))},null,2)
 }
 function calendarEvent(a){
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')

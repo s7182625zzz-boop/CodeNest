@@ -1948,6 +1948,94 @@ dialog{background:var(--surface-raised)}
 :root[data-density=roomy] #content .grid .account{padding-block:22px}
 :root[data-density=compact] #content .grid .account{padding-block:9px}
 
+.rel-bulk{margin:12px 0 4px;border:1px solid var(--line);background:var(--surface-alt);padding:12px 14px;border-radius:15px;min-width:0}
+.rel-bulk .field{margin:0}
+.rel-bulk .field select,.rel-page select{width:100%;min-width:0;text-overflow:ellipsis}
+.rel-bulk :is(#link-new,#link-existing):not([hidden]){display:grid;gap:12px;margin-top:12px}
+.rel-bulk .split{margin:0}
+.rel-bulk .hint{margin:10px 0 0;white-space:normal}
+.rel-page{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-bottom:3px}
+.rel-page h3{font-size:15px;margin:0 0 9px;font-weight:620}
+.rel-page h3 span{color:var(--blue);font-size:13px}
+.rel-page small,.rel-detail small{display:block;line-height:1.55;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.rel-page .field,.rel-page .search{margin:0}
+.rel-summary,.relation-ident,.rel-facts,.rel-facts span,.rel-actions,.rel-options,.rel-node,.rel-choice,.relationship-entry,.relationship-tools,.relationship-tools div,.relationship-tools button{display:flex;align-items:center}
+.rel-summary{gap:13px;background:var(--tint);padding:16px;border-radius:17px;color:var(--blue)}
+.rel-summary>div,.relation-ident>span:not(.art){min-width:0;flex:1}
+.rel-summary b{font-size:18px;overflow-wrap:anywhere}
+.rel-summary small{margin-top:4px;color:var(--ink)}
+.rel-summary .iconbtn{color:var(--blue);flex:none}
+.rel-facts{gap:6px 14px;flex-wrap:wrap;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.rel-facts span{gap:5px;min-width:0}
+.rel-actions{gap:10px;margin-top:14px}
+.rel-actions button{min-height:46px;flex:1;justify-content:center;font-size:14px;padding-inline:5px;gap:5px}
+.rel-options{align-items:stretch;flex-direction:column}
+.rel-options button,.relationship-entry{min-height:46px;font-size:14px;text-align:left;justify-content:start;gap:9px}
+.rel-options button{border-top:1px solid var(--line)}
+.relationship-entry{color:var(--blue);font-weight:560;padding-block:6px;overflow-wrap:anywhere}
+.rel-detail{margin:0 0 12px}
+.rel-detail .relationship-entry{width:100%}
+.relationship-entry:after{content:"";margin-left:auto;border-right:1.8px solid;border-top:1.8px solid;transform:rotate(45deg);width:7px;height:7px;flex:none;margin-right:6px}
+.rel-node,.rel-choice{width:100%;gap:9px;text-align:left;padding:12px 2px;min-height:62px;color:var(--ink);border-bottom:1px solid var(--line)}
+.rel-node:last-child,.rel-choice:last-child{border-bottom:0}
+.rel-node.highlight,.rel-choice:has(input:checked),.rel-node:hover{background:var(--hover);border-radius:10px}
+.rel-tag{max-width:42%;overflow-wrap:anywhere;text-align:right;color:var(--dim);font-size:12px;line-height:1.5}
+.rel-tag.shared{color:var(--blue)}
+.rel-tag.login{font-weight:580}
+.rel-node>.ic{color:var(--dim)}
+.relation-ident{gap:10px;flex:1;min-width:0}
+.relation-ident b,.relation-ident small{display:block;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.relation-ident small{font-size:12px;margin-top:3px}
+.rel-node.branch{position:relative;padding-left:calc(var(--indent) * 18px + 10px)}
+.rel-node.branch:before{content:"";position:absolute;left:calc(var(--indent) * 18px - 7px);top:0;height:51%;width:11px;border-left:1.5px solid var(--border);border-bottom:1.5px solid var(--border);border-bottom-left-radius:8px}
+.rel-choice{cursor:pointer;padding-inline:7px}
+.rel-choice[hidden]{display:none}
+.rel-choice input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.rel-choice>small{max-width:30%;text-align:right}
+.relationship-tools{justify-content:space-between;gap:6px;padding:4px 16px;border-top:1px solid var(--line);background:var(--surface-alt);flex-wrap:wrap}
+.relationship-tools div{gap:12px}
+.relationship-tools button{min-height:40px;gap:5px;font-size:13px}
+.relationship-tools button:not(.link-btn){color:var(--dim)}
+.relationship-tools .ic{width:16px}
+.account .row-app{display:flex;gap:inherit;align-items:center;justify-content:flex-start;flex:1;min-width:0;color:inherit;font:inherit;text-align:left;min-height:40px}
+.account .row-app span:not(.art){display:block}
+.account .relation-name small{color:var(--blue);overflow:hidden;text-overflow:ellipsis}
+.records .family-child .appname{margin-left:calc(14px * var(--level) + 22px)}
+.records .family-parent .appname{gap:3px}
+.family-parent .appname .row-app{gap:10px}
+.family-toggle{display:grid;place-items:center;width:32px;height:44px;color:var(--blue);flex:none;border-radius:10px}
+.family-toggle:hover{background:var(--tint)}
+.records .family-child{box-shadow:inset 2px 0 var(--tint)}
+.records .date.shared-date{gap:3px;color:var(--dim)}
+@media(max-width:740px){
+ .relationship-tools{padding:2px 8px;gap:3px}
+ .relationship-tools button{min-height:44px;font-size:12px;gap:3px}
+ .relationship-tools div{gap:8px}
+ .relationship-tools div .ic{display:none}
+ .records:not(.grid) .family-child .appname{margin-left:0}
+ .records:not(.grid) .appname.relation-name small{display:block;font-size:11px;max-width:100%;margin-top:2px}
+ .records:not(.grid) .family-parent .appname{flex-direction:row-reverse;justify-content:space-between}
+ .records:not(.grid) .family-parent:has(.row-note.blank) .appname,
+ .records:not(.grid) .family-child:has(.row-note.blank) .appname{grid-column:1/4}
+ .records:not(.grid) .family-parent .family-toggle{width:40px}
+ .records:not(.grid) .family-parent:has(.row-note:not(.blank)) .appname{grid-column:1/3}
+ .records:not(.grid) .family-parent .row-note:not(.blank){grid-column:3;min-width:0}
+ .records:not(.grid) .family-child .row-app .art{width:30px;height:30px;margin-left:6px}
+ .records:not(.grid) .family-child .row-app .art:where(span){margin-right:-2px}
+ .family-child .row-app .art{align-self:center}
+ .rel-summary{padding:14px}
+ .rel-bulk{padding:10px}
+ .rel-bulk .split{display:grid;grid-template-columns:minmax(0,1fr)}
+ .rel-actions button{font-size:13px}
+ .rel-choices .relation-ident{gap:7px}
+ .rel-node{gap:5px}
+ .rel-node .rel-tag{max-width:32%;font-size:11px}
+}
+@media(max-width:370px){
+ .rel-actions{flex-direction:column;align-items:stretch}
+ .records .date.shared-date .ic{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -2049,7 +2137,7 @@ const noteLimit=300
 // The record's internal id never doubles as a platform's user-facing identifier.
 const accountKey = a => JSON.stringify(a.accountId
   ? [a.name,'id',a.accountId]
-  : [a.name,'nickname',a.user,[...a.links].sort()])
+  : [a.name,'nickname',a.user,[...a.links].sort(),a.parentId||''])
 function sample(){
   const data=blankData()
   data.bindings=[
@@ -2111,7 +2199,25 @@ function visibleBinding(v,mask=true){
   v=normalized(v)
   return v.slice(0,v.length>9?3:1)+' **** '+v.slice(v.length>9?-4:-2)
 }
-function validate(raw){
+// Keep the display order in the file. This traversal is only for resolving
+// references, including when a child appears earlier than its provider.
+function relationOrder(accounts){
+  const rows=new Map(accounts.map(a=>[a.id,a])),ordered=[],done=new Set()
+  for(const start of accounts){
+    const path=new Set()
+    let a=start
+    while(a&&!done.has(a.id)){
+      if(path.has(a))throw Error('账号之间不能循环关联，请检查主账号')
+      path.add(a)
+      if(!a.parentId)break
+      a=rows.get(a.parentId)
+      if(!a)throw Error('关联的主账号不存在')
+    }
+    for(const item of [...path].reverse()){ordered.push(item);done.add(item.id)}
+  }
+  return ordered
+}
+function validate(raw,archived=false){
   function check(ok){if(!ok)throw Error('文件内容或格式不符合号屿备份规范')}
   function fields(obj,list){
     check(obj && typeof obj==='object' && !Array.isArray(obj))
@@ -2153,7 +2259,9 @@ function validate(raw){
   for (const a of raw.accounts){
     const hasAccountId=raw.version===3&&Object.hasOwn(a,'accountId')
     const hasNote=raw.version===3&&Object.hasOwn(a,'note')
-    const current='id name c user links date remind avatar url star created'+(hasAccountId?' accountId':'')+(hasNote?' note':'')
+    const linked=raw.version===3&&Object.hasOwn(a,'parentId')
+    if(linked)check(typeof a.parentId==='string'&&/^[A-Za-z0-9_-]{1,50}$/.test(a.parentId)&&['shared','login'].includes(a.relation))
+    const current='id name c user links date remind avatar url star created'+(hasAccountId?' accountId':'')+(hasNote?' note':'')+(linked?' parentId relation':'')
     fields(a,legacy?'id name c user binding plan date star renew created':raw.version===2?'id name c user binding date remind avatar url star created':current)
     unique(ids,a.id)
     str(a.name,40)
@@ -2188,12 +2296,13 @@ function validate(raw){
     return upgraded
   }
 
+  if(!archived)relationOrder(raw.accounts)
   return raw
 }
 function backup(data){
   const {version,categories,bindings,accounts}=data
   return JSON.stringify({version,categories:categories.map(({name,avatar})=>({name,avatar})),bindings:bindings.map(({id,label,value,style,avatar='',cover=''})=>({id,label,value,style,avatar,cover})),
-    accounts:accounts.map(({id,name,c,user,accountId,note,links,date,remind,avatar,url,star,created})=>({id,name,c,user,accountId:accountId||undefined,note:note||undefined,links,date,remind,avatar,url,star,created}))},null,2)
+    accounts:accounts.map(({id,name,c,user,accountId,note,links,date,remind,avatar,url,star,created,parentId,relation})=>({id,name,c,user,accountId:accountId||undefined,note:note||undefined,links,date,remind,avatar,url,star,created,parentId,relation}))},null,2)
 }
 function calendarEvent(a){
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')
@@ -2495,6 +2604,276 @@ function firstUse(){
 }
 
 
+// Edges live on the child. No contact ever creates an edge implicitly.
+// Effective values are read-only projections. Only explicit dates schedule alerts.
+let cachedRelations
+const foldedFamilies=new Set()
+function relations(){
+  if(cachedRelations?.source===data.accounts)return cachedRelations
+  const byId=new Map(),children=new Map(),values=new Map(),depth=new Map()
+  const roots=[]
+  for(const a of data.accounts){
+    byId.set(a.id,a)
+    if(!a.parentId){roots.push(a);continue}
+    if(!children.has(a.parentId))children.set(a.parentId,[])
+    children.get(a.parentId).push(a)
+  }
+  for(const a of relationOrder(data.accounts)){
+    const p=a.relation==='shared'&&values.get(a.parentId)
+    depth.set(a.id,a.parentId?depth.get(a.parentId)+1:0)
+    values.set(a.id,p?{...a,user:a.user||p.user,accountId:a.accountId||p.accountId||'',
+      links:a.links.length?a.links:p.links,date:a.date||p.date,remind:a.date?a.remind:p.remind}:a)
+  }
+  return cachedRelations={byId,children,values,depth,roots,source:data.accounts}
+}
+function effectiveAccount(a){
+  if(!a.parentId)return a
+  return relations().values.get(a.id)||a
+}
+const relationName=a=>a.relation==='login'?'第三方登录':a.relation==='shared'?'共用账号':'主账号'
+const childrenOf=a=>relations().children.get(a.id)||[]
+function familyRows(roots,fold=false){
+  const out=[],stack=roots.slice().reverse()
+  while(stack.length){
+    const a=stack.pop()
+    out.push(a)
+    if(fold&&foldedFamilies.has(a.id))continue
+    const children=childrenOf(a)
+    for(let i=children.length-1;i>=0;--i)stack.push(children[i])
+  }
+  return out
+}
+function familyRoot(a){
+  while(a.parentId)a=relations().byId.get(a.parentId)
+  return a
+}
+function detachAccount(a,retain=false){
+  const {parentId,relation,...own}=a
+  if(retain&&relation==='shared'){
+    const inherited=effectiveAccount(a)
+    own.user=inherited.user
+    own.accountId=inherited.accountId||''
+    own.links=[...inherited.links]
+  }
+  return own
+}
+function removalImpact(items){
+  const ids=new Set(items.map(a=>a.id)),direct=data.accounts.filter(a=>!ids.has(a.id)&&ids.has(a.parentId))
+  if(!direct.length&&!items.some(a=>a.parentId))return ''
+  const names=direct.slice(0,3).map(a=>a.name).join('、')
+  return '仅删除选中的 '+items.length+' 条本机记录。'+(direct.length?
+    names+(direct.length>3?'等':'')+' 共 '+direct.length+' 个直接关联账号会解除关联，保留现用昵称、ID 和绑定，停止共用到期日。':'对应的账号关联也会解除。')+
+    '官方授权不受影响。立即撤销可还原完整关系。'
+}
+function groupedHome(){
+  return state.page===0&&state.category<0&&!state.q&&!state.bind&&state.filter<0&&!state.alertsOnly&&!state.tab&&!state.flags.length&&!state.sort&&relations().children.size>0
+}
+function groupedList(){return groupedHome()&&prefValue('group-relations','1')!=='0'}
+function relationToolbar(){
+  if(!groupedHome())return ''
+  const grouped=groupedList()
+  return `<div class="relationship-tools">
+    ${btn('relation-map','账号关系图','link-2','','link-btn')}
+    <div>${grouped?btn('fold-all',foldedFamilies.size?'全部展开':'全部收起',foldedFamilies.size?'chevron-down':'chevron-up') : ''}
+    ${btn('group-list',grouped?'平铺显示':'按账号分组',grouped?'list':'blocks')}</div>
+    </div>`
+}
+function familyRowInfo(a,grouped){
+  const parent=a.parentId&&relations().byId.get(a.parentId),count=childrenOf(a).length
+  const prefix=parent?(a.relation==='login'?'授权':'共用')+' · '+parent.name:count?'主账号':groups[a.c][0]
+  const extra=count?' · '+count+' 个关联':''
+  return {prefix:prefix+extra,foldable:grouped&&count,child:grouped&&!!parent,
+    depth:grouped?Math.min(2,relations().depth.get(a.id)):0}
+}
+function familyMove(src,dest,step=0){
+  const a=get(src),level=relations().depth.get(src)
+  let b=get(dest)
+  const peers=a.parentId?childrenOf(get(a.parentId)):relations().roots
+  if(step)b=peers[peers.indexOf(a)+step]
+  while(b&&relations().depth.get(b.id)>level)b=get(b.parentId)
+  if(!b||b===a||a.parentId!==b.parentId){
+    content()
+    if(b!==a)toast('分组时可在同一级拖动。跨组调整请先平铺显示。')
+    return
+  }
+  const sorted=peers.slice(),ids=new Set(peers.map(x=>x.id))
+  moveBeforeOrAfter(sorted,src,b.id)
+  let i=0
+  const accounts=data.accounts.map(x=>ids.has(x.id)?sorted[i++]:x)
+  commitBatch({...data,accounts},'已调整顺序').then(ok=>{if(!ok)content()})
+}
+function relationLabel(a){
+  const contact=a.links.map(k=>lookup(k)?.label).filter(Boolean).join('、')
+  return [a.name,identityLine(a),contact].filter(Boolean).join(' · ')
+}
+function relationChoice(a){
+  return `<span class="relation-ident">${art(a,34)}<span><b>${esc(a.name)}</b><small>${esc(identityLine(effectiveAccount(a)))}</small></span></span>`
+}
+function relationMap(contactId='',focus=''){
+  const graph=relations(),contact=lookup(contactId),target=get(focus)
+  const roots=target?[familyRoot(target)]:contact?data.accounts.filter(a=>a.links.includes(contact.id)):graph.roots
+  const included=new Set(roots.map(a=>a.id)),seen=new Set()
+  const nodes=[]
+  // A contact can be linked to both a parent and a child. Render each node once.
+  for(const a of familyRows(graph.roots)){
+    if(!included.has(a.id)&&!seen.has(a.parentId))continue
+    seen.add(a.id)
+    nodes.push(a)
+  }
+  const choice=`<label class="field">查看范围<select id="relation-scope">
+    ${target?option('focus','当前账号关系',true):''}
+    ${option('','全部账号',!contact&&!target)}
+    ${data.bindings.map(b=>option('b:'+b.id,b.label+' · '+privateContact(b),b===contact)).join('')}</select></label>`
+  const levels=new Map()
+  show('账号关系图',`<div class="rel-page">${choice}
+    <div class="rel-summary">${icon(contact?phone(contact):'link-2',22)}<div><b>${esc(contact?.label||'账号与应用')}</b>
+    <small>${nodes.length} 条记录 · ${nodes.filter(a=>a.relation==='shared').length} 个共用 · ${nodes.filter(a=>a.relation==='login').length} 个授权</small></div></div>
+    <div class="family-tree">${nodes.map(a=>{
+      const level=seen.has(a.parentId)?levels.get(a.parentId)+1:0
+      levels.set(a.id,level)
+      const p=graph.byId.get(a.parentId),tag=p?(a.relation==='login'?'登录授权':'共用')+' · '+p.name:childrenOf(a).length?'主账号':'独立账号'
+      return `<button type="button" ${act('relations',a.id)} class="rel-node ${level?'branch':''} ${a===target?'highlight':''}" style="--indent:${Math.min(3,level)}">
+       ${relationChoice(a)}<span class="rel-tag ${a.relation||''}">${esc(tag)}</span>${icon('chevron-right',16)}</button>`
+    }).join('')||empty('此范围还没有账号')}</div></div>`,
+    (contact?btn('switch-plan','换号清单','',contact.id,'secondary'):cancel())+btn('add','添加账号','plus','','primary'))
+  $('#relation-scope').onchange=e=>relationMap(e.target.value.slice(2))
+  if(target)dialog.querySelector('.highlight')?.scrollIntoView({block:'nearest'})
+}
+function relationshipCard(a){
+  const p=get(a.parentId),count=childrenOf(a).length
+  const label=p?relationName(a)+' · '+p.name:count?'主账号 · '+count+' 个直接关联':'独立账号'
+  const hint=a.relation==='shared'?'留空的昵称、ID、绑定和到期日沿用主账号。填写后仅用于此应用。':a.relation==='login'?'只记录登录授权，此应用的资料和会员独立保存。':''
+  return `<div class="rel-detail">${btn('relations',label,'link-2',a.id,'relationship-entry') }
+    ${hint?`<small>${hint}</small>`:''}</div>`
+}
+function manageRelations(a){
+  const parent=get(a.parentId),children=childrenOf(a),effective=effectiveAccount(a)
+  const inherited=a.relation==='shared'
+  const branch=(b,tag)=>`<button type="button" ${act('relations',b.id)} class="rel-node">${relationChoice(b)}
+      <span class="rel-tag ${b.relation||''}">${esc(tag)}</span>${icon('chevron-right',16)}</button>`
+  show('统一账号',`<div class="rel-page">
+    <div class="rel-summary">${art(a,46)}<div><b>${esc(a.name)}</b><small>${esc(identityLine(effective))}</small></div>
+    ${ib('edit','编辑账号','pencil',a.id)}</div>
+    ${parent?`<section><h3>${inherited?'共用的主账号':'登录授权来自'}</h3>${branch(parent,'查看主账号')}
+    <small>${inherited?'未单独填写的信息沿用主账号。':'授权关系仅供记录，不会读取主账号信息。'}</small></section>`:''}
+    <div class="rel-facts"><span>${icon('link',16)}${esc(effective.links.map(k=>lookup(k)?.label).join('、')||'未绑定')}</span>
+    <span>${icon('calendar-days',16)}${effective.date?(a.date?'到期 ':'共用到期日 ')+effective.date:'未填日期'}</span></div>
+    <section><h3>关联应用 <span>${children.length}</span></h3>
+    ${children.map(child=>branch(child,relationName(child))).join('')||'<small>可以把已有应用关联到这里，也可以添加新应用。</small>'}
+    <div class="rel-actions">${btn('relations-attach','关联已有应用','link-2',a.id,'secondary')+btn('relations-add','添加新应用','plus',a.id,'secondary')}</div>
+    </section><section class="rel-options">
+    ${btn('relations-parent',parent?'更换主账号或登录方式':'关联到其他主账号','circle-user-round',a.id,'link-btn')}
+    ${btn('family-view','查看这组关系','blocks',a.id,'link-btn')}
+    ${parent?btn('relations-leave','解除与主账号的关联','',a.id,'red'):''}
+    ${children.length?btn('relations-split','拆分这组应用','',a.id,'red'):''}
+    </section></div>`,btn('relation-map','全部关系','','','secondary')+btn('close','完成','','','primary'))
+}
+function unlinkRelations(a,all){
+  const set=new Set(all?childrenOf(a):[a])
+  ask(all?'拆分这组应用':'解除与主账号的关联',
+    '将解除 '+set.size+' 个账号的直接关联。保留现用昵称、ID 和绑定，单独填写的到期日不变，共用到期日不再显示。官方授权不受影响。',
+    all?'确认拆分':'确认解除',()=>verifyFor('更改本机账号关系',()=>{
+      const accounts=data.accounts.map(item=>set.has(item)?detachAccount(item,true):item)
+      commitBatch({...data,accounts},'已解除 '+set.size+' 个关联')
+    }))
+}
+function chooseRelations(a,attach){
+  const excluded=new Set((attach?[familyRoot(a)]:familyRows([a])).map(x=>x.id))
+  const options=(attach?relations().roots:data.accounts).filter(x=>!excluded.has(x.id))
+  const title=attach?'关联已有应用':'选择主账号'
+  if(!options.length){
+    show(title,empty(attach?'没有可直接关联的独立账号':'请先添加另一个账号')+
+      '<p class="hint">已关联的应用可在它自己的「统一账号」中更换主账号。</p>',
+      btn('relations','返回','',a.id,'secondary')+btn(attach?'relations-add':'add','添加账号','plus',a.id,'primary'))
+    return
+  }
+  const mode=attach?'shared':a.relation||'shared'
+  show(title,`<div class="rel-page">
+    <div class="rel-summary">${art(a,40)}<div><b>${esc(a.name)}</b><small>${attach?'作为主账号，可选多个应用':'选择此应用使用的主账号'}</small></div></div>
+    ${relationTypeField(mode)}
+    <label class="search">${icon('search')}<input type="search" id="rel-find" placeholder="查找应用或昵称"></label>
+    <div class="rel-choices">${options.map(x=>`<label class="rel-choice">
+      <input type="${attach?'checkbox':'radio'}" name="related" value="${x.id}" ${!attach&&a.parentId===x.id?'checked':''}>
+      ${relationChoice(x)}<small>${esc(x.links.map(k=>lookup(k)?.label).join('、'))}</small></label>`).join('')}</div>
+    <small id="rel-status" role="status"></small></div>`,
+    btn('relations','返回','',a.id,'secondary')+submit('确认关联'))
+  wireRelationType()
+  const choices=Array.from(dialog.querySelectorAll('.rel-choice')),find=$('#rel-find')
+  function update(){
+    const term=searchText(find.value.trim())
+    choices.forEach(el=>el.hidden=!searchText(el.textContent).includes(term))
+    const n=dialog.querySelectorAll('[name=related]:checked').length
+    $('#rel-status').textContent='已选 '+n+' 个账号'+(choices.every(el=>el.hidden)?' · 没有匹配的应用':'')
+    $('#editor [type=submit]').disabled=!n
+  }
+  find.oninput=update
+  $('.rel-choices').onchange=update
+  update()
+  formSubmit(f=>{
+    const chosen=new Set(f.getAll('related')),relation=f.get('relation')
+    if(!chosen.size)return
+    const accounts=data.accounts.map(x=>(attach?chosen.has(x.id):x===a)?
+      {...x,parentId:attach?a.id:f.get('related'),relation}:x)
+    try{relationOrder(accounts)}catch(e){return feedback(e.message)}
+    verifyFor('确认账号关联',()=>commitBatch({...data,accounts},'已更新 '+chosen.size+' 个账号的关联',true))
+  })
+}
+function relationTypeField(mode){
+  return row('关联方式',`<select name="relation">${option('shared','共用一个账号',mode==='shared')}${option('login','第三方登录',mode==='login')}</select>`)+'<small id="rel-type-note"></small>'
+}
+function wireRelationType(){
+  const field=$('#editor [name=relation]')
+  field.onchange=()=>$('#rel-type-note').textContent=field.value==='shared'?
+    '留空的昵称、ID、绑定和到期日沿用主账号。原有信息会保留，共用日期只提醒一次。':'仅记录登录来源。昵称、ID、绑定和会员都保持独立。'
+  field.onchange()
+}
+// The default remains independent, including for old datasets and shared contacts.
+function bulkRelations(){
+  const mode=bulk.mode||'independent'
+  return `<section class="rel-bulk">
+    ${row('账号关系',`<select name="linkMode" id="link-mode">${option('independent','分别创建账号',mode==='independent')}
+      ${option('new','共用一个账号',mode==='new') }${option('shared','关联已有账号',mode==='shared')}${option('login','通过第三方账号登录',mode==='login')}</select>`)}
+    <div id="link-new" hidden>
+      ${row('主账号名称',input('providerName',bulk.providerName||'','例如 微软账号',40))}
+      <div class="split identity-fields">${row('主账号昵称',input('providerUser',bulk.providerUser||'','选填',64))}
+        ${row('主账号 ID',input('providerCode',bulk.providerCode||'','选填',120,idAttrs))}</div>
+      ${row('共用会员到期日（选填）',dateField('providerDate',bulk.providerDate))}
+    </div>
+    <div id="link-existing" hidden>
+      ${row('选择主账号',`<select name="provider">${option('','请选择已有账号',!bulk.provider)}
+        ${data.accounts.map(a=>option(a.id,relationLabel(a),bulk.provider===a.id)).join('')}</select>`)}
+    </div>
+    <p class="hint" id="link-description" hidden></p></section>`
+}
+function wireBulkRelations(){
+  const mode=$('#link-mode'),newFields=$('#link-new'),existing=$('#link-existing'),hint=$('#link-description')
+  function refresh(){
+    bulk.mode=mode.value
+    const fresh=bulk.mode==='new',choose=['shared','login'].includes(bulk.mode)
+    newFields.hidden=!fresh
+    existing.hidden=!choose
+    for(const i of newFields.querySelectorAll('input'))i.disabled=!fresh
+    $('[name=providerName]').required=fresh
+    $('[name=provider]').disabled=!choose
+    $('[name=provider]').required=choose
+    hint.hidden=!fresh&&!choose
+    hint.textContent=choose&&!data.accounts.length?'还没有主账号，请先创建一个账号。':
+      bulk.mode==='login'?'仅记录登录来源。下方应用的昵称、ID、绑定和会员独立保存。':
+      (fresh?'所选手机号和邮箱绑定主账号。':'没有另选绑定时沿用主账号。')+'应用昵称、ID 和到期日留空时沿用主账号，共用日期只提醒一次。'
+  }
+  mode.onchange=refresh
+  for(const field of dialog.querySelectorAll('.rel-bulk [name^=provider]')){
+    field.oninput=field.onchange=()=>bulk[field.name]=field.value
+  }
+  refresh()
+}
+function newProvider(f){
+  const name=f.get('providerName').trim(),base=byName.get(name.toLowerCase())
+  return {id:id(),name:base?.name||name,c:base?.c??(state.category>=0?state.category:uncategorized),
+    user:f.get('providerUser').trim(),accountId:f.get('providerCode').trim(),links:[...bulk.links],
+    date:f.get('providerDate'),remind:7,note:'',url:'',avatar:'',star:false,created:Date.now()}
+}
+
 // Keep checkboxes intact while temporarily showing protected comparison text.
 function comparisonList(differences){
   return (onDevice?'<button type="button" class="link-btn" id="show-comparison">验证后查看差异详情</button>':'')+
@@ -2524,6 +2903,12 @@ function renderComparisons(merged,differences){
       if(old.user!==incoming.user)compare('昵称',a=>userLabel(a,'user',mask))
       if((old.note||'')!==(incoming.note||''))compare('备注',a=>mask?'':a.note||'')
       if(!sameLinks(old.links,incoming.links))compare('绑定',links)
+      if(old.parentId!==incoming.parentId||old.relation!==incoming.relation){
+        compare('账号关系',a=>{
+          const provider=merged.accounts.find(x=>x.id===a.parentId)
+          return provider?relationName(a)+' · '+provider.name+' '+userLabel(provider,'user',mask):'独立账号'
+        })
+      }
       if(old.date!==incoming.date)compare('到期日',a=>a.date)
       if(old.remind!==incoming.remind)compare('提醒',a=>reminder(a.remind))
       if(old.c!==incoming.c)compare('分类',a=>names[a.c][0])
@@ -2591,7 +2976,7 @@ function mergeTransfer(local,source){
     }
     bindMap.set(b.id,values.get(val))
   }
-  const details=a=>JSON.stringify([a.user,a.accountId||'',a.note||'',[...a.links].sort(),a.c,a.date,a.remind,a.avatar,a.url,a.star])
+  const details=a=>JSON.stringify([a.user,a.accountId||'',a.note||'',[...a.links].sort(),a.c,a.date,a.remind,a.avatar,a.url,a.star,a.parentId||'',a.relation||''])
   // Only original rows can be matched, once each. Legacy files may contain
   // multiple distinct records with the same nickname and binding.
   const map=new Map()
@@ -2614,29 +2999,54 @@ function mergeTransfer(local,source){
       claimed.add(i)
     }
   }
-  for(const a of entries){
+  // Resolve providers before their dependents. Never attach by source id alone,
+  // as it may already identify a different local account.
+  const mapped=new Map(),ordered=relationOrder(entries),added=new Map(),conflicting=new Set()
+  for(const item of ordered){
+    const a=item.parentId?{...item,parentId:mapped.get(item.parentId)}:item
     const signature=accountKey(a)
     const candidates=map.get(signature)||[]
     const index=reserved.get(a.id)??candidates.find(i=>!claimed.has(i)&&details(merged.accounts[i])===details(a))??candidates.find(i=>!claimed.has(i))
     if(index===undefined){
-      recordOrder.push(merged.accounts.length)
-      merged.accounts.push({...a,id:uniqueId(ids,a.id)})
+      const next=uniqueId(ids,a.id)
+      mapped.set(a.id,next)
+      added.set(a.id,{...a,id:next})
       counts.added++
     }else{
       const old=merged.accounts[index]
-      recordOrder.push(index)
+      mapped.set(a.id,old.id)
       claimed.add(index)
       if(!a.accountId&&old.accountId)a.accountId=old.accountId
       if(details(old)===details(a))counts.same++
       else{
         counts.conflicts++
+        conflicting.add(old.id)
         differences.push({index,old,incoming:{...a,id:old.id,created:old.created},source:a})
       }
     }
   }
+  const indices=new Map(original)
+  for(const a of entries){
+    if(added.has(a.id)){
+      indices.set(mapped.get(a.id),merged.accounts.length)
+      merged.accounts.push(added.get(a.id))
+    }
+    recordOrder.push(indices.get(mapped.get(a.id)))
+  }
+  // Keeping both versions of a provider also needs a copy of any otherwise
+  // identical existing child. Keep the old family untouched.
+  const forked=new Set(),forkRows=[]
+  for(const a of ordered){
+    const key=mapped.get(a.id),parent=mapped.get(a.parentId)
+    if(conflicting.has(key)||forked.has(parent)){
+      const copy=!added.has(a.id)
+      if(copy)forked.add(key)
+      forkRows.push({key,parent,copy,source:a,index:indices.get(key)})
+    }
+  }
   if(counts.same+counts.added+counts.conflicts!==entries.length)throw Error('迁移数量核对失败')
   const orderChanged=recordOrder.some((n,i)=>n!==i)
-  return {merged:validate(merged),counts,differences,bindingUpdates,categoryUpdates,recordOrder,orderChanged}
+  return {merged:validate(merged),counts,differences,bindingUpdates,categoryUpdates,recordOrder,orderChanged,forkRows,forkCount:forked.size}
 }
 function mergeOptions(plan){
   const total=plan.bindingUpdates.length+plan.categoryUpdates.length
@@ -2644,21 +3054,30 @@ function mergeOptions(plan){
   return '<div class="merge-extras">'+
     (total?toggle('import-art','同步副本中的 '+plan.bindingUpdates.length+' 个绑定的名称和图片、'+plan.categoryUpdates.length+' 个分类图标'):'')+
     (plan.orderChanged?toggle('import-order','沿用导入顺序，本机独有账号排在后面'):'')+
-    (plan.counts.conflicts?toggle('keep-both','有差异的账号全部保留两份，稍后整理'):'')+'</div>'
+    (plan.counts.conflicts?toggle('keep-both','保留两份，含关联应用共增加 '+plan.forkCount+' 条副本'):'')+'</div>'
 }
 function extraSelection(){
   return ['import-art','import-order','keep-both'].some(k=>$('#'+k)?.checked)
 }
 function mergedResult(plan,updates,onlyNew=false){
   const result={...data,...plan.merged,accounts:plan.merged.accounts.slice()}
+  const order=plan.recordOrder
   if(onlyNew)return result
   if($('#keep-both')?.checked){
     const ids=new Set(result.accounts.map(a=>a.id))
-    for(const {source} of plan.differences){
-      let next=source.id
-      while(ids.has(next))next=id()
-      ids.add(next)
-      result.accounts.push({...source,id:next})
+    const copies=new Map()
+    for(const {source,key,parent,copy,index} of plan.forkRows){
+      let next=key
+      if(copy){
+        next=source.id
+        while(ids.has(next))next=id()
+        ids.add(next)
+        copies.set(key,next)
+      }
+      const item={...source,id:next}
+      if(parent)item.parentId=copies.get(parent)||parent
+      if(copy)result.accounts.push(item)
+      else result.accounts[index]=item
     }
   }else for(const change of updates)result.accounts[change.index]=change.incoming
   if($('#import-art')?.checked){
@@ -2668,8 +3087,8 @@ function mergedResult(plan,updates,onlyNew=false){
     for(const {index,cat} of plan.categoryUpdates)result.categories[index]=cat
   }
   if($('#import-order')?.checked){
-    const used=new Set(plan.recordOrder)
-    result.accounts=[...plan.recordOrder.map(i=>result.accounts[i]),...result.accounts.filter((_,i)=>!used.has(i))]
+    const used=new Set(order)
+    result.accounts=[...order.map(i=>result.accounts[i]),...result.accounts.filter((_,i)=>!used.has(i))]
   }
   return result
 }
@@ -2713,9 +3132,10 @@ function changeAccount(a,patch,message,undo=true){
 }
 function matchesBinding(a,key){
   if(!key)return true
-  if(key===':none')return !a.links.length
-  if(key===':multi')return a.links.length>1
-  return a.links.includes(key)
+  const links=effectiveAccount(a).links
+  if(key===':none')return !links.length
+  if(key===':multi')return links.length>1
+  return links.includes(key)
 }
 function bindingLabel(key){
   if(key===':none')return '未绑定'
@@ -2728,7 +3148,7 @@ function identityLine(a,mask=true){
 }
 function bindingHub(){
   const tally=new Map(data.bindings.map(b=>[b.id,0]))
-  for(const a of data.accounts)for(const key of a.links)tally.set(key,tally.get(key)+1)
+  for(const a of data.accounts)for(const key of effectiveAccount(a).links)tally.set(key,tally.get(key)+1)
   const counters=['',':none',':multi'].map(key=>`<button type="button" ${act('binding-view',key)}>
     <b>${data.accounts.filter(a=>matchesBinding(a,key)).length}</b>${bindingLabel(key)}${icon('chevron-right',14)}</button>`).join('')
   const entries=data.bindings.map(b=>`<div class="contact-line">
@@ -2771,7 +3191,7 @@ function organizeLinks(from){
       <label class="batch-target" ${mode==='remove'?'hidden':''}><span>${mode==='replace'?'换为':'添加'}</span>
         <select aria-label="目标绑定" id="batch-dest">${options.map(b=>option(b.id,b.label+' · '+privateContact(b),b.id===dest)).join('')}</select>
       </label>
-      <p class="batch-caption">${mode==='remove'?'只移除此绑定，保留账号和其他绑定。':mode==='add'?'保留已有绑定，已关联目标的账号会自动跳过。':'只更换当前绑定，其他绑定会保留。'}</p>
+      <p class="batch-caption">${mode==='remove'?'只移除此绑定，保留账号和其他绑定。':mode==='add'?'保留已有绑定，已关联目标的账号会自动跳过。':'只更换当前绑定，其他绑定会保留。'}${relations().children.size?' 此处修改直接绑定，未单独绑定的共用应用将跟随主账号。':''}</p>
       <label class="batch-search">${icon('search',17)}<input type="search" id="batch-search" value="${esc(q)}" placeholder="搜索应用、昵称或 ID" aria-label="搜索待整理账号"></label>
       <div class="batch-tools">${!source||!base.length?`<label><input type="checkbox" id="unlinked" ${unlinked?'checked':''}>仅未绑定</label>`:''}
         <span id="match-count"></span><button type="button" class="link-btn" id="select-matches">全选</button>
@@ -2892,7 +3312,7 @@ function previewImport(incoming){
     button.className=hasData&&!merge?'danger':'primary'
     button.textContent=merge?(n?'确认合并':'确认补充'):hasData?'确认替换':'确认恢复'
     $('#import-summary').textContent=button.disabled?(c.conflicts?'没有新记录。可展开差异，勾选需要更新的账号。':'本机已有全部记录，无需重复导入。'):
-      (merge?'合并后共 ':'恢复后共 ')+((merge?plan.merged:incoming).accounts.length+(keep?c.conflicts:0))+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
+      (merge?'合并后共 ':'恢复后共 ')+((merge?plan.merged:incoming).accounts.length+(keep?plan.forkCount:0))+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
   }
   $('#editor').onchange=refresh
   refresh()
@@ -3012,6 +3432,7 @@ function editRenewal(a){
       <div><b>${esc(a.name)}</b><small>${esc(identityLine(a))}</small></div>
       ${btn('edit','账号详情','',a.id,'link-btn')}
     </div>
+    ${a.relation==='shared'?`<p class="batch-caption">留空沿用主账号日期${effectiveAccount(get(a.parentId)).date?'（'+effectiveAccount(get(a.parentId)).date+'）':''}，只提醒一次。填写后为此应用单独提醒。</p>`:''}
     <label class="renewal-date"><span>到期日</span>${dateField('date',a.date,'aria-label="到期日"')}</label>
     <div class="date-shortcuts">${shortcuts.map(([n,label])=>`<button type="button" data-months="${n}"
       aria-pressed="false" ${!addMonths(base,n)?'disabled':''}>＋${label}</button>`).join('')}</div>
@@ -3062,7 +3483,7 @@ function checkRecent(active,recent){
     // The same backup may have been imported and deleted more than once.
     return {...entry.account,id:'d'+i}
   })
-  validate({...active,accounts})
+  validate({...active,accounts},true)
 }
 function readLocal(raw){
   const parsed=JSON.parse(raw)
@@ -3098,11 +3519,14 @@ const recentEntry=()=>pref('archive-restore','recent','最近删除',recentSumma
 function updateRecentCount(){
   for(const item of document.querySelectorAll('[data-action=recent] small'))item.textContent=recentSummary()
 }
-function moveToRecent(accounts){
+function moveToRecent(accounts,confirmed=false){
+  const warning=removalImpact(accounts)
+  if(warning&&!confirmed)return ask('删除关联账号',warning,'确认删除',()=>moveToRecent(accounts,true),true)
   const remove=new Set(accounts),when=Date.now(),remaining=[],entries=[]
+  const ids=new Set(accounts.map(a=>a.id))
   data.accounts.forEach((account,position)=>{
     if(remove.has(account))entries.push({account,position,when})
-    else remaining.push(account)
+    else remaining.push(ids.has(account.parentId)?detachAccount(account,true):account)
   })
   if(!entries.length)return
   const next={...data,accounts:remaining,recent:entries.concat(recentItems())}
@@ -3111,7 +3535,7 @@ function moveToRecent(accounts){
 function restorePlan(entries){
   const keys=new Set(data.accounts.map(accountKey))
   const ids=new Set(data.accounts.map(a=>a.id))
-  const accepted=new Set(),accounts=data.accounts.slice()
+  const accepted=new Set(),accounts=data.accounts.slice(),restored=new Map(),copies=[]
   // Replay deletion batches newest first. Within a batch, insert in original order.
   for(const entry of entries){
     if(entry.when<=Date.now()-retentionMs)continue
@@ -3120,9 +3544,20 @@ function restorePlan(entries){
     const a={...entry.account}
     while(ids.has(a.id))a.id=id()
     ids.add(a.id)
+    restored.set(entry.when+':'+entry.account.id,a.id)
+    copies.push([entry,a])
     keys.add(key)
     accounts.splice(entry.position,0,a)
     accepted.add(entry)
+  }
+  for(const [entry,a] of copies){
+    if(!a.parentId)continue
+    const parent=restored.get(entry.when+':'+a.parentId)||a.parentId
+    if(ids.has(parent)&&parent!==a.id)a.parentId=parent
+    else{delete a.parentId;delete a.relation}
+  }
+  try{relationOrder(accounts)}catch{
+    for(const [,a] of copies){delete a.parentId;delete a.relation}
   }
   return {count:accepted.size,next:{...data,accounts,recent:recentItems().filter(e=>!accepted.has(e))}}
 }
@@ -3251,7 +3686,7 @@ function selectRecords(deleted=false,initial=''){
     const title={categorize:'移至分类',favorite:favorite?'添加收藏':'取消收藏',remove:'移至最近删除',recover:'恢复账号',purge:'永久删除'}[kind]
     const plan=kind==='recover'?restorePlan(selection):null
     const hint={
-      remove:'只删除号屿里的记录，可在「设置 → 最近删除」中恢复，保留 30 天。',
+      remove:removalImpact(accounts)||'只删除号屿里的记录，可在「设置 → 最近删除」中恢复，保留 30 天。',
       recover:plan?('可恢复 '+plan.count+' 个。'+(n>plan.count?'重复或到期的记录将跳过，不会覆盖已有账号。':'将尽量放回原来的位置。')):'',
       purge:'将从本机永久移除选中的记录，无法撤销。其他设备和已有备份不会改变。'
     }[kind]
@@ -3266,7 +3701,7 @@ function selectRecords(deleted=false,initial=''){
     formSubmit(f=>{
       const chosenAccounts=new Set(accounts)
       const commit=()=>{
-        if(kind==='remove')return moveToRecent(accounts)
+        if(kind==='remove')return moveToRecent(accounts,true)
         if(kind==='purge')return commitBatch({...data,recent:recentItems().filter(e=>!chosen.has(e))},'已永久删除 '+n+' 个账号',false,false)
         if(kind==='recover'){
           const fresh=restorePlan(selection)
@@ -3397,7 +3832,7 @@ function serviceDetails(app){
 const recordFilters={
   multiple:{label:'同应用多账号',test:(a,index)=>index.get(serviceKey(a)).length>1},
   note:{label:'有备注',test:a=>!!a.note},
-  missingId:{label:'未填 ID',test:a=>!a.accountId},
+  missingId:{label:'未填 ID',test:a=>!effectiveAccount(a).accountId},
   star:{label:'已收藏',test:a=>a.star}
 }
 function filterForm(){
@@ -3690,7 +4125,7 @@ function identities(){
     return
   }
   const linked=new Map(data.bindings.map(b=>[b.id,[]]))
-  for(const a of data.accounts)for(const key of a.links)linked.get(key).push(a)
+  for(const a of data.accounts)for(const key of effectiveAccount(a).links)linked.get(key).push(a)
   hero.innerHTML=`<div class="subhead"><h2>${phoneApp?.bindingTitle()||'我的绑定'}</h2>${ib('mask',maskLabel,state.mask?'eye-off':'eye')}${state.bind?btn('bind','取消筛选','x','','clear-bind'):''}
     ${data.accounts.length&&data.bindings.length?btn('binding-hub','整理','','','binding-hub','整理绑定'):''}
     ${btn('new-bind','添加绑定','plus','','link-btn')}</div>
@@ -3723,7 +4158,11 @@ function accountSearch(q){
   for(const b of data.bindings){
     contacts.set(b.id,onDevice&&state.mask?[b.label,visible(b)]:[b.label,visible(b),b.value,normalized(b.value)])
   }
-  return a=>matches(q,a,userLabel(a),userLabel(a,'accountId'),onDevice&&state.mask?'':a.note,...a.links.flatMap(key=>contacts.get(key)),a.date,a.url)
+  return a=>{
+    const current=effectiveAccount(a)
+    return matches(q,a,userLabel(current),userLabel(current,'accountId'),onDevice&&state.mask?'':a.note,
+      ...current.links.flatMap(key=>contacts.get(key)),current.date,a.url,relations().byId.get(a.parentId)?.name)
+  }
 }
 function results(filters=true,includePeriod=true,options=state){
   const {page,bind,category,filter,alertsOnly,sort,q,flags}=options
@@ -3751,6 +4190,10 @@ function results(filters=true,includePeriod=true,options=state){
 }
 const pick=(items,t)=>t===0?items:items.filter([null,hasDate,soon,a=>days(a.date)<0][t])
 function expiry(a){
+  if(a.relation==='shared'&&!a.date&&effectiveAccount(a).date){
+    const date=effectiveAccount(a).date
+    return `<button class="date shared-date" ${act('date',a.id)} title="沿用主账号，点击设置独立到期日" aria-label="共用到期日 ${date}">${icon('link-2',13)}${date.replaceAll('-','.')}</button>`
+  }
   const label=a.date?a.date.replaceAll('-','.'):'—'
   return `<button class="date ${a.date?'':'dash'} ${needsReminder(a)?'due':''}" ${act('date',a.id)} title="设置会员到期日和续费提醒" aria-label="${esc(a.name)}的会员到期日，${a.date||'点击添加'}">${label}</button>`
 }
@@ -3780,11 +4223,14 @@ function revealRowNote(a,el){
     const timer=setTimeout(hideRowNote,30000)
   })
 }
-function account(a){
-  const nickname=userLabel(a),code=userLabel(a,'accountId')
-  return `<article class="account" data-id="${a.id}">
+function account(a,grouped=false){
+  const display=effectiveAccount(a),info=familyRowInfo(a,grouped)
+  const nickname=userLabel(display),code=userLabel(display,'accountId')
+  const closed=foldedFamilies.has(a.id)
+  const expand=info.foldable?`<button type="button" class="family-toggle" ${act('fold-family',a.id)} aria-expanded="${!closed}" aria-label="${closed?'展开':'收起'}${esc(a.name)}">${icon(closed?'chevron-right':'chevron-down',16)}</button>`:''
+  return `<article class="account${info.child?' family-child':''}${info.foldable?' family-parent':''}" data-id="${a.id}" style="--level:${info.depth}">
     ${state.sort===0&&!state.view?`<button class="handle" aria-label="拖动排序" title="拖动排序" ${act('move',a.id)}>${icon('grip-vertical',16)}</button>`:''}
-    <button class="appname" title="点击编辑，长按拖动排序" ${act('edit',a.id)}>${art(a)}<span><b>${esc(a.name)}</b><small>${esc(groups[a.c][0])}</small></span></button>
+    <div class="appname${a.parentId||info.foldable?' relation-name':''}">${expand}<button class="row-app" title="点击编辑，长按拖动排序" ${act('edit',a.id)}>${art(a)}<span><b>${esc(a.name)}</b><small>${esc(info.prefix)}</small></span></button></div>
     <span class="username${nickname?'':' blank'}" title="${esc(nickname)}">${esc(nickname)||'—'}</span>
     <span class="account-code${code?'':' blank'}" title="${esc(code)}">${esc(code)||'—'}</span>
     <div class="expiry">${expiry(a)}</div>
@@ -3827,6 +4273,8 @@ function content(){
   const tabButton=j=>`<button ${act('tab',j)} class="${state.tab===j?'active':''}">${tabTitle(j)}<span class="count t${j}">${pick(all,j).length}</span></button>`
   const filterOn=state.filter>=0||state.alertsOnly||state.bind||period||state.flags.length
   const filtered=filterOn||state.q||state.tab!==tabs[0]
+  const grouped=groupedList()
+  const displayed=grouped?familyRows(relations().roots,true):rows
   panel.innerHTML=`<div class="toolbar">
     ${phoneApp?.toolbar(rows.length,filterOn)||''}
     <div class="tabs"><div class="tab-main">${tabButton(tabs[0])}${idEye()}</div>${tabs.slice(1).map(tabButton).join('')}</div>
@@ -3837,9 +4285,12 @@ function content(){
     <div class="views">${ib('view','列表视图','list',0,state.view===0?'active':'')}${ib('view','网格视图','grid-2x2',1,state.view===1?'active':'')}</div></div>
   </div>
   ${filterOn?activeFilters(period):''}
-  ${rows.length?`<div class="records ${state.view?'grid':''}"><div class="columns"><span>应用</span><span>昵称</span><span>账号 ID</span><span>会员到期日</span><span>备注</span></div>${rows.map(account).join('')}</div>`:emptyResults(filtered)}`
+  ${relationToolbar()}
+  ${rows.length?`<div class="records ${state.view?'grid':''}"><div class="columns"><span>应用</span><span>昵称</span><span>账号 ID</span><span>会员到期日</span><span>备注</span></div>${displayed.map(a=>account(a,grouped)).join('')}</div>`:emptyResults(filtered)}`
 }
 function draw(){
+  cachedRelations=null
+  for(const key of foldedFamilies)if(!relations().children.has(key))foldedFamilies.delete(key)
   groups=groupList(data.categories)
   nav();header();identities();content()
   updateRecentCount()
@@ -3953,7 +4404,7 @@ function alertField(name,msg){
   $('#editor').addEventListener('input',()=>el.setCustomValidity(''),{once:true})
 }
 function removeBinding(b){
-  const n=data.accounts.filter(a=>a.links.includes(b.id)).length
+  const n=data.accounts.filter(a=>effectiveAccount(a).links.includes(b.id)).length
   if(n){
     show('删除绑定',`<p class="explain">「${esc(b.label)}」关联了 ${n} 个账号。删除后，账号及其余绑定都会保留。</p>
       ${row('关联账号处理方式',`<select name="dest"><option value="">只解除这个绑定</option>${data.bindings.filter(x=>x!==b).map(x=>option(x.id,'转移到 '+x.label+' · '+visible(x))).join('')}</select>`)}`,
@@ -4225,7 +4676,7 @@ function entryFields(app){
 function confirmApps(){
   const list=[...bulk.apps.values()]
   for(const app of list)if(!bulk.entries.has(app.id))bulk.entries.set(app.id,[emptyEntry()])
-  show('确认关联',`${linkPicker(bulk.links,'confirm')}
+  show('确认关联',`${linkPicker(bulk.links,'confirm')}${bulkRelations()}
     <div class="confirm-list">${list.map(a=>`<section class="confirm-row" data-app="${a.id}">
       <div class="confirm-app">${art(a,32)}<strong>${esc(a.name)}</strong>
         <button type="button" class="link-btn" data-add-entry>${icon('plus',16)}再添一个账号</button>
@@ -4239,6 +4690,7 @@ function confirmApps(){
     <p class="hint">昵称和 ID 可以只填一项。请勿填写密码。<br>填写到期日后，默认提前 7 天提醒。</p>`,
     btn('back','返回选应用','arrow-left','','secondary')+submit('保存关联'),true)
   wireLinks(true)
+  wireBulkRelations()
   // WebKit can expose a date picker as a text input, or commit its value on change.
   const trackEntry=({target})=>{
     if(target.name.startsWith('cat-'))bulk.categories.set(target.name.slice(4),+target.value)
@@ -4265,6 +4717,15 @@ function confirmApps(){
   }
   formSubmit(f=>{
     const records=[],keys=new Set(data.accounts.map(accountKey))
+    const mode=f.get('linkMode'),fresh=mode==='new',linked=mode!=='independent'
+    const parent=fresh?newProvider(f):linked?get(f.get('provider')):null
+    if(linked&&!parent)return feedback('请先选择主账号')
+    if(fresh){
+      if(!parent.name)return alertField('providerName','请填写主账号名称')
+      if(keys.has(accountKey(parent)))return alertField('providerName','已有相同主账号，请改选「关联已有账号」')
+      records.push(parent)
+      keys.add(accountKey(parent))
+    }
     for(const app of list){
       const entries=bulk.entries.get(app.id)
       const drafts=entries.map((_,i)=>({
@@ -4281,6 +4742,11 @@ function confirmApps(){
           const nameField='user-'+app.id+'-'+i,idField='accountId-'+app.id+'-'+i
           if(user.length>64)return alertField(nameField,'每个昵称最多 64 个字符')
           const record={id:id(),name:app.name,url:app.url||'',avatar:app.avatar||'',c:+f.get('cat-'+app.id),user,accountId,note,links:[...bulk.links],date:f.get('date-'+app.id),remind:7,star:false,created:Date.now()}
+          if(parent){
+            record.parentId=parent.id
+            record.relation=mode==='login'?'login':'shared'
+            if(fresh||(mode==='shared'&&sameLinks(record.links,effectiveAccount(parent).links)))record.links=[]
+          }
           const key=accountKey(record)
           if(keys.has(key))return alertField(accountId?idField:nameField,accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
           keys.add(key)
@@ -4288,14 +4754,17 @@ function confirmApps(){
         }
       }
     }
-    const empty=records.filter(needsIdentity)
+    const empty=records.filter(a=>a!==parent&&needsIdentity(a))
     if(empty.length&&!confirmPlaceholder(empty.length))return
-    commitBatch({...data,accounts:[...records,...data.accounts]},'已关联 '+records.length+' 个账号',true,false)
+    commitBatch({...data,accounts:[...records,...data.accounts]},linked?'已关联 '+(records.length-Number(fresh))+' 个应用':'已关联 '+records.length+' 个账号',true,false,()=>{
+      if(parent)foldedFamilies.delete(parent.id)
+    })
   })
 }
 function edit(a,draft=a){
   show('账号详情',`<div class="detail-top">${avatarField(a.avatar,a)}${ib('star',a.star?'取消收藏':'收藏','star',a.id,a.star?'starred':'')}</div>
     ${row('应用',input('name',a.name,'请填写名称',40,'required'))}
+    ${relationshipCard(a)}
     <div class="split identity-fields">
       ${row('账号昵称',input('user',onDevice?'':a.user,'选填',64))}
       ${row('账号 ID',input('accountId',onDevice?'':a.accountId,idHint(a.name)+'（选填）',120,idAttrs))}</div>
@@ -4316,6 +4785,7 @@ function edit(a,draft=a){
   protectField('accountId',a.accountId,'账号 ID')
   protectField('note',a.note,'备注')
   wireLinks(false)
+  $('#editor').addEventListener('input',()=>$('#editor').dataset.modified='1',{once:true})
   const category=$('#editor [name=category]')
   category.onchange=()=>{
     $('#inline-category').hidden=category.value!=='new'
@@ -4346,9 +4816,9 @@ function edit(a,draft=a){
     if(!entered)return alertField('name','请填写应用名称')
     if(url===null)return alertField('url','请填写有效的网页地址，或留空')
     const name=byName.get(entered.toLowerCase())?.name||entered
-    const key=accountKey({name,user,accountId,links})
+    const key=accountKey({name,user,accountId,links,parentId:a.parentId})
     if(data.accounts.some(x=>x.id!==a.id&&accountKey(x)===key)&&accountKey(a)!==key)return alertField('accountId',accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
-    if(needsIdentity({user,accountId,links,note,date:date.value})&&!confirmPlaceholder(1))return
+    if(!childrenOf(a).length&&needsIdentity({user,accountId,links,note,date:date.value,parentId:a.parentId})&&!confirmPlaceholder(1))return
     const categories=data.categories.slice()
     let c=+category.value
     if(category.value==='new'){
@@ -4473,6 +4943,7 @@ function settings(){
         ${pref('repeat-2','transfer','换机迁移','加密备份、合并记录或完整换机')}
         ${pref('shield-check','health','数据安全',backupDue()?'建议备份 · 查看存储和迁移恢复点':'本机存储、备份提醒与迁移恢复点')}
         ${pref('link-2','switch-plan','绑定关系与换号','查看关联路径，逐个确认换绑进度')}
+        ${pref('blocks','relation-map','账号关系图','管理共用账号和第三方登录')}
         ${pref('lock-keyhole','privacy-settings','隐私遮挡','一键遮挡、切到后台时自动遮挡')}
         ${pref('eye','setting-mask',onDevice?'昵称、备注和绑定信息':'绑定信息遮挡',state.mask?(onDevice?'验证身份后显示 30 秒':'显示完整号码和邮箱'):'重新遮挡')}
       </section>
@@ -4539,6 +5010,7 @@ $('#import-file').onchange=async e=>{
 }
 function reorder(src,dest){
   if(!src||!dest||src===dest)return
+  if(groupedList())return familyMove(src,dest)
   const sort=state.sort,inAgenda=state.page===1
   const visible=pick(results(),state.tab)
   const ids=new Set(visible.map(a=>a.id))
@@ -4632,13 +5104,14 @@ function action(k,arg,el){
     case 'del-bind':removeBinding(b);break
     case 'account-menu':case 'move':
       menu(el,btn('star',a.star?'取消收藏':'快捷收藏','star',arg,a.star?'starred':'')+
-        btn('edit','账号详情','pencil',arg)+btn('service','同应用账号','blocks',arg)+btn('select-records','多选账号','circle-check',arg)+
+        btn('edit','账号详情','pencil',arg)+btn('relations','统一账号','link-2',arg)+btn('service','同应用账号','blocks',arg)+btn('select-records','多选账号','circle-check',arg)+
         (phoneApp?btn('quick-note',a.note?'编辑备注':'添加备注','book-open',arg):'')+
-        (onDevice&&a.user?btn('copy-user','复制昵称','copy',arg):'')+
-        (onDevice&&a.accountId?btn('copy-id','复制账号 ID','copy',arg):'')+
+        (onDevice&&effectiveAccount(a).user?btn('copy-user','复制昵称','copy',arg):'')+
+        (onDevice&&effectiveAccount(a).accountId?btn('copy-id','复制账号 ID','copy',arg):'')+
         (a.url?btn('open-url','打开已填网址','link',arg):'')+btn('same','添加同平台账号','plus',arg)+
         (state.sort===0?btn('up','上移一位','arrow-up',arg)+btn('down','下移一位','arrow-down',arg):'')+btn('delete','删除记录','trash-2',arg,'red'));break
     case 'up':case 'down':{
+      if(groupedList()){familyMove(a.id,'',k==='up'?-1:1);break}
       const list=pick(results(),state.tab)
       const next=list[list.indexOf(a)+(k==='up'?-1:1)]
       if(next)reorder(a.id,next.id)
@@ -4700,6 +5173,26 @@ function action(k,arg,el){
     case 'backup':backupPanel();break
     case 'health':healthPanel();break
     case 'switch-plan':bindingTree(arg);break
+    case 'relation-map':relationMap();break
+    case 'relation-contact':relationMap(arg);break
+    case 'family-view':relationMap('',arg);break
+    case 'relations':
+      if(el.closest('#editor')?.dataset.modified)return feedback('请先保存当前修改，再管理账号关系。')
+      if(a)manageRelations(a)
+      break
+    case 'relations-add':if(a){newBulk();bulk.mode='shared';bulk.provider=a.id;bulk.links=[];picker()}break
+    case 'relations-attach':if(a)chooseRelations(a,true);break
+    case 'relations-parent':if(a)chooseRelations(a,false);break
+    case 'relations-leave':if(a)unlinkRelations(a,false);break
+    case 'relations-split':if(a)unlinkRelations(a,true);break
+    case 'group-list':setPref('group-relations',groupedList()?'0':'1');content();break
+    case 'fold-family':
+      if(foldedFamilies.has(arg))foldedFamilies.delete(arg);else foldedFamilies.add(arg)
+      content();break
+    case 'fold-all':
+      if(foldedFamilies.size)foldedFamilies.clear()
+      else for(const key of relations().children.keys())foldedFamilies.add(key)
+      content();break
     case 'privacy-now':shieldScreen();break
     case 'privacy-settings':privacyPanel();break
     case 'restore-session':recoverSession();break
@@ -4712,8 +5205,8 @@ function action(k,arg,el){
     case 'iphone-retry':phoneApp?.check(true);break
     case 'iphone-save':phoneApp?.saveFile();break
     case 'copy-bind':copyRecord(b.value);break
-    case 'copy-user':copyRecord(a.user);break
-    case 'copy-id':copyRecord(a.accountId);break
+    case 'copy-user':copyRecord(effectiveAccount(a).user);break
+    case 'copy-id':copyRecord(effectiveAccount(a).accountId);break
     case 'open-url':openWebsite(a.url);break
     case 'calendar-all':exportAllReminders();break
     case 'alerts':reminders();break
@@ -4759,7 +5252,7 @@ function prepareDrag(e,p,touch){
   if(drag)endDrag(false)
   skipClick=false
   const item=e.target.closest('.account')
-  if(!item||e.target.closest('.actions')||!p||dialog.open)return
+  if(!item||e.target.closest('.actions,.family-toggle')||!p||dialog.open)return
   drag={item,touch,x:p.clientX,y:p.clientY,downX:p.clientX,downY:p.clientY,grip:!!e.target.closest('.handle')}
   drag.timer=setTimeout(beginDrag,touch?360:320)
 }
@@ -5110,7 +5603,7 @@ function previewTransfer(incoming){
     button.disabled=replace?!caution.checked:!changed&&!(tune&&(checked||extraSelection()))
     button.textContent=replace?'确认替换':button.disabled?'无需导入':tune?'确认合并':'确认补充'
     button.className=replace?'danger':'primary'
-    $('#result-count').textContent='导入后共 '+(replace?incoming.accounts.length:merged.accounts.length+(both?c.conflicts:0))+' 个账号。'+(replace?'仅保留文件里的记录与顺序。':'未选择更新的本机信息保持不变。')+'本次打开期间可在「数据安全」回退。'
+    $('#result-count').textContent='导入后共 '+(replace?incoming.accounts.length:merged.accounts.length+(both?plan.forkCount:0))+' 个账号。'+(replace?'仅保留文件里的记录与顺序。':'未选择更新的本机信息保持不变。')+'本次打开期间可在「数据安全」回退。'
   }
   if(rule)rule.onchange=()=>{
     boxes.forEach(x=>x.checked=rule.value==='incoming')
@@ -5131,7 +5624,7 @@ function previewTransfer(incoming){
 
 
 // Optional placeholders are explicit. Never save a blank row by accident.
-const needsIdentity=a=>!(a.user||a.accountId||a.links.length||a.note||a.date)
+const needsIdentity=a=>!(a.parentId||a.user||a.accountId||a.links.length||a.note||a.date)
 function confirmPlaceholder(count){
   if($('#record-placeholder')?.checked)return true
   let prompt=$('#placeholder-note')
@@ -5163,6 +5656,7 @@ function exportable(){
 let recoveryPoint=null
 const timeLabel=ms=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
 function commitImport(next,label){
+  try{relationOrder(next.accounts)}catch(e){feedback(e.message+'。请调整冲突选择或取消导入。');return false}
   const previous=data
   return commitBatch(next,label+' · 核对通过，共 '+next.accounts.length+' 个账号',true,true,()=>{
     recoveryPoint={previous,time:Date.now()}
@@ -5205,6 +5699,7 @@ function recordLocalChange(prev,next,imported){
       before.delete(a.id)
       if(prior.i!==i&&prev.accounts.length===next.accounts.length)types.add(10)
       if(a===prior.a)return
+      if(a.parentId!==prior.a.parentId||a.relation!==prior.a.relation)types.add(9)
       for(const [field,n] of [['user',2],['accountId',3],['date',5],['remind',5],['note',6],['star',7],['c',8],['name',12],['avatar',12],['url',12]]){
         if((a[field]??'')!==(prior.a[field]??''))types.add(n)
       }
@@ -5287,7 +5782,8 @@ function bindingTree(key=''){
   show('绑定关系与换号',`<section class="care">
     <label class="field">查看绑定<select id="tree-source">${data.bindings.map(b=>option(b.id,b.label+' · '+privateContact(b),b===contact)).join('')}</select></label>
     <div class="care-hero">${icon(phone(contact),28)}<div><strong>${esc(contact.label)} · ${rows.length} 个账号</strong><p id="switch-stat" aria-live="polite"></p></div></div>
-    <p class="care-note">请先到官方平台处理，再标记进度。标记仅在本机保存，不会改动账号绑定。点其他绑定可继续查看关联路径。</p>
+    ${btn('relation-contact','查看账号关系图','link-2',contact.id,'relationship-entry')}
+    <p class="care-note">下方只列直接绑定。共用账号和第三方登录请查看关系图。请先到官方平台处理，再在本机标记进度。</p>
     <div class="rel-tree">${rows.map((a,i)=>`<article>
       <div class="tree-main">${art(a,34)}<button type="button" ${act('edit',a.id)}><b>${esc(a.name)}</b><small>${esc(identity(a))}</small></button>
       <select data-progress="${i}" aria-label="${esc(a.name)}的换绑进度">${switchTypes.map((v,n)=>option(n,v,(flags.get(switchKey(contact,a))||0)===n)).join('')}</select></div>

@@ -112,7 +112,7 @@ function serviceDetails(app){
 const recordFilters={
   multiple:{label:'同应用多账号',test:(a,index)=>index.get(serviceKey(a)).length>1},
   note:{label:'有备注',test:a=>!!a.note},
-  missingId:{label:'未填 ID',test:a=>!a.accountId},
+  missingId:{label:'未填 ID',test:a=>!effectiveAccount(a).accountId},
   star:{label:'已收藏',test:a=>a.star}
 }
 function filterForm(){

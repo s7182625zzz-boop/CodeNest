@@ -104,6 +104,7 @@ function editRenewal(a){
       <div><b>${esc(a.name)}</b><small>${esc(identityLine(a))}</small></div>
       ${btn('edit','账号详情','',a.id,'link-btn')}
     </div>
+    ${a.relation==='shared'?`<p class="batch-caption">留空沿用主账号日期${effectiveAccount(get(a.parentId)).date?'（'+effectiveAccount(get(a.parentId)).date+'）':''}，只提醒一次。填写后为此应用单独提醒。</p>`:''}
     <label class="renewal-date"><span>到期日</span>${dateField('date',a.date,'aria-label="到期日"')}</label>
     <div class="date-shortcuts">${shortcuts.map(([n,label])=>`<button type="button" data-months="${n}"
       aria-pressed="false" ${!addMonths(base,n)?'disabled':''}>＋${label}</button>`).join('')}</div>

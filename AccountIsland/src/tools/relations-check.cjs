@@ -1,0 +1,150 @@
+// Synthetic records only, isolated from installed accounts.
+const {chromium,webkit}=require(process.env.PW_PATH||'playwright-core')
+const assert=require('node:assert/strict'),path=require('node:path')
+async function exercise(engine){
+  const phone=engine===webkit,errors=[],name=phone?'ios':'web'
+  const b=await engine.launch(phone?{}:{executablePath:process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
+  const p=await b.newPage({viewport:phone?{width:390,height:844}:{width:1360,height:920},isMobile:phone,hasTouch:phone,locale:'zh-CN',serviceWorkers:'block'})
+  p.setDefaultTimeout(6000)
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+  try{
+    await p.route('**/*',r=>r.request().url()==='https://sample.invalid/'?
+      r.fulfill({path:path.resolve(phone?'Bindly-Local/index.html':'index.html'),contentType:'text/html;charset=utf-8'}):r.abort())
+    await p.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}))
+    await p.goto('https://sample.invalid/')
+    const click=s=>p.locator(s).first().click()
+    const action=k=>click('#editor [data-action="'+k+'"]')
+    const fill=(key,v)=>p.fill('#editor [name="'+key+'"]',v)
+    const submit=()=>click('#editor [type=submit]')
+    const snap=async key=>{await p.waitForTimeout(170);await p.screenshot({path:'previews/'+name+'-relations-'+key+'.png'})}
+    const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).accounts)
+    await p.evaluate(()=>{
+      data=blankData();data.bindings=[sample().bindings[0]]
+      data.accounts=[sample().accounts[0],{...sample().accounts[3],links:['main']}]
+      save();draw()
+    })
+    await click('#header [data-action=add]')
+    await click('.link-options input')
+    for(const app of ['QQ音乐','腾讯视频']){
+      await p.fill('#app-search',app)
+      await click('#bulk-list .choice')
+    }
+    await click('#next')
+    assert.equal(await p.inputValue('#link-mode'),'independent')
+    await p.selectOption('#link-mode','new')
+    await fill('providerName','腾讯账号')
+    await fill('providerUser','林舟')
+    await fill('providerCode','demo_0505')
+    await fill('providerDate','2030-09-08')
+    await snap('add')
+    await submit()
+    await p.waitForSelector('.family-parent')
+    let rows=await saved()
+    assert.equal(rows.length,5)
+    const [master,song,video]=rows
+    const row=a=>'.account[data-id="'+a.id+'"] '
+    const menu=async a=>{await click(row(a)+'[data-action=account-menu]');await click('#menu [data-action=relations]')}
+    assert.equal(song.parentId,master.id)
+    assert.equal(song.relation,'shared')
+    assert.equal(rows[3].parentId,undefined)
+    assert.equal(master.links[0],'main')
+    assert.deepEqual(song.links,[])
+    assert.equal(await p.evaluate(()=>data.accounts.filter(hasDate).length),2)
+    assert.equal(await p.textContent(row(song)+'.account-code'),'demo_0505')
+    await click('.family-toggle')
+    assert.equal(await p.locator('.records .account').count(),3)
+    await click('[data-action=group-list]')
+    assert.equal(await p.locator('.records .account').count(),5)
+    await click('[data-action=group-list]')
+    await click('.family-toggle')
+    await p.evaluate(([a,b])=>reorder(a,b),[video.id,song.id])
+    assert.equal((await saved())[1].id,video.id)
+    await click(row(master)+'.row-app')
+    await fill('user','林舟的日常')
+    await submit()
+    assert.equal(await p.textContent(row(song)+'.username'),'林舟的日常')
+    await click(row(video)+'.row-app')
+    await fill('user','小岛放映室')
+    await fill('date','2030-12-18')
+    await submit()
+    await menu(master)
+    await action('relations-attach')
+    await p.selectOption('[name=relation]','login')
+    await click('.rel-choice input[value="a0"]')
+    await submit()
+    await p.reload()
+    await p.waitForSelector('.family-parent')
+    await snap('home')
+    await menu(master)
+    await snap('detail')
+    await action('family-view')
+    assert.equal(await p.locator('.rel-node').count(),4)
+    await snap('tree')
+    await p.selectOption('#relation-scope','b:main')
+    assert.equal(await p.locator('.rel-node').count(),5)
+    assert.equal(await p.evaluate(()=>effectiveAccount(get('a0')).accountId||''),'')
+    assert.equal(await p.evaluate(()=>effectiveAccount(get('a0')).date),'')
+    await p.evaluate(()=>dismiss())
+    await menu(rows[4])
+    await action('relations-parent')
+    await click('.rel-choice input[value="a0"]')
+    await p.selectOption('[name=relation]','login')
+    await submit()
+    assert.equal((await saved()).find(a=>a.id===rows[4].id).parentId,'a0')
+    await menu(master)
+    await action('relations-parent')
+    assert.equal(await p.locator('input[name=related]').count(),0)
+    await p.evaluate(()=>dismiss())
+    const report=await p.evaluate(async()=>{
+      const clean=validate(JSON.parse(backup(data))),code=newTransferCode()
+      const copy=await openTransfer(await sealTransfer(backup(data),code),code)
+      const [root,child,next]=copy.accounts
+      const local={...blankData(),bindings:copy.bindings,accounts:[{...root,id:'oldroot',note:'local'},{...child,id:'oldchild',parentId:'oldroot'}]}
+      copy.accounts.reverse()
+      const plan=mergeTransfer(local,copy)
+      const same=mergeTransfer(plan.merged,copy)
+      show('合并测试',mergeOptions(plan))
+      dialog.querySelector('#keep-both').checked=true
+      const forks=mergedResult(plan,[])
+      const forkRoot=forks.accounts.find(a=>a.name===root.name&&a.id!=='oldroot')
+      validate(forks)
+      const cyclic=JSON.parse(backup(data))
+      cyclic.accounts[0].parentId=child.id;cyclic.accounts[0].relation='shared'
+      const invalid=[cyclic,{...copy,accounts:[next]},{...copy,accounts:[{...root,parentId:root.id,relation:'invalid'}]}]
+      return {encrypted:backup(clean)===backup({...copy,accounts:[...copy.accounts].reverse()}),forkCount:plan.forkCount,
+        count:forks.accounts.length,remapped:plan.merged.accounts.find(x=>x.id===next.id).parentId,
+        kids:forks.accounts.filter(a=>a.parentId===forkRoot.id).length,
+        original:forks.accounts.find(a=>a.id==='oldchild').parentId,repeated:same.counts.added,
+        rejected:invalid.every(x=>{try{validate(x);return false}catch{return true}})}
+    })
+    assert.deepEqual(report,{encrypted:true,forkCount:2,count:7,remapped:'oldroot',kids:3,original:'oldroot',repeated:0,rejected:true})
+    await p.evaluate(()=>dismiss())
+    await menu(rows[4])
+    await action('relations-leave')
+    await submit()
+    assert.equal((await saved()).find(a=>a.id===rows[4].id).parentId,undefined)
+    await menu(master)
+    await action('relations-split')
+    await submit()
+    assert.equal((await saved()).filter(a=>a.parentId).length,0)
+    await click('[data-action=undo]')
+    await click(row(master)+'[data-action=account-menu]')
+    await click('#menu [data-action=delete]')
+    assert.ok((await p.textContent('#editor')).includes('直接关联'))
+    await submit()
+    assert.equal((await saved()).length,4)
+    assert.equal((await saved()).find(a=>a.id===song.id).accountId,'demo_0505')
+    await click('[data-action=undo]')
+    assert.equal((await saved()).length,5)
+    await p.setViewportSize({width:320,height:660})
+    await p.evaluate(()=>{state.idHidden=true;draw();relationMap()})
+    assert.ok(!(await p.textContent('#editor')).includes('demo_0505'))
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('.dialog-body').scrollWidth<=document.querySelector('.dialog-body').clientWidth+1))
+    assert.deepEqual(errors,[])
+    console.log(name,'PASS create, inheritance, login, folding, reordering, graph, encrypted transfer, remapping, split, deletion, undo and 320px')
+  }catch(e){
+    await p.screenshot({path:'previews/'+name+'-relations-debug.png'})
+    throw e
+  }finally{await b.close()}
+}
+;(async()=>{for(const engine of [chromium,webkit])await exercise(engine)})().catch(e=>{console.error(e);process.exitCode=1})

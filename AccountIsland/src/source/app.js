@@ -200,7 +200,7 @@ function identities(){
     return
   }
   const linked=new Map(data.bindings.map(b=>[b.id,[]]))
-  for(const a of data.accounts)for(const key of a.links)linked.get(key).push(a)
+  for(const a of data.accounts)for(const key of effectiveAccount(a).links)linked.get(key).push(a)
   hero.innerHTML=`<div class="subhead"><h2>${phoneApp?.bindingTitle()||'我的绑定'}</h2>${ib('mask',maskLabel,state.mask?'eye-off':'eye')}${state.bind?btn('bind','取消筛选','x','','clear-bind'):''}
     ${data.accounts.length&&data.bindings.length?btn('binding-hub','整理','','','binding-hub','整理绑定'):''}
     ${btn('new-bind','添加绑定','plus','','link-btn')}</div>
@@ -233,7 +233,11 @@ function accountSearch(q){
   for(const b of data.bindings){
     contacts.set(b.id,onDevice&&state.mask?[b.label,visible(b)]:[b.label,visible(b),b.value,normalized(b.value)])
   }
-  return a=>matches(q,a,userLabel(a),userLabel(a,'accountId'),onDevice&&state.mask?'':a.note,...a.links.flatMap(key=>contacts.get(key)),a.date,a.url)
+  return a=>{
+    const current=effectiveAccount(a)
+    return matches(q,a,userLabel(current),userLabel(current,'accountId'),onDevice&&state.mask?'':a.note,
+      ...current.links.flatMap(key=>contacts.get(key)),current.date,a.url,relations().byId.get(a.parentId)?.name)
+  }
 }
 function results(filters=true,includePeriod=true,options=state){
   const {page,bind,category,filter,alertsOnly,sort,q,flags}=options
@@ -261,6 +265,10 @@ function results(filters=true,includePeriod=true,options=state){
 }
 const pick=(items,t)=>t===0?items:items.filter([null,hasDate,soon,a=>days(a.date)<0][t])
 function expiry(a){
+  if(a.relation==='shared'&&!a.date&&effectiveAccount(a).date){
+    const date=effectiveAccount(a).date
+    return `<button class="date shared-date" ${act('date',a.id)} title="沿用主账号，点击设置独立到期日" aria-label="共用到期日 ${date}">${icon('link-2',13)}${date.replaceAll('-','.')}</button>`
+  }
   const label=a.date?a.date.replaceAll('-','.'):'—'
   return `<button class="date ${a.date?'':'dash'} ${needsReminder(a)?'due':''}" ${act('date',a.id)} title="设置会员到期日和续费提醒" aria-label="${esc(a.name)}的会员到期日，${a.date||'点击添加'}">${label}</button>`
 }
@@ -290,11 +298,14 @@ function revealRowNote(a,el){
     const timer=setTimeout(hideRowNote,30000)
   })
 }
-function account(a){
-  const nickname=userLabel(a),code=userLabel(a,'accountId')
-  return `<article class="account" data-id="${a.id}">
+function account(a,grouped=false){
+  const display=effectiveAccount(a),info=familyRowInfo(a,grouped)
+  const nickname=userLabel(display),code=userLabel(display,'accountId')
+  const closed=foldedFamilies.has(a.id)
+  const expand=info.foldable?`<button type="button" class="family-toggle" ${act('fold-family',a.id)} aria-expanded="${!closed}" aria-label="${closed?'展开':'收起'}${esc(a.name)}">${icon(closed?'chevron-right':'chevron-down',16)}</button>`:''
+  return `<article class="account${info.child?' family-child':''}${info.foldable?' family-parent':''}" data-id="${a.id}" style="--level:${info.depth}">
     ${state.sort===0&&!state.view?`<button class="handle" aria-label="拖动排序" title="拖动排序" ${act('move',a.id)}>${icon('grip-vertical',16)}</button>`:''}
-    <button class="appname" title="点击编辑，长按拖动排序" ${act('edit',a.id)}>${art(a)}<span><b>${esc(a.name)}</b><small>${esc(groups[a.c][0])}</small></span></button>
+    <div class="appname${a.parentId||info.foldable?' relation-name':''}">${expand}<button class="row-app" title="点击编辑，长按拖动排序" ${act('edit',a.id)}>${art(a)}<span><b>${esc(a.name)}</b><small>${esc(info.prefix)}</small></span></button></div>
     <span class="username${nickname?'':' blank'}" title="${esc(nickname)}">${esc(nickname)||'—'}</span>
     <span class="account-code${code?'':' blank'}" title="${esc(code)}">${esc(code)||'—'}</span>
     <div class="expiry">${expiry(a)}</div>
@@ -337,6 +348,8 @@ function content(){
   const tabButton=j=>`<button ${act('tab',j)} class="${state.tab===j?'active':''}">${tabTitle(j)}<span class="count t${j}">${pick(all,j).length}</span></button>`
   const filterOn=state.filter>=0||state.alertsOnly||state.bind||period||state.flags.length
   const filtered=filterOn||state.q||state.tab!==tabs[0]
+  const grouped=groupedList()
+  const displayed=grouped?familyRows(relations().roots,true):rows
   panel.innerHTML=`<div class="toolbar">
     ${phoneApp?.toolbar(rows.length,filterOn)||''}
     <div class="tabs"><div class="tab-main">${tabButton(tabs[0])}${idEye()}</div>${tabs.slice(1).map(tabButton).join('')}</div>
@@ -347,9 +360,12 @@ function content(){
     <div class="views">${ib('view','列表视图','list',0,state.view===0?'active':'')}${ib('view','网格视图','grid-2x2',1,state.view===1?'active':'')}</div></div>
   </div>
   ${filterOn?activeFilters(period):''}
-  ${rows.length?`<div class="records ${state.view?'grid':''}"><div class="columns"><span>应用</span><span>昵称</span><span>账号 ID</span><span>会员到期日</span><span>备注</span></div>${rows.map(account).join('')}</div>`:emptyResults(filtered)}`
+  ${relationToolbar()}
+  ${rows.length?`<div class="records ${state.view?'grid':''}"><div class="columns"><span>应用</span><span>昵称</span><span>账号 ID</span><span>会员到期日</span><span>备注</span></div>${displayed.map(a=>account(a,grouped)).join('')}</div>`:emptyResults(filtered)}`
 }
 function draw(){
+  cachedRelations=null
+  for(const key of foldedFamilies)if(!relations().children.has(key))foldedFamilies.delete(key)
   groups=groupList(data.categories)
   nav();header();identities();content()
   updateRecentCount()
@@ -463,7 +479,7 @@ function alertField(name,msg){
   $('#editor').addEventListener('input',()=>el.setCustomValidity(''),{once:true})
 }
 function removeBinding(b){
-  const n=data.accounts.filter(a=>a.links.includes(b.id)).length
+  const n=data.accounts.filter(a=>effectiveAccount(a).links.includes(b.id)).length
   if(n){
     show('删除绑定',`<p class="explain">「${esc(b.label)}」关联了 ${n} 个账号。删除后，账号及其余绑定都会保留。</p>
       ${row('关联账号处理方式',`<select name="dest"><option value="">只解除这个绑定</option>${data.bindings.filter(x=>x!==b).map(x=>option(x.id,'转移到 '+x.label+' · '+visible(x))).join('')}</select>`)}`,
@@ -735,7 +751,7 @@ function entryFields(app){
 function confirmApps(){
   const list=[...bulk.apps.values()]
   for(const app of list)if(!bulk.entries.has(app.id))bulk.entries.set(app.id,[emptyEntry()])
-  show('确认关联',`${linkPicker(bulk.links,'confirm')}
+  show('确认关联',`${linkPicker(bulk.links,'confirm')}${bulkRelations()}
     <div class="confirm-list">${list.map(a=>`<section class="confirm-row" data-app="${a.id}">
       <div class="confirm-app">${art(a,32)}<strong>${esc(a.name)}</strong>
         <button type="button" class="link-btn" data-add-entry>${icon('plus',16)}再添一个账号</button>
@@ -749,6 +765,7 @@ function confirmApps(){
     <p class="hint">昵称和 ID 可以只填一项。请勿填写密码。<br>填写到期日后，默认提前 7 天提醒。</p>`,
     btn('back','返回选应用','arrow-left','','secondary')+submit('保存关联'),true)
   wireLinks(true)
+  wireBulkRelations()
   // WebKit can expose a date picker as a text input, or commit its value on change.
   const trackEntry=({target})=>{
     if(target.name.startsWith('cat-'))bulk.categories.set(target.name.slice(4),+target.value)
@@ -775,6 +792,15 @@ function confirmApps(){
   }
   formSubmit(f=>{
     const records=[],keys=new Set(data.accounts.map(accountKey))
+    const mode=f.get('linkMode'),fresh=mode==='new',linked=mode!=='independent'
+    const parent=fresh?newProvider(f):linked?get(f.get('provider')):null
+    if(linked&&!parent)return feedback('请先选择主账号')
+    if(fresh){
+      if(!parent.name)return alertField('providerName','请填写主账号名称')
+      if(keys.has(accountKey(parent)))return alertField('providerName','已有相同主账号，请改选「关联已有账号」')
+      records.push(parent)
+      keys.add(accountKey(parent))
+    }
     for(const app of list){
       const entries=bulk.entries.get(app.id)
       const drafts=entries.map((_,i)=>({
@@ -791,6 +817,11 @@ function confirmApps(){
           const nameField='user-'+app.id+'-'+i,idField='accountId-'+app.id+'-'+i
           if(user.length>64)return alertField(nameField,'每个昵称最多 64 个字符')
           const record={id:id(),name:app.name,url:app.url||'',avatar:app.avatar||'',c:+f.get('cat-'+app.id),user,accountId,note,links:[...bulk.links],date:f.get('date-'+app.id),remind:7,star:false,created:Date.now()}
+          if(parent){
+            record.parentId=parent.id
+            record.relation=mode==='login'?'login':'shared'
+            if(fresh||(mode==='shared'&&sameLinks(record.links,effectiveAccount(parent).links)))record.links=[]
+          }
           const key=accountKey(record)
           if(keys.has(key))return alertField(accountId?idField:nameField,accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
           keys.add(key)
@@ -798,14 +829,17 @@ function confirmApps(){
         }
       }
     }
-    const empty=records.filter(needsIdentity)
+    const empty=records.filter(a=>a!==parent&&needsIdentity(a))
     if(empty.length&&!confirmPlaceholder(empty.length))return
-    commitBatch({...data,accounts:[...records,...data.accounts]},'已关联 '+records.length+' 个账号',true,false)
+    commitBatch({...data,accounts:[...records,...data.accounts]},linked?'已关联 '+(records.length-Number(fresh))+' 个应用':'已关联 '+records.length+' 个账号',true,false,()=>{
+      if(parent)foldedFamilies.delete(parent.id)
+    })
   })
 }
 function edit(a,draft=a){
   show('账号详情',`<div class="detail-top">${avatarField(a.avatar,a)}${ib('star',a.star?'取消收藏':'收藏','star',a.id,a.star?'starred':'')}</div>
     ${row('应用',input('name',a.name,'请填写名称',40,'required'))}
+    ${relationshipCard(a)}
     <div class="split identity-fields">
       ${row('账号昵称',input('user',onDevice?'':a.user,'选填',64))}
       ${row('账号 ID',input('accountId',onDevice?'':a.accountId,idHint(a.name)+'（选填）',120,idAttrs))}</div>
@@ -826,6 +860,7 @@ function edit(a,draft=a){
   protectField('accountId',a.accountId,'账号 ID')
   protectField('note',a.note,'备注')
   wireLinks(false)
+  $('#editor').addEventListener('input',()=>$('#editor').dataset.modified='1',{once:true})
   const category=$('#editor [name=category]')
   category.onchange=()=>{
     $('#inline-category').hidden=category.value!=='new'
@@ -856,9 +891,9 @@ function edit(a,draft=a){
     if(!entered)return alertField('name','请填写应用名称')
     if(url===null)return alertField('url','请填写有效的网页地址，或留空')
     const name=byName.get(entered.toLowerCase())?.name||entered
-    const key=accountKey({name,user,accountId,links})
+    const key=accountKey({name,user,accountId,links,parentId:a.parentId})
     if(data.accounts.some(x=>x.id!==a.id&&accountKey(x)===key)&&accountKey(a)!==key)return alertField('accountId',accountId?'这个应用已记录相同的账号 ID':'已有相同昵称和绑定方式，请填写账号 ID 区分')
-    if(needsIdentity({user,accountId,links,note,date:date.value})&&!confirmPlaceholder(1))return
+    if(!childrenOf(a).length&&needsIdentity({user,accountId,links,note,date:date.value,parentId:a.parentId})&&!confirmPlaceholder(1))return
     const categories=data.categories.slice()
     let c=+category.value
     if(category.value==='new'){
@@ -983,6 +1018,7 @@ function settings(){
         ${pref('repeat-2','transfer','换机迁移','加密备份、合并记录或完整换机')}
         ${pref('shield-check','health','数据安全',backupDue()?'建议备份 · 查看存储和迁移恢复点':'本机存储、备份提醒与迁移恢复点')}
         ${pref('link-2','switch-plan','绑定关系与换号','查看关联路径，逐个确认换绑进度')}
+        ${pref('blocks','relation-map','账号关系图','管理共用账号和第三方登录')}
         ${pref('lock-keyhole','privacy-settings','隐私遮挡','一键遮挡、切到后台时自动遮挡')}
         ${pref('eye','setting-mask',onDevice?'昵称、备注和绑定信息':'绑定信息遮挡',state.mask?(onDevice?'验证身份后显示 30 秒':'显示完整号码和邮箱'):'重新遮挡')}
       </section>
@@ -1049,6 +1085,7 @@ $('#import-file').onchange=async e=>{
 }
 function reorder(src,dest){
   if(!src||!dest||src===dest)return
+  if(groupedList())return familyMove(src,dest)
   const sort=state.sort,inAgenda=state.page===1
   const visible=pick(results(),state.tab)
   const ids=new Set(visible.map(a=>a.id))
@@ -1142,13 +1179,14 @@ function action(k,arg,el){
     case 'del-bind':removeBinding(b);break
     case 'account-menu':case 'move':
       menu(el,btn('star',a.star?'取消收藏':'快捷收藏','star',arg,a.star?'starred':'')+
-        btn('edit','账号详情','pencil',arg)+btn('service','同应用账号','blocks',arg)+btn('select-records','多选账号','circle-check',arg)+
+        btn('edit','账号详情','pencil',arg)+btn('relations','统一账号','link-2',arg)+btn('service','同应用账号','blocks',arg)+btn('select-records','多选账号','circle-check',arg)+
         (phoneApp?btn('quick-note',a.note?'编辑备注':'添加备注','book-open',arg):'')+
-        (onDevice&&a.user?btn('copy-user','复制昵称','copy',arg):'')+
-        (onDevice&&a.accountId?btn('copy-id','复制账号 ID','copy',arg):'')+
+        (onDevice&&effectiveAccount(a).user?btn('copy-user','复制昵称','copy',arg):'')+
+        (onDevice&&effectiveAccount(a).accountId?btn('copy-id','复制账号 ID','copy',arg):'')+
         (a.url?btn('open-url','打开已填网址','link',arg):'')+btn('same','添加同平台账号','plus',arg)+
         (state.sort===0?btn('up','上移一位','arrow-up',arg)+btn('down','下移一位','arrow-down',arg):'')+btn('delete','删除记录','trash-2',arg,'red'));break
     case 'up':case 'down':{
+      if(groupedList()){familyMove(a.id,'',k==='up'?-1:1);break}
       const list=pick(results(),state.tab)
       const next=list[list.indexOf(a)+(k==='up'?-1:1)]
       if(next)reorder(a.id,next.id)
@@ -1210,6 +1248,26 @@ function action(k,arg,el){
     case 'backup':backupPanel();break
     case 'health':healthPanel();break
     case 'switch-plan':bindingTree(arg);break
+    case 'relation-map':relationMap();break
+    case 'relation-contact':relationMap(arg);break
+    case 'family-view':relationMap('',arg);break
+    case 'relations':
+      if(el.closest('#editor')?.dataset.modified)return feedback('请先保存当前修改，再管理账号关系。')
+      if(a)manageRelations(a)
+      break
+    case 'relations-add':if(a){newBulk();bulk.mode='shared';bulk.provider=a.id;bulk.links=[];picker()}break
+    case 'relations-attach':if(a)chooseRelations(a,true);break
+    case 'relations-parent':if(a)chooseRelations(a,false);break
+    case 'relations-leave':if(a)unlinkRelations(a,false);break
+    case 'relations-split':if(a)unlinkRelations(a,true);break
+    case 'group-list':setPref('group-relations',groupedList()?'0':'1');content();break
+    case 'fold-family':
+      if(foldedFamilies.has(arg))foldedFamilies.delete(arg);else foldedFamilies.add(arg)
+      content();break
+    case 'fold-all':
+      if(foldedFamilies.size)foldedFamilies.clear()
+      else for(const key of relations().children.keys())foldedFamilies.add(key)
+      content();break
     case 'privacy-now':shieldScreen();break
     case 'privacy-settings':privacyPanel();break
     case 'restore-session':recoverSession();break
@@ -1222,8 +1280,8 @@ function action(k,arg,el){
     case 'iphone-retry':phoneApp?.check(true);break
     case 'iphone-save':phoneApp?.saveFile();break
     case 'copy-bind':copyRecord(b.value);break
-    case 'copy-user':copyRecord(a.user);break
-    case 'copy-id':copyRecord(a.accountId);break
+    case 'copy-user':copyRecord(effectiveAccount(a).user);break
+    case 'copy-id':copyRecord(effectiveAccount(a).accountId);break
     case 'open-url':openWebsite(a.url);break
     case 'calendar-all':exportAllReminders();break
     case 'alerts':reminders();break
@@ -1269,7 +1327,7 @@ function prepareDrag(e,p,touch){
   if(drag)endDrag(false)
   skipClick=false
   const item=e.target.closest('.account')
-  if(!item||e.target.closest('.actions')||!p||dialog.open)return
+  if(!item||e.target.closest('.actions,.family-toggle')||!p||dialog.open)return
   drag={item,touch,x:p.clientX,y:p.clientY,downX:p.clientX,downY:p.clientY,grip:!!e.target.closest('.handle')}
   drag.timer=setTimeout(beginDrag,touch?360:320)
 }

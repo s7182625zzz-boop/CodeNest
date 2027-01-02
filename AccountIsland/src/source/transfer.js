@@ -204,7 +204,7 @@ function previewTransfer(incoming){
     button.disabled=replace?!caution.checked:!changed&&!(tune&&(checked||extraSelection()))
     button.textContent=replace?'确认替换':button.disabled?'无需导入':tune?'确认合并':'确认补充'
     button.className=replace?'danger':'primary'
-    $('#result-count').textContent='导入后共 '+(replace?incoming.accounts.length:merged.accounts.length+(both?c.conflicts:0))+' 个账号。'+(replace?'仅保留文件里的记录与顺序。':'未选择更新的本机信息保持不变。')+'本次打开期间可在「数据安全」回退。'
+    $('#result-count').textContent='导入后共 '+(replace?incoming.accounts.length:merged.accounts.length+(both?plan.forkCount:0))+' 个账号。'+(replace?'仅保留文件里的记录与顺序。':'未选择更新的本机信息保持不变。')+'本次打开期间可在「数据安全」回退。'
   }
   if(rule)rule.onchange=()=>{
     boxes.forEach(x=>x.checked=rule.value==='incoming')

@@ -1,4 +1,4 @@
-# 号屿 1.3.0 · Windows 便携版
+# 号屿 1.4.0 · Windows 便携版
 
 [下载 Windows ZIP](https://github.com/s7182625zzz-boop/CodeNest/raw/refs/heads/main/AccountIsland/Windows/Bindly-Python-Windows.zip) · [核对 SHA-256](../SHA256SUMS.txt)
 
@@ -15,3 +15,7 @@
 记录按当前系统用户加密，保存在 `%LOCALAPPDATA%\Bindly`。升级前先导出备份，从托盘退出旧版，再将新版解压到新文件夹。在原 Windows 用户下启动并核对记录。更换电脑、重装系统或转到安卓时，请用 [加密迁移](../README.md#备份和换机)。
 
 [返回号屿](../README.md)
+
+## 统一账号
+
+在「确认关联 → 账号关系」选择共用一个账号，也可在已有记录的「⋯ → 统一账号」中关联或拆分应用。请在迁移前把两端都更新到 1.4.0 或更高版本。[查看操作说明](../README.md#统一账号)

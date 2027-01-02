@@ -12,6 +12,24 @@ def blank():
     return dict(version=3,accounts=[],categories=[],bindings=[])
 
 class Checks(unittest.TestCase):
+    def test_family(self):
+        base=dict(id='main',name='Example',user='A',c=0,date='2030-01-03',remind=7,
+                  star=False,avatar='',url='',created=123,links=[])
+        child=dict(base,id='sub',name='Sub',date='',relation='shared',parentId='main')
+        login=dict(child,id='third',name='App',relation='login',parentId='sub')
+        file=dict(blank(),accounts=[login,child,base])
+        raw=json.dumps(file)
+        with TemporaryDirectory() as folder:
+            vault=Vault(Path(folder))
+            vault.save(raw)
+            self.assertEqual(Vault(Path(folder)).read(),raw)
+            self.assertEqual(due_count(vault.records,date(2030,1,1)),1)
+            for invalid in [dict(child,relation='bad'),dict(child,parentId='missing'),
+                            dict(child,parentId='third'),dict(child,parentId='sub')]:
+                with self.assertRaises(ValueError):
+                    vault.save(json.dumps(dict(file,accounts=[login,invalid,base])))
+                self.assertEqual(vault.read(),raw)
+
     def test_local_deleted(self):
         item=dict(id='a1',name='demo',user='private-sample',c=0,date='2027-01-01',
                   remind=7,star=False,avatar='',url='',created=123,links=[])

@@ -48,6 +48,13 @@ def decode_records(raw: str, *, local=False) -> dict:
                 value = item["accountId"]
                 if not isinstance(value,str) or len(value)>120 or value!=value.strip() or any(ord(ch)<32 for ch in value):
                     raise ValueError("账号 ID 格式不正确")
+            if collection == "accounts" and "parentId" in item:
+                expected.update(("parentId", "relation"))
+                parent = item["parentId"]
+                if (not isinstance(parent, str) or not 1 <= len(parent) <= 50
+                        or not parent.isascii() or not all(ch.isalnum() or ch in "_-" for ch in parent)
+                        or item.get("relation") not in ("shared", "login")):
+                    raise ValueError("账号关系格式不正确")
             if collection == "accounts" and "note" in item:
                 expected.add("note")
                 note = item["note"]
@@ -55,6 +62,19 @@ def decode_records(raw: str, *, local=False) -> dict:
                     raise ValueError("备注格式不正确")
             if set(item) != expected:
                 raise ValueError("记录字段不正确")
+    accounts = data["accounts"]
+    parents = {a["id"]: a.get("parentId") for a in accounts}
+    if len(parents) != len(accounts):
+        raise ValueError("账号标识重复")
+    checked = set()
+    for key in parents:
+        path = set()
+        while key is not None and key not in checked:
+            if key in path or key not in parents:
+                raise ValueError("主账号不存在或存在循环关联")
+            path.add(key)
+            key = parents[key]
+        checked.update(path)
     return data
 
 

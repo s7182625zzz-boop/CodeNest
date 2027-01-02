@@ -33,12 +33,16 @@ def verify():
         check(set(z.namelist())==set("index.html sw.js app.webmanifest icon-180.png icon-192.png icon-512.png".split()),"Phone package contents")
         payload=json.loads((ROOT/"iPhone/Haoyu-iPhone.hyu").read_bytes()[64:])
         check(payload["html"].encode()==z.read("index.html"),"iPhone update does not match the installer")
+        check("function manageRelations(" in payload["html"],"iPhone missing account relationships")
         check(payload["version"] in (ROOT/"iPhone/README.md").read_text("utf8"),"Wrong iPhone revision")
     for name,asset,system in [("Android/Haoyu.apk","assets/index.html","android"),
                               ("Windows/Bindly-Python-Windows.zip","Bindly/app/ui.html","windows")]:
         with ZipFile(ROOT/name) as z:
             html=z.read(asset).decode()
-            check(f"const platform='{system}'" in html and "function commitImport(" in html,system)
+            check(f"const platform='{system}'" in html and "function commitImport(" in html and "function manageRelations(" in html,system)
+            if system=="windows":
+                check(z.read("Bindly/app/records.py").replace(b"\r\n",b"\n")==
+                      (SRC/"desktop/records.py").read_bytes().replace(b"\r\n",b"\n"),"Windows storage module mismatch")
     links=0
     for doc in [ROOT.parent/"README.md",ROOT/"README.md",*ROOT.glob("*/README.md"),
                 ROOT/"src/ios/README.md",ROOT/"PRIVACY.md",ROOT/"SECURITY.md",ROOT/"CHANGELOG.md",ROOT/"README.en.md"]:

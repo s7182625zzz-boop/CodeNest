@@ -27,6 +27,12 @@ function renderComparisons(merged,differences){
       if(old.user!==incoming.user)compare('昵称',a=>userLabel(a,'user',mask))
       if((old.note||'')!==(incoming.note||''))compare('备注',a=>mask?'':a.note||'')
       if(!sameLinks(old.links,incoming.links))compare('绑定',links)
+      if(old.parentId!==incoming.parentId||old.relation!==incoming.relation){
+        compare('账号关系',a=>{
+          const provider=merged.accounts.find(x=>x.id===a.parentId)
+          return provider?relationName(a)+' · '+provider.name+' '+userLabel(provider,'user',mask):'独立账号'
+        })
+      }
       if(old.date!==incoming.date)compare('到期日',a=>a.date)
       if(old.remind!==incoming.remind)compare('提醒',a=>reminder(a.remind))
       if(old.c!==incoming.c)compare('分类',a=>names[a.c][0])
@@ -94,7 +100,7 @@ function mergeTransfer(local,source){
     }
     bindMap.set(b.id,values.get(val))
   }
-  const details=a=>JSON.stringify([a.user,a.accountId||'',a.note||'',[...a.links].sort(),a.c,a.date,a.remind,a.avatar,a.url,a.star])
+  const details=a=>JSON.stringify([a.user,a.accountId||'',a.note||'',[...a.links].sort(),a.c,a.date,a.remind,a.avatar,a.url,a.star,a.parentId||'',a.relation||''])
   // Only original rows can be matched, once each. Legacy files may contain
   // multiple distinct records with the same nickname and binding.
   const map=new Map()
@@ -117,29 +123,54 @@ function mergeTransfer(local,source){
       claimed.add(i)
     }
   }
-  for(const a of entries){
+  // Resolve providers before their dependents. Never attach by source id alone,
+  // as it may already identify a different local account.
+  const mapped=new Map(),ordered=relationOrder(entries),added=new Map(),conflicting=new Set()
+  for(const item of ordered){
+    const a=item.parentId?{...item,parentId:mapped.get(item.parentId)}:item
     const signature=accountKey(a)
     const candidates=map.get(signature)||[]
     const index=reserved.get(a.id)??candidates.find(i=>!claimed.has(i)&&details(merged.accounts[i])===details(a))??candidates.find(i=>!claimed.has(i))
     if(index===undefined){
-      recordOrder.push(merged.accounts.length)
-      merged.accounts.push({...a,id:uniqueId(ids,a.id)})
+      const next=uniqueId(ids,a.id)
+      mapped.set(a.id,next)
+      added.set(a.id,{...a,id:next})
       counts.added++
     }else{
       const old=merged.accounts[index]
-      recordOrder.push(index)
+      mapped.set(a.id,old.id)
       claimed.add(index)
       if(!a.accountId&&old.accountId)a.accountId=old.accountId
       if(details(old)===details(a))counts.same++
       else{
         counts.conflicts++
+        conflicting.add(old.id)
         differences.push({index,old,incoming:{...a,id:old.id,created:old.created},source:a})
       }
     }
   }
+  const indices=new Map(original)
+  for(const a of entries){
+    if(added.has(a.id)){
+      indices.set(mapped.get(a.id),merged.accounts.length)
+      merged.accounts.push(added.get(a.id))
+    }
+    recordOrder.push(indices.get(mapped.get(a.id)))
+  }
+  // Keeping both versions of a provider also needs a copy of any otherwise
+  // identical existing child. Keep the old family untouched.
+  const forked=new Set(),forkRows=[]
+  for(const a of ordered){
+    const key=mapped.get(a.id),parent=mapped.get(a.parentId)
+    if(conflicting.has(key)||forked.has(parent)){
+      const copy=!added.has(a.id)
+      if(copy)forked.add(key)
+      forkRows.push({key,parent,copy,source:a,index:indices.get(key)})
+    }
+  }
   if(counts.same+counts.added+counts.conflicts!==entries.length)throw Error('迁移数量核对失败')
   const orderChanged=recordOrder.some((n,i)=>n!==i)
-  return {merged:validate(merged),counts,differences,bindingUpdates,categoryUpdates,recordOrder,orderChanged}
+  return {merged:validate(merged),counts,differences,bindingUpdates,categoryUpdates,recordOrder,orderChanged,forkRows,forkCount:forked.size}
 }
 function mergeOptions(plan){
   const total=plan.bindingUpdates.length+plan.categoryUpdates.length
@@ -147,21 +178,30 @@ function mergeOptions(plan){
   return '<div class="merge-extras">'+
     (total?toggle('import-art','同步副本中的 '+plan.bindingUpdates.length+' 个绑定的名称和图片、'+plan.categoryUpdates.length+' 个分类图标'):'')+
     (plan.orderChanged?toggle('import-order','沿用导入顺序，本机独有账号排在后面'):'')+
-    (plan.counts.conflicts?toggle('keep-both','有差异的账号全部保留两份，稍后整理'):'')+'</div>'
+    (plan.counts.conflicts?toggle('keep-both','保留两份，含关联应用共增加 '+plan.forkCount+' 条副本'):'')+'</div>'
 }
 function extraSelection(){
   return ['import-art','import-order','keep-both'].some(k=>$('#'+k)?.checked)
 }
 function mergedResult(plan,updates,onlyNew=false){
   const result={...data,...plan.merged,accounts:plan.merged.accounts.slice()}
+  const order=plan.recordOrder
   if(onlyNew)return result
   if($('#keep-both')?.checked){
     const ids=new Set(result.accounts.map(a=>a.id))
-    for(const {source} of plan.differences){
-      let next=source.id
-      while(ids.has(next))next=id()
-      ids.add(next)
-      result.accounts.push({...source,id:next})
+    const copies=new Map()
+    for(const {source,key,parent,copy,index} of plan.forkRows){
+      let next=key
+      if(copy){
+        next=source.id
+        while(ids.has(next))next=id()
+        ids.add(next)
+        copies.set(key,next)
+      }
+      const item={...source,id:next}
+      if(parent)item.parentId=copies.get(parent)||parent
+      if(copy)result.accounts.push(item)
+      else result.accounts[index]=item
     }
   }else for(const change of updates)result.accounts[change.index]=change.incoming
   if($('#import-art')?.checked){
@@ -171,8 +211,8 @@ function mergedResult(plan,updates,onlyNew=false){
     for(const {index,cat} of plan.categoryUpdates)result.categories[index]=cat
   }
   if($('#import-order')?.checked){
-    const used=new Set(plan.recordOrder)
-    result.accounts=[...plan.recordOrder.map(i=>result.accounts[i]),...result.accounts.filter((_,i)=>!used.has(i))]
+    const used=new Set(order)
+    result.accounts=[...order.map(i=>result.accounts[i]),...result.accounts.filter((_,i)=>!used.has(i))]
   }
   return result
 }

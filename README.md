@@ -8,7 +8,7 @@
 
 | 软件 | 当前版本 | 功能 | 选择设备 |
 | --- | --- | --- | --- |
-| [号屿](AccountIsland/README.md) | 1.3.0 | 本地管理账号、换绑清单、续费提醒和跨设备加密迁移 | [iPhone](AccountIsland/iPhone/README.md) · [安卓](AccountIsland/Android/README.md) · [Windows](AccountIsland/Windows/README.md) · [网页版](AccountIsland/Web/README.md) |
+| [号屿](AccountIsland/README.md) | 1.4.0 | 本地账号管理、统一账号与授权关系图、续费提醒和加密迁移 | [iPhone](AccountIsland/iPhone/README.md) · [安卓](AccountIsland/Android/README.md) · [Windows](AccountIsland/Windows/README.md) · [网页版](AccountIsland/Web/README.md) |
 
 ## 分支与版本
 

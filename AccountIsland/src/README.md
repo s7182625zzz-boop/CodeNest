@@ -1,4 +1,4 @@
-# 号屿 1.3.0 源码
+# 号屿 1.4.0 源码
 
 成品和安装流程请看 [设备选择](../README.md#选择设备)。以下命令从本目录运行。发布包包含可运行的版本，源码目录不附带开发环境、签名私钥或用户数据。
 
@@ -30,10 +30,14 @@ Get-FileHash .\index.html -Algorithm SHA256
 
 运行 `python tools/verify_release.py`，核对五个分发文件、内部文件、文档链接和网页重建结果。该命令会重建当前源码目录中的 `index.html`。
 
-持续集成使用 Chromium 和 WebKit 运行 `tools/integrity-check.cjs`、`tools/care-check.cjs` 和 `tools/iphone-update.cjs`，覆盖保存失败、同名账号、加密迁移、导入恢复与离线更新。另在 macOS 构建[原生 iOS 工程预览](ios/README.md)的未签名模拟器版本。
+持续集成使用 Chromium 和 WebKit 运行 `tools/integrity-check.cjs`、`tools/care-check.cjs`、`tools/relations-check.cjs` 和 `tools/iphone-update.cjs`，覆盖保存失败、同名账号、加密迁移、导入恢复与离线更新。另在 macOS 构建[原生 iOS 工程预览](ios/README.md)的未签名模拟器版本。
 
 生成网页版后，准备 Node.js、Playwright Core 和 Chrome。可在本目录安装 `playwright-core`，或将 `PW_PATH` 指向本地包目录。非默认安装路径可通过 `CHROME_PATH` 指定浏览器。先创建 `previews/` 目录，再运行 `node tools/check.cjs`。
 
 `node tools/transfer-check.cjs` 使用虚构数据和模拟系统验证，读取安卓打包目录中的 `tools/android-build/output/assets/index.html` 及桌面端的 `Bindly/app/ui.html`。`node tools/iphone-update.cjs` 使用本机回环地址和浏览器测试环境，需要本机版构建产物及 Playwright 浏览器。真实系统权限、设备生物识别、后台提醒和主屏幕冷启动需另行在设备上检查。
 
 [非商业许可证](../LICENSE)
+
+### 账号关系
+
+本版保留旧记录结构，关联时在应用记录上写入 `parentId` 和 `relation`（`shared` 或 `login`）。主账号只由内部标识引用，不依赖昵称和登录 ID。读取备份时检查缺失父项和循环。跨设备合并按主账号优先的顺序重新映射内部标识。共用信息仅在界面派生，提醒只读取独立保存的日期。

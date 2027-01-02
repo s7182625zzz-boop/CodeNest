@@ -11,7 +11,7 @@ function checkRecent(active,recent){
     // The same backup may have been imported and deleted more than once.
     return {...entry.account,id:'d'+i}
   })
-  validate({...active,accounts})
+  validate({...active,accounts},true)
 }
 function readLocal(raw){
   const parsed=JSON.parse(raw)
@@ -47,11 +47,14 @@ const recentEntry=()=>pref('archive-restore','recent','最近删除',recentSumma
 function updateRecentCount(){
   for(const item of document.querySelectorAll('[data-action=recent] small'))item.textContent=recentSummary()
 }
-function moveToRecent(accounts){
+function moveToRecent(accounts,confirmed=false){
+  const warning=removalImpact(accounts)
+  if(warning&&!confirmed)return ask('删除关联账号',warning,'确认删除',()=>moveToRecent(accounts,true),true)
   const remove=new Set(accounts),when=Date.now(),remaining=[],entries=[]
+  const ids=new Set(accounts.map(a=>a.id))
   data.accounts.forEach((account,position)=>{
     if(remove.has(account))entries.push({account,position,when})
-    else remaining.push(account)
+    else remaining.push(ids.has(account.parentId)?detachAccount(account,true):account)
   })
   if(!entries.length)return
   const next={...data,accounts:remaining,recent:entries.concat(recentItems())}
@@ -60,7 +63,7 @@ function moveToRecent(accounts){
 function restorePlan(entries){
   const keys=new Set(data.accounts.map(accountKey))
   const ids=new Set(data.accounts.map(a=>a.id))
-  const accepted=new Set(),accounts=data.accounts.slice()
+  const accepted=new Set(),accounts=data.accounts.slice(),restored=new Map(),copies=[]
   // Replay deletion batches newest first. Within a batch, insert in original order.
   for(const entry of entries){
     if(entry.when<=Date.now()-retentionMs)continue
@@ -69,9 +72,20 @@ function restorePlan(entries){
     const a={...entry.account}
     while(ids.has(a.id))a.id=id()
     ids.add(a.id)
+    restored.set(entry.when+':'+entry.account.id,a.id)
+    copies.push([entry,a])
     keys.add(key)
     accounts.splice(entry.position,0,a)
     accepted.add(entry)
+  }
+  for(const [entry,a] of copies){
+    if(!a.parentId)continue
+    const parent=restored.get(entry.when+':'+a.parentId)||a.parentId
+    if(ids.has(parent)&&parent!==a.id)a.parentId=parent
+    else{delete a.parentId;delete a.relation}
+  }
+  try{relationOrder(accounts)}catch{
+    for(const [,a] of copies){delete a.parentId;delete a.relation}
   }
   return {count:accepted.size,next:{...data,accounts,recent:recentItems().filter(e=>!accepted.has(e))}}
 }
@@ -200,7 +214,7 @@ function selectRecords(deleted=false,initial=''){
     const title={categorize:'移至分类',favorite:favorite?'添加收藏':'取消收藏',remove:'移至最近删除',recover:'恢复账号',purge:'永久删除'}[kind]
     const plan=kind==='recover'?restorePlan(selection):null
     const hint={
-      remove:'只删除号屿里的记录，可在「设置 → 最近删除」中恢复，保留 30 天。',
+      remove:removalImpact(accounts)||'只删除号屿里的记录，可在「设置 → 最近删除」中恢复，保留 30 天。',
       recover:plan?('可恢复 '+plan.count+' 个。'+(n>plan.count?'重复或到期的记录将跳过，不会覆盖已有账号。':'将尽量放回原来的位置。')):'',
       purge:'将从本机永久移除选中的记录，无法撤销。其他设备和已有备份不会改变。'
     }[kind]
@@ -215,7 +229,7 @@ function selectRecords(deleted=false,initial=''){
     formSubmit(f=>{
       const chosenAccounts=new Set(accounts)
       const commit=()=>{
-        if(kind==='remove')return moveToRecent(accounts)
+        if(kind==='remove')return moveToRecent(accounts,true)
         if(kind==='purge')return commitBatch({...data,recent:recentItems().filter(e=>!chosen.has(e))},'已永久删除 '+n+' 个账号',false,false)
         if(kind==='recover'){
           const fresh=restorePlan(selection)

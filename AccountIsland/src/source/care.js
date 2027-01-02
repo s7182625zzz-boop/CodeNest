@@ -1,5 +1,5 @@
 // Optional placeholders are explicit. Never save a blank row by accident.
-const needsIdentity=a=>!(a.user||a.accountId||a.links.length||a.note||a.date)
+const needsIdentity=a=>!(a.parentId||a.user||a.accountId||a.links.length||a.note||a.date)
 function confirmPlaceholder(count){
   if($('#record-placeholder')?.checked)return true
   let prompt=$('#placeholder-note')
@@ -31,6 +31,7 @@ function exportable(){
 let recoveryPoint=null
 const timeLabel=ms=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
 function commitImport(next,label){
+  try{relationOrder(next.accounts)}catch(e){feedback(e.message+'。请调整冲突选择或取消导入。');return false}
   const previous=data
   return commitBatch(next,label+' · 核对通过，共 '+next.accounts.length+' 个账号',true,true,()=>{
     recoveryPoint={previous,time:Date.now()}
@@ -73,6 +74,7 @@ function recordLocalChange(prev,next,imported){
       before.delete(a.id)
       if(prior.i!==i&&prev.accounts.length===next.accounts.length)types.add(10)
       if(a===prior.a)return
+      if(a.parentId!==prior.a.parentId||a.relation!==prior.a.relation)types.add(9)
       for(const [field,n] of [['user',2],['accountId',3],['date',5],['remind',5],['note',6],['star',7],['c',8],['name',12],['avatar',12],['url',12]]){
         if((a[field]??'')!==(prior.a[field]??''))types.add(n)
       }
@@ -155,7 +157,8 @@ function bindingTree(key=''){
   show('绑定关系与换号',`<section class="care">
     <label class="field">查看绑定<select id="tree-source">${data.bindings.map(b=>option(b.id,b.label+' · '+privateContact(b),b===contact)).join('')}</select></label>
     <div class="care-hero">${icon(phone(contact),28)}<div><strong>${esc(contact.label)} · ${rows.length} 个账号</strong><p id="switch-stat" aria-live="polite"></p></div></div>
-    <p class="care-note">请先到官方平台处理，再标记进度。标记仅在本机保存，不会改动账号绑定。点其他绑定可继续查看关联路径。</p>
+    ${btn('relation-contact','查看账号关系图','link-2',contact.id,'relationship-entry')}
+    <p class="care-note">下方只列直接绑定。共用账号和第三方登录请查看关系图。请先到官方平台处理，再在本机标记进度。</p>
     <div class="rel-tree">${rows.map((a,i)=>`<article>
       <div class="tree-main">${art(a,34)}<button type="button" ${act('edit',a.id)}><b>${esc(a.name)}</b><small>${esc(identity(a))}</small></button>
       <select data-progress="${i}" aria-label="${esc(a.name)}的换绑进度">${switchTypes.map((v,n)=>option(n,v,(flags.get(switchKey(contact,a))||0)===n)).join('')}</select></div>

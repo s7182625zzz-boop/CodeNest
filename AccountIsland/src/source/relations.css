@@ -1,0 +1,87 @@
+.rel-bulk{margin:12px 0 4px;border:1px solid var(--line);background:var(--surface-alt);padding:12px 14px;border-radius:15px;min-width:0}
+.rel-bulk .field{margin:0}
+.rel-bulk .field select,.rel-page select{width:100%;min-width:0;text-overflow:ellipsis}
+.rel-bulk :is(#link-new,#link-existing):not([hidden]){display:grid;gap:12px;margin-top:12px}
+.rel-bulk .split{margin:0}
+.rel-bulk .hint{margin:10px 0 0;white-space:normal}
+.rel-page{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-bottom:3px}
+.rel-page h3{font-size:15px;margin:0 0 9px;font-weight:620}
+.rel-page h3 span{color:var(--blue);font-size:13px}
+.rel-page small,.rel-detail small{display:block;line-height:1.55;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.rel-page .field,.rel-page .search{margin:0}
+.rel-summary,.relation-ident,.rel-facts,.rel-facts span,.rel-actions,.rel-options,.rel-node,.rel-choice,.relationship-entry,.relationship-tools,.relationship-tools div,.relationship-tools button{display:flex;align-items:center}
+.rel-summary{gap:13px;background:var(--tint);padding:16px;border-radius:17px;color:var(--blue)}
+.rel-summary>div,.relation-ident>span:not(.art){min-width:0;flex:1}
+.rel-summary b{font-size:18px;overflow-wrap:anywhere}
+.rel-summary small{margin-top:4px;color:var(--ink)}
+.rel-summary .iconbtn{color:var(--blue);flex:none}
+.rel-facts{gap:6px 14px;flex-wrap:wrap;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.rel-facts span{gap:5px;min-width:0}
+.rel-actions{gap:10px;margin-top:14px}
+.rel-actions button{min-height:46px;flex:1;justify-content:center;font-size:14px;padding-inline:5px;gap:5px}
+.rel-options{align-items:stretch;flex-direction:column}
+.rel-options button,.relationship-entry{min-height:46px;font-size:14px;text-align:left;justify-content:start;gap:9px}
+.rel-options button{border-top:1px solid var(--line)}
+.relationship-entry{color:var(--blue);font-weight:560;padding-block:6px;overflow-wrap:anywhere}
+.rel-detail{margin:0 0 12px}
+.rel-detail .relationship-entry{width:100%}
+.relationship-entry:after{content:"";margin-left:auto;border-right:1.8px solid;border-top:1.8px solid;transform:rotate(45deg);width:7px;height:7px;flex:none;margin-right:6px}
+.rel-node,.rel-choice{width:100%;gap:9px;text-align:left;padding:12px 2px;min-height:62px;color:var(--ink);border-bottom:1px solid var(--line)}
+.rel-node:last-child,.rel-choice:last-child{border-bottom:0}
+.rel-node.highlight,.rel-choice:has(input:checked),.rel-node:hover{background:var(--hover);border-radius:10px}
+.rel-tag{max-width:42%;overflow-wrap:anywhere;text-align:right;color:var(--dim);font-size:12px;line-height:1.5}
+.rel-tag.shared{color:var(--blue)}
+.rel-tag.login{font-weight:580}
+.rel-node>.ic{color:var(--dim)}
+.relation-ident{gap:10px;flex:1;min-width:0}
+.relation-ident b,.relation-ident small{display:block;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.relation-ident small{font-size:12px;margin-top:3px}
+.rel-node.branch{position:relative;padding-left:calc(var(--indent) * 18px + 10px)}
+.rel-node.branch:before{content:"";position:absolute;left:calc(var(--indent) * 18px - 7px);top:0;height:51%;width:11px;border-left:1.5px solid var(--border);border-bottom:1.5px solid var(--border);border-bottom-left-radius:8px}
+.rel-choice{cursor:pointer;padding-inline:7px}
+.rel-choice[hidden]{display:none}
+.rel-choice input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.rel-choice>small{max-width:30%;text-align:right}
+.relationship-tools{justify-content:space-between;gap:6px;padding:4px 16px;border-top:1px solid var(--line);background:var(--surface-alt);flex-wrap:wrap}
+.relationship-tools div{gap:12px}
+.relationship-tools button{min-height:40px;gap:5px;font-size:13px}
+.relationship-tools button:not(.link-btn){color:var(--dim)}
+.relationship-tools .ic{width:16px}
+.account .row-app{display:flex;gap:inherit;align-items:center;justify-content:flex-start;flex:1;min-width:0;color:inherit;font:inherit;text-align:left;min-height:40px}
+.account .row-app span:not(.art){display:block}
+.account .relation-name small{color:var(--blue);overflow:hidden;text-overflow:ellipsis}
+.records .family-child .appname{margin-left:calc(14px * var(--level) + 22px)}
+.records .family-parent .appname{gap:3px}
+.family-parent .appname .row-app{gap:10px}
+.family-toggle{display:grid;place-items:center;width:32px;height:44px;color:var(--blue);flex:none;border-radius:10px}
+.family-toggle:hover{background:var(--tint)}
+.records .family-child{box-shadow:inset 2px 0 var(--tint)}
+.records .date.shared-date{gap:3px;color:var(--dim)}
+@media(max-width:740px){
+ .relationship-tools{padding:2px 8px;gap:3px}
+ .relationship-tools button{min-height:44px;font-size:12px;gap:3px}
+ .relationship-tools div{gap:8px}
+ .relationship-tools div .ic{display:none}
+ .records:not(.grid) .family-child .appname{margin-left:0}
+ .records:not(.grid) .appname.relation-name small{display:block;font-size:11px;max-width:100%;margin-top:2px}
+ .records:not(.grid) .family-parent .appname{flex-direction:row-reverse;justify-content:space-between}
+ .records:not(.grid) .family-parent:has(.row-note.blank) .appname,
+ .records:not(.grid) .family-child:has(.row-note.blank) .appname{grid-column:1/4}
+ .records:not(.grid) .family-parent .family-toggle{width:40px}
+ .records:not(.grid) .family-parent:has(.row-note:not(.blank)) .appname{grid-column:1/3}
+ .records:not(.grid) .family-parent .row-note:not(.blank){grid-column:3;min-width:0}
+ .records:not(.grid) .family-child .row-app .art{width:30px;height:30px;margin-left:6px}
+ .records:not(.grid) .family-child .row-app .art:where(span){margin-right:-2px}
+ .family-child .row-app .art{align-self:center}
+ .rel-summary{padding:14px}
+ .rel-bulk{padding:10px}
+ .rel-bulk .split{display:grid;grid-template-columns:minmax(0,1fr)}
+ .rel-actions button{font-size:13px}
+ .rel-choices .relation-ident{gap:7px}
+ .rel-node{gap:5px}
+ .rel-node .rel-tag{max-width:32%;font-size:11px}
+}
+@media(max-width:370px){
+ .rel-actions{flex-direction:column;align-items:stretch}
+ .records .date.shared-date .ic{display:none}
+}

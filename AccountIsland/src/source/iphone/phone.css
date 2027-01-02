@@ -205,6 +205,12 @@
   .records:not(.grid) .appname .art{
     position:absolute;left:var(--art-inset);width:44px;height:44px;top:calc(50% - 23px)
   }
+  .records:not(.grid) .account.family-child .row-app .art{
+    top:calc(50% - 16px);transform:none;margin-left:10px
+  }
+  .records:not(.grid) .account.family-child:before{
+    content:"";position:absolute;left:var(--art-inset);top:0;bottom:0;width:2px;background:var(--tint)
+  }
   .records:not(.grid) .username,.records:not(.grid) .account-code{padding-inline:var(--art-space) 5px}
   .records:not(.grid) .username{font-size:14px;line-height:1.5}
   .records:not(.grid) .account-code{font-size:13px;line-height:1.6}

@@ -37,9 +37,10 @@ function changeAccount(a,patch,message,undo=true){
 }
 function matchesBinding(a,key){
   if(!key)return true
-  if(key===':none')return !a.links.length
-  if(key===':multi')return a.links.length>1
-  return a.links.includes(key)
+  const links=effectiveAccount(a).links
+  if(key===':none')return !links.length
+  if(key===':multi')return links.length>1
+  return links.includes(key)
 }
 function bindingLabel(key){
   if(key===':none')return '未绑定'
@@ -52,7 +53,7 @@ function identityLine(a,mask=true){
 }
 function bindingHub(){
   const tally=new Map(data.bindings.map(b=>[b.id,0]))
-  for(const a of data.accounts)for(const key of a.links)tally.set(key,tally.get(key)+1)
+  for(const a of data.accounts)for(const key of effectiveAccount(a).links)tally.set(key,tally.get(key)+1)
   const counters=['',':none',':multi'].map(key=>`<button type="button" ${act('binding-view',key)}>
     <b>${data.accounts.filter(a=>matchesBinding(a,key)).length}</b>${bindingLabel(key)}${icon('chevron-right',14)}</button>`).join('')
   const entries=data.bindings.map(b=>`<div class="contact-line">
@@ -95,7 +96,7 @@ function organizeLinks(from){
       <label class="batch-target" ${mode==='remove'?'hidden':''}><span>${mode==='replace'?'换为':'添加'}</span>
         <select aria-label="目标绑定" id="batch-dest">${options.map(b=>option(b.id,b.label+' · '+privateContact(b),b.id===dest)).join('')}</select>
       </label>
-      <p class="batch-caption">${mode==='remove'?'只移除此绑定，保留账号和其他绑定。':mode==='add'?'保留已有绑定，已关联目标的账号会自动跳过。':'只更换当前绑定，其他绑定会保留。'}</p>
+      <p class="batch-caption">${mode==='remove'?'只移除此绑定，保留账号和其他绑定。':mode==='add'?'保留已有绑定，已关联目标的账号会自动跳过。':'只更换当前绑定，其他绑定会保留。'}${relations().children.size?' 此处修改直接绑定，未单独绑定的共用应用将跟随主账号。':''}</p>
       <label class="batch-search">${icon('search',17)}<input type="search" id="batch-search" value="${esc(q)}" placeholder="搜索应用、昵称或 ID" aria-label="搜索待整理账号"></label>
       <div class="batch-tools">${!source||!base.length?`<label><input type="checkbox" id="unlinked" ${unlinked?'checked':''}>仅未绑定</label>`:''}
         <span id="match-count"></span><button type="button" class="link-btn" id="select-matches">全选</button>
@@ -216,7 +217,7 @@ function previewImport(incoming){
     button.className=hasData&&!merge?'danger':'primary'
     button.textContent=merge?(n?'确认合并':'确认补充'):hasData?'确认替换':'确认恢复'
     $('#import-summary').textContent=button.disabled?(c.conflicts?'没有新记录。可展开差异，勾选需要更新的账号。':'本机已有全部记录，无需重复导入。'):
-      (merge?'合并后共 ':'恢复后共 ')+((merge?plan.merged:incoming).accounts.length+(keep?c.conflicts:0))+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
+      (merge?'合并后共 ':'恢复后共 ')+((merge?plan.merged:incoming).accounts.length+(keep?plan.forkCount:0))+' 个账号。'+(n?'将更新已勾选的 '+n+' 个账号。':hasData&&!merge?'建议先导出本机备份。':'')
   }
   $('#editor').onchange=refresh
   refresh()

@@ -31,6 +31,7 @@ jobs:
           cp ../iPhone/Haoyu-iPhone.hyu .
           node tools/integrity-check.cjs
           node tools/care-check.cjs
+          node tools/relations-check.cjs
           node tools/iphone-update.cjs
   ios-preview:
     runs-on: macos-15
